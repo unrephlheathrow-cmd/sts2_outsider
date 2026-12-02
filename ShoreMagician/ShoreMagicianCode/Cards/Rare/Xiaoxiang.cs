@@ -18,6 +18,7 @@ public sealed class Xiaoxiang : ShoreMagicianCardModel
         WithCostUpgradeBy(-1);
         WithPower<XiaoxiangPower>(1, 0, false);
         WithTips(_ => [HoverTipFactory.FromCard<Enthralled>()]);
+        WithEnergyTip();
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

@@ -18,7 +18,7 @@ public sealed class Quake : ShoreMagicianCardModel
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var hadBlock = Owner.GetAllOpponents().Where(e => e.Block > 0).ToHashSet();
+        var hadBlock = Owner.GetAllOpponents().Where(e => e.Block > 0).ToList();
 
         await CommonActions.CardAttack(this, cardPlay)
             .WithHitFx("vfx/vfx_heavy_blunt")

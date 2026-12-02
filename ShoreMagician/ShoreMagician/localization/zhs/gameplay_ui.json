@@ -1,4 +1,5 @@
 {
   "SHOREMAGICIAN-COMBAT_REWARD_ENCHANT_ADROIT": "为牌组中的一张牌[gold]附魔[/gold]：[purple]伶俐[/purple][blue]{Amount}[/blue]。",
-  "SHOREMAGICIAN-COMBAT_REWARD_ENCHANT_PERFECT_FIT": "为牌组中的一张牌[gold]附魔[/gold]：[purple]完美契合[/purple]。"
+  "SHOREMAGICIAN-COMBAT_REWARD_ENCHANT_PERFECT_FIT": "为牌组中的一张牌[gold]附魔[/gold]：[purple]完美契合[/purple]。",
+  "SHOREMAGICIAN-COMBAT_REWARD_ENCHANT_SHARP": "为牌组中的一张攻击牌[gold]附魔[/gold]：[purple]锋利[/purple][blue]{Amount}[/blue]。"
 }

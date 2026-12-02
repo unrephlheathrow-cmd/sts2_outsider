@@ -1,5 +1,6 @@
 using BaseLib.Utils;
 using Godot;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -44,6 +45,9 @@ public sealed class WardingElixirPotion : ShoreMagicianPotionModel
 
         foreach (var card in targets)
         {
+            if (CombatManager.Instance.IsOverOrEnding || card.Pile?.Type is not (PileType.Hand or PileType.Draw))
+                continue;
+
             var converted = await ShoreMagicianCmd.TransformCardTo<SeaBreeze>(choiceContext, Owner, card, null);
             if (converted == null && card is SeaBreeze existingSeaBreeze)
                 converted = existingSeaBreeze;

@@ -32,7 +32,7 @@
   "SHOREMAGICIAN-REVERSION.upgradedSelectionPrompt": "选择一张带有[gold]附魔[/gold]或[gold]升级[/gold]的牌将其清除。",
 
   "SHOREMAGICIAN-OVERFLOW.title": "溢流",
-  "SHOREMAGICIAN-OVERFLOW.description": "对所有敌人造成{Damage:diff()}点伤害三次。",
+  "SHOREMAGICIAN-OVERFLOW.description": "对所有敌人造成{Damage:diff()}点伤害两次。",
 
   "SHOREMAGICIAN-PHANTOM_SHOCK.title": "幻象震慑",
   "SHOREMAGICIAN-PHANTOM_SHOCK.description": "获得{Block:diff()}点[gold]格挡[/gold]两次。\n给予所有敌人{WeakPower:diff()}层[gold]虚弱[/gold]。",
@@ -50,7 +50,7 @@
   "SHOREMAGICIAN-MANA_STRIKE.title": "魔力打击",
   "SHOREMAGICIAN-MANA_STRIKE.description": "造成{Damage:diff()}点伤害。\n手牌中每有一张其他[gold]附魔[/gold]牌，额外造成{BonusDamage:diff()}点伤害。",
 
-  "SHOREMAGICIAN-STAGNANT_MISSILE.title": "凝滞的飞弹",
+  "SHOREMAGICIAN-STAGNANT_MISSILE.title": "凝滞飞弹",
   "SHOREMAGICIAN-STAGNANT_MISSILE.description": "给予目标[gold]缓慢[/gold]。\n造成{Damage:diff()}点伤害。",
 
   "SHOREMAGICIAN-CONVERGE_IMPACT.title": "聚拢冲击",
@@ -65,7 +65,8 @@
   "SHOREMAGICIAN-SUBLIMATION_EXTRACT.selectionScreenPrompt": "选择一张带有[gold]附魔[/gold]或[gold]升级[/gold]的牌将其清除。",
 
   "SHOREMAGICIAN-TRIGGER.title": "触发",
-  "SHOREMAGICIAN-TRIGGER.description": "随机打出一张手牌中无[gold]附魔[/gold]的技能牌{IfUpgraded:show:（优先打出高费牌）|}，并为其附加[purple]伶俐[/purple][blue]{AdroitAmount}[/blue]。",
+  "SHOREMAGICIAN-TRIGGER.description": "造成{Damage:diff()}点伤害。\n{IfUpgraded:show:选择|随机}取消[gold]手牌[/gold]中一张牌的所有[gold]附魔[/gold]和[gold]升级[/gold]，获得{MagicPower:diff()}点[gold]魔力强度[/gold]。",
+  "SHOREMAGICIAN-TRIGGER.selectionScreenPrompt": "选择一张带有[gold]附魔[/gold]或[gold]升级[/gold]的[gold]手牌[/gold]以取消其所有效果。",
 
   "SHOREMAGICIAN-LIBERATION.title": "解脱",
   "SHOREMAGICIAN-LIBERATION.description": "造成{Damage:diff()}点伤害。\n目标每有一种负面效果，本牌的[purple]锋利[/purple]附魔效应增加100%。",
@@ -94,7 +95,7 @@
   "SHOREMAGICIAN-TEMPERANCE.description": "抽{Cards:diff()}张牌。\n下回合开始时多抽{NextTurnDraw}张牌。\n本回合不允许再抽牌。",
 
   "SHOREMAGICIAN-DRAW_WATER.title": "汲水",
-  "SHOREMAGICIAN-DRAW_WATER.description": "获得{Energy:energyIcons()}。\n获得{WeakPower:diff()}层[gold]虚弱[/gold]和{VulnerablePower:diff()}层[gold]易伤[/gold]。",
+  "SHOREMAGICIAN-DRAW_WATER.description": "获得{Energy:energyIcons()}。\n获得{WeakPower:diff()}层[gold]虚弱[/gold]{IfUpgraded:show:|和{VulnerablePower:diff()}层[gold]易伤[/gold]}。",
 
   "SHOREMAGICIAN-TWILIGHT_WARD.title": "暮光护身",
   "SHOREMAGICIAN-TWILIGHT_WARD.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n对所有意图为攻击的敌人施加{WeakPower:diff()}层[gold]虚弱[/gold]和1层[gold]缓慢[/gold]。",
@@ -108,7 +109,7 @@
   "SHOREMAGICIAN-ACCELERATE.selectionScreenPrompt": "选择一张牌以附加[purple]迅捷[/purple]。",
 
   "SHOREMAGICIAN-SPELL_NODE.title": "法术节点",
-  "SHOREMAGICIAN-SPELL_NODE.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n打出后往[gold]抽牌堆[/gold]和[gold]弃牌堆[/gold]各加入一张复制品。",
+  "SHOREMAGICIAN-SPELL_NODE.description": "造成{Damage:diff()}点伤害。\n打出后往[gold]抽牌堆[/gold]和[gold]弃牌堆[/gold]各加入一张复制品。",
 
   "SHOREMAGICIAN-AWAKEN.title": "醒神",
   "SHOREMAGICIAN-AWAKEN.description": "[gold]消耗[/gold]手牌中{IfUpgraded:show:任意数量|所有}无[gold]附魔[/gold]的牌，每消耗一张获得{Block:diff()}点[gold]格挡[/gold]。",
@@ -185,8 +186,7 @@
   "SHOREMAGICIAN-MANA_OVERLOAD.description": "往[gold]抽牌堆[/gold]中加入一张[gold]虚空[/gold]。\n获得{MagicPower:diff()}点[gold]魔力强度[/gold]和{Block:diff()}点[gold]格挡[/gold]。",
 
   "SHOREMAGICIAN-SEA_BREEZE_CIRCULATION.title": "海风环流",
-  "SHOREMAGICIAN-SEA_BREEZE_CIRCULATION.description": "[gold]消耗[/gold]手中任意张牌，每消耗一张[gold]海风[/gold]获得{MagicPower:diff()}点[gold]魔力强度[/gold]。\n随后往[gold]弃牌堆[/gold]中加入等同于消耗牌数的[gold]海风[/gold]。",
-  "SHOREMAGICIAN-SEA_BREEZE_CIRCULATION.selectionScreenPrompt": "选择要[gold]消耗[/gold]的[gold]手牌[/gold]。",
+  "SHOREMAGICIAN-SEA_BREEZE_CIRCULATION.description": "[gold]消耗[/gold][gold]手牌[/gold]中所有无[gold]附魔[/gold]的牌，对所有敌人造成{Damage:diff()}点伤害，次数等同于消耗的牌数（当前[blue]{CalculatedHits:diff()}[/blue]次）。",
 
   "SHOREMAGICIAN-TWIST_FATE.title": "扭曲命运",
   "SHOREMAGICIAN-TWIST_FATE.description": "取消[gold]弃牌堆[/gold]中所有[gold]附魔[/gold]，[gold]消耗[/gold][gold]弃牌堆[/gold]中所有诅咒或状态牌。\n若至少消耗了一张诅咒或状态牌，获得{IntangiblePower:diff()}层[gold]无实体[/gold]。",
@@ -279,5 +279,15 @@
   "SHOREMAGICIAN-RETRIBUTION.selectionScreenPrompt": "选择[gold]抽牌堆[/gold]中的一张牌[gold]变化[/gold]为[gold]海风[/gold]。",
 
   "SHOREMAGICIAN-TRADE_WIND.title": "信风",
-  "SHOREMAGICIAN-TRADE_WIND.description": "所有敌人在本回合失去{StrengthLoss:diff()}点[gold]力量[/gold]。\n往[gold]手牌[/gold]中加入一张[gold]海风[/gold]。"
+  "SHOREMAGICIAN-TRADE_WIND.description": "所有敌人在本回合失去{StrengthLoss:diff()}点[gold]力量[/gold]。\n往[gold]手牌[/gold]中加入一张[gold]海风[/gold]。",
+
+  "SHOREMAGICIAN-DAM_BREACH.title": "溃堤",
+  "SHOREMAGICIAN-DAM_BREACH.description": "造成{Damage:diff()}点伤害。\n本场战斗你每产生一张[gold]海风[/gold]，额外造成{BonusDamage:diff()}点伤害。",
+
+  "SHOREMAGICIAN-WATER_MILL.title": "水磨",
+  "SHOREMAGICIAN-WATER_MILL.description": "造成{Damage:diff()}点伤害。\n[gold]斩杀[/gold]时，战斗结束时为[gold]牌组[/gold]中的一张攻击牌[gold]附魔[/gold]：[purple]锋利[/purple][blue]{SharpAmount}[/blue]。",
+  "SHOREMAGICIAN-WATER_MILL.selectionScreenPrompt": "选择[gold]牌组[/gold]中的一张攻击牌以附加[purple]锋利[/purple]。",
+
+  "SHOREMAGICIAN-GO_WITH_THE_FLOW.title": "顺势",
+  "SHOREMAGICIAN-GO_WITH_THE_FLOW.description": "你本回合[gold]变化[/gold]出的牌在打出前耗能减少1点。"
 }

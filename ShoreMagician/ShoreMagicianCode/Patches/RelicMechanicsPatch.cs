@@ -25,6 +25,9 @@ public static class RelicMechanicsPatch
     private const string SlowAmountKey = "SlowAmount";
     private const string DisplayAmountKey = "DisplayAmount";
 
+    [ThreadStatic]
+    private static int? _pendingRestoredMinSelect;
+
     private static bool HasActiveStarfish(SlowPower slowPower) =>
         slowPower.Owner.IsEnemy
         && (slowPower.Owner.CombatState?.Players.Any(p => p.GetRelic<Starfish>() != null) ?? false);
@@ -162,15 +165,20 @@ public static class RelicMechanicsPatch
     [HarmonyPrefix]
     public static void FromDeckForEnchantmentSingleCardConfirmPrefix(
         IReadOnlyList<CardModel> cards,
-        ref CardSelectorPrefs prefs)
+        ref CardSelectorPrefs prefs,
+        out bool __state)
     {
+        __state = false;
         if (TestMode.IsOn)
             return;
 
         if (cards.Count > 0
+            && prefs.MinSelect > 0
             && cards.Count <= prefs.MinSelect
             && (prefs.RequireManualConfirmation || prefs.Cancelable))
         {
+            _pendingRestoredMinSelect = Math.Min(prefs.MinSelect, cards.Count);
+            __state = true;
             prefs = new CardSelectorPrefs(prefs.Prompt, 0, prefs.MaxSelect)
             {
                 Cancelable = prefs.Cancelable,
@@ -180,20 +188,33 @@ public static class RelicMechanicsPatch
         }
     }
 
+    [HarmonyPatch(
+        typeof(CardSelectCmd),
+        nameof(CardSelectCmd.FromDeckForEnchantment),
+        typeof(IReadOnlyList<CardModel>),
+        typeof(EnchantmentModel),
+        typeof(int),
+        typeof(CardSelectorPrefs))]
+    [HarmonyFinalizer]
+    public static void FromDeckForEnchantmentSingleCardConfirmFinalizer(bool __state)
+    {
+        if (__state)
+            _pendingRestoredMinSelect = null;
+    }
+
     [HarmonyPatch(typeof(NDeckEnchantSelectScreen), nameof(NDeckEnchantSelectScreen.ShowScreen))]
     [HarmonyPrefix]
     public static void NDeckEnchantSelectScreenRestoreMinSelectPrefix(ref CardSelectorPrefs prefs)
     {
-        if (prefs.MinSelect == 0
-            && prefs.MaxSelect >= 1
-            && (prefs.RequireManualConfirmation || prefs.Cancelable))
+        if (_pendingRestoredMinSelect is not { } restoredMin)
+            return;
+
+        _pendingRestoredMinSelect = null;
+        prefs = new CardSelectorPrefs(prefs.Prompt, restoredMin, Math.Max(restoredMin, prefs.MaxSelect))
         {
-            prefs = new CardSelectorPrefs(prefs.Prompt, prefs.MaxSelect)
-            {
-                Cancelable = prefs.Cancelable,
-                RequireManualConfirmation = prefs.RequireManualConfirmation,
-                UnpoweredPreviews = prefs.UnpoweredPreviews
-            };
-        }
+            Cancelable = prefs.Cancelable,
+            RequireManualConfirmation = prefs.RequireManualConfirmation,
+            UnpoweredPreviews = prefs.UnpoweredPreviews
+        };
     }
 }

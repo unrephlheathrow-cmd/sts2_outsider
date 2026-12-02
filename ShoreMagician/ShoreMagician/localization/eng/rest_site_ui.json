@@ -1,5 +1,5 @@
 {
   "OPTION_SAILCLOTH_ENCHANT.name": "Enchant",
-  "OPTION_SAILCLOTH_ENCHANT.description": "为[gold]牌组[/gold]中的一张牌[gold]附魔[/gold]：[purple]迅捷[/purple][blue]2[/blue]。",
-  "OPTION_SAILCLOTH_ENCHANT.descriptionDisabled": "[red]你没有可以附魔迅捷的牌。[/red]"
+  "OPTION_SAILCLOTH_ENCHANT.description": "[gold]Enchant[/gold] a card in your [gold]Deck[/gold] with [purple]Swift[/purple] [blue]2[/blue].",
+  "OPTION_SAILCLOTH_ENCHANT.descriptionDisabled": "[red]You have no cards that can be Enchanted with Swift.[/red]"
 }

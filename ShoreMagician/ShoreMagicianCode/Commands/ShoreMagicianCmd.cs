@@ -1,4 +1,5 @@
 using Godot;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -92,7 +93,7 @@ public static class ShoreMagicianCmd
         CardModel card,
         CardModel? cardSource) where T : CardModel
     {
-        if (!card.IsTransformable)
+        if (!card.IsTransformable || card.Pile == null || CombatManager.Instance.IsOverOrEnding)
             return null;
 
         Task<CardPileAddResult?> task;
@@ -108,7 +109,8 @@ public static class ShoreMagicianCmd
 
         var result = await task;
         var replacement = result?.cardAdded;
-        await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, replacement, cardSource);
+        if (replacement != null)
+            await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, replacement, cardSource);
         return replacement;
     }
 
@@ -226,23 +228,24 @@ public static class ShoreMagicianCmd
         CardModel card,
         CardModel? cardSource)
     {
-        if (!card.IsTransformable)
+        if (!card.IsTransformable || card.Pile == null || CombatManager.Instance.IsOverOrEnding)
             return null;
 
-        Task<CardPileAddResult> task;
+        Task<IEnumerable<CardPileAddResult>> task;
         _handlingTransformDepth++;
         try
         {
-            task = CardCmd.TransformToRandom(card, owner.RunState.Rng.CombatCardGeneration);
+            task = CardCmd.Transform([new CardTransformation(card)], owner.RunState.Rng.CombatCardGeneration);
         }
         finally
         {
             _handlingTransformDepth--;
         }
 
-        var result = await task;
-        var replacement = result.cardAdded;
-        await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, replacement, cardSource);
+        var res = (await task).FirstOrDefault();
+        var replacement = res.success ? res.cardAdded : null;
+        if (replacement != null)
+            await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, replacement, cardSource);
         return replacement;
     }
 
@@ -252,7 +255,7 @@ public static class ShoreMagicianCmd
         CardModel card,
         CardModel? cardSource)
     {
-        if (!card.IsTransformable)
+        if (!card.IsTransformable || card.Pile == null || CombatManager.Instance.IsOverOrEnding)
             return null;
 
         var rng = owner.RunState.Rng.CombatCardGeneration;
@@ -271,7 +274,8 @@ public static class ShoreMagicianCmd
 
             var res = await task;
             var rep = res?.cardAdded;
-            await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, rep, cardSource);
+            if (rep != null)
+                await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, rep, cardSource);
             return rep;
         }
 
@@ -306,22 +310,23 @@ public static class ShoreMagicianCmd
         }
         else
         {
-            Task<CardPileAddResult> task;
+            Task<IEnumerable<CardPileAddResult>> task;
             _handlingTransformDepth++;
             try
             {
-                task = CardCmd.TransformToRandom(card, rng);
+                task = CardCmd.Transform([new CardTransformation(card)], rng);
             }
             finally
             {
                 _handlingTransformDepth--;
             }
 
-            var res = await task;
-            replacement = res.cardAdded;
+            var res = (await task).FirstOrDefault();
+            replacement = res.success ? res.cardAdded : null;
         }
 
-        await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, replacement, cardSource);
+        if (replacement != null)
+            await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, replacement, cardSource);
         return replacement;
     }
 
@@ -331,7 +336,7 @@ public static class ShoreMagicianCmd
         CardModel card,
         CardModel? cardSource)
     {
-        if (!card.IsTransformable)
+        if (!card.IsTransformable || card.Pile == null || CombatManager.Instance.IsOverOrEnding)
             return null;
 
         var rng = owner.RunState.Rng.CombatCardGeneration;
@@ -383,22 +388,23 @@ public static class ShoreMagicianCmd
         }
         else
         {
-            Task<CardPileAddResult> task;
+            Task<IEnumerable<CardPileAddResult>> task;
             _handlingTransformDepth++;
             try
             {
-                task = CardCmd.TransformToRandom(card, rng);
+                task = CardCmd.Transform([new CardTransformation(card)], rng);
             }
             finally
             {
                 _handlingTransformDepth--;
             }
 
-            var res = await task;
-            replacement = res.cardAdded;
+            var res = (await task).FirstOrDefault();
+            replacement = res.success ? res.cardAdded : null;
         }
 
-        await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, replacement, cardSource);
+        if (replacement != null)
+            await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, replacement, cardSource);
         return replacement;
     }
 }

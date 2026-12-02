@@ -1,4 +1,5 @@
 using BaseLib.Abstracts;
+using BaseLib.Patches.UI;
 using Godot;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
@@ -34,6 +35,15 @@ public sealed class ShoreMagician : PlaceholderCharacterModel
     public override string CustomMapMarkerPath => "res://ShoreMagician/images/character/map_marker.png";
     public override string CustomRestSiteAnimPath => "res://ShoreMagician/scenes/rest_site.tscn";
     public override string CustomMerchantAnimPath => "res://ShoreMagician/scenes/merchant.tscn";
+    public override string CustomArmPointingTexturePath => "res://ShoreMagician/images/character/hands/multiplayer_hand_point.png";
+    public override string CustomArmRockTexturePath => "res://ShoreMagician/images/character/hands/multiplayer_hand_rock.png";
+    public override string CustomArmPaperTexturePath => "res://ShoreMagician/images/character/hands/multiplayer_hand_paper.png";
+    public override string CustomArmScissorsTexturePath => "res://ShoreMagician/images/character/hands/multiplayer_hand_scissors.png";
+    public override RelicIconData CustomYummyCookie => new(
+        "res://ShoreMagician/images/relics/shoremagician_cookie_big.png",
+        "res://ShoreMagician/images/relics/shoremagician_cookie.png",
+        "res://ShoreMagician/images/relics/shoremagician_cookie_outline.png"
+    );
     public override string CharacterTransitionSfx => "event:/sfx/ui/wipe_ironclad";
 
     public override CardPoolModel CardPool => ModelDb.CardPool<ShoreMagicianCardPool>();

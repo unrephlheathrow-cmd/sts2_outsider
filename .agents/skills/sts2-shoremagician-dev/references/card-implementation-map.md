@@ -14,7 +14,7 @@
 | 内部钩子 | `Events/ShoreMagicianHook.cs` 等 | 派发 `IModifyEnchantmentAmount`、`IOnCardEnchanted`、`IOnEnchantmentCleared`、`IOnCardTransformed` |
 | 法强与机制 Patch | `Patches/EnchantmentMagicPowerPatch.cs` | 条件 Strike Tag、排斥二次附魔、**营养汤 (`NutritiousSoup`) 放行 `ManaStrike`**、`MoonOfLighthousePower` 诅咒拦截、`Sharp`/`Nimble`/`Adroit`/`Swift`/`Sown` 法强与翻倍显示/结算、`CardModel.OnPlayWrapper` 翻倍消耗 |
 | 法强能力 | `Powers/MagicPower.cs`、`Powers/TempMagicPower.cs` | 永久/临时魔力强度，由 `player.GetMagicPowerAmount()` 读取 |
-| 战后奖励 | `Rewards/EnchantAdroitReward.cs` | 战后为牌组 1 张未附魔牌全局附魔 `Adroit(2)`（升级版 `经验汇总+` 为 `Adroit(3)`） |
+| 战后奖励 | `Rewards/EnchantAdroitReward.cs`、`Rewards/EnchantSharpReward.cs` | 战后为牌组 1 张牌全局附魔 `Adroit(2/3)`（`经验汇总`）或 `Sharp(2)`（`水磨`斩杀） |
 | 海风诅咒 | `Cards/Curse/SeaBreeze.cs` | `-1` 费不可打出诅咒（`MaxUpgradeLevel => 0`），回合末在手牌失 1 血 |
 | 初始遗物 | `Relics/EnchantedBuckler.cs` | 每回合首次打出附魔牌时获得 4 格挡 |
 
@@ -27,7 +27,7 @@
 | 附加 | `Affix` | `SHOREMAGICIAN-AFFIX` | 1 费技能，选攻击牌调 `EnchantCard<Sharp>(6→8)` |
 | 吸纳 | `Absorb` | `SHOREMAGICIAN-ABSORB` | 1 费技能，选任意可附魔手牌调 `EnchantCard<Adroit>(3→4)`（不限技能牌） |
 
-## 3. 白卡（`Cards/Common/`，已实装 11 张）
+## 3. 白卡（`Cards/Common/`，已实装 14 张）
 
 | 中文名 | 类名 | 费 | 类型 | 关键实现 |
 |---|---|---:|---|---|
@@ -35,13 +35,16 @@
 | 简短咒语 | `BriefIncantation` | 1→0 | Skill | 施加 `DoubleNextEnchantmentPower(1)` |
 | 魔导 | `ArcaneGuidance` | 1 | Attack | `7→10` 伤 + 施加 `手牌附魔数+1` 层 `VulnerablePower` |
 | 回转 | `Reversion` | 0 | Skill | **不消耗，获 2 费**；敲前清 1 张手牌附魔，**敲后可清附魔或升级（优先附魔）** |
-| 溢流 | `Overflow` | 1 | Attack | 全体 `4→5` 伤 ×3 段，置位 `MarkOverflowPlayed` |
+| 溢流 | `Overflow` | 1 | Attack | 全体 `4→5` 伤 ×2 段，置位 `MarkOverflowPlayed` |
 | 幻象震慑 | `PhantomShock` | 2 | Skill | `5→7` 防 ×2 段 + 全体 `WeakPower(1)` |
 | 蓄能 | `ChargeEnergy` | 1 | Skill | 施加 `TempMagicPower(3)`；敲后 `Retain` |
 | 竭尽打击 | `ExhaustingStrike` | 0 | Attack | `CardTag.Strike`，`11→15` 伤 + `ExhaustingStrikeCostPower`（其他牌加 1 费） |
-| 支流 | `Tributary` | 1 | Skill | `6` 防 + 仅选**手牌中**变化 `1→2` 张 |
+| 支流 | `Tributary` | 1 | Skill | `8` 防 + 仅选**手牌中**变化 `1→2` 张 |
 | 魔力打击 | `ManaStrike` | 1 | Attack | `10→13` 伤，手牌每有 1 张**其他附魔牌**额外 `+4`；附魔/溢流/**营养汤**时视作 Strike |
-| 凝滞的飞弹 | `StagnantMissile` | 2 | Attack | 施加**原版全局 `SlowPower(1)`**，随后造成 `15→17` 伤 |
+| 凝滞飞弹 | `StagnantMissile` | 2 | Attack | 施加**原版全局 `SlowPower(1)`**，随后造成 `15→17` 伤 |
+| 溃堤 | `DamBreach` | 1 | Attack | `9→12` 伤；本场战斗每产生 1 张 `SeaBreeze` 额外 `+3→6` 伤 |
+| 水磨 | `WaterMill` | 2 | Attack | `14→19` 伤（`CanBeGeneratedInCombat = false`）；`Fatal` 战后得 1 张攻击牌全局 `Sharp(2)` 奖励 |
+| 顺势 | `GoWithTheFlow` | 0 | Skill | 敲后 `Retain`；本回合变化出的牌在打出前耗能减 1（兼容本回合先变与后变） |
 
 ## 4. 蓝卡（`Cards/Uncommon/`，共 39 张：28 张已实装 + 11 张待实装）
 
@@ -61,14 +64,14 @@
 | 中文名 | 类名 | 费 | 关键实现 |
 |---|---|---:|---|
 | 浏览 | `Browse` | 1 | 抽 `3→4`，弃全部无附魔手牌，每张得 `2→3` 防 |
-| 触发 | `Trigger` | 1 | 仅从**手牌中**随机打出无附魔技能牌并附 `Adroit(3)`；敲后优先高费 |
+| 触发 | `Trigger` | 1 | 攻击牌：造成 `7` 伤，取消手牌中随机（敲后自选）1 张含附魔或升级牌的全部效果（附魔+升级）并得 `1` 法强 |
 | 静水流深 | `StillWaterGrace` | 1 | `8→10` 防 + `RetainEnchantedHandPower`；敲后 `Retain` |
 | 开源节流 | `Temperance` | 1 | 抽 3 + `DrawCardsNextTurnPower(2)` + `NoDrawPower(1)`；敲后 `Retain`（原名节制，避让原版重名） |
-| 汲水 | `DrawWater` | 0 | `Exhaust`（敲后移除），回 3 费 + 自施 `WeakPower(1)` + `VulnerablePower(1)` |
+| 汲水 | `DrawWater` | 0 | 不消耗，回 2 费 + 自施 `WeakPower(1)` 与 `VulnerablePower(1)`（敲后不给易伤） |
 | 暮光护身 | `TwilightWard` | 2 | `16→18` 防，对攻击意图敌人施 `WeakPower(2)` + 原版 `SlowPower(1)` |
 | 疏浚 | `Dredge` | 1→0 | `Exhaust`，`TransformCard` 至多 3 手牌 + 抽 2 张 |
 | 加速 | `Accelerate` | 1 | `8→11` 防 + 选 1 牌 `EnchantCard<Swift>(2)` |
-| 法术节点 | `SpellNode` | 0 | `3` 防（敲后 `Retain`），往抽/弃牌堆各加 1 张 `CreateClone()` 复制品 |
+| 法术节点 | `SpellNode` | 0 | 攻击牌：`Exhaust`，造成 `4` 伤（敲后 `Retain`），往抽/弃牌堆各加 1 张 `CreateClone()` 复制品 |
 | 醒神 | `Awaken` | 2 | `Exhaust`，消耗手牌所有（敲后可选若干）未附魔牌，每张得 `4→5` 防 |
 | 眩目闪光 | `DazzlingFlash` | 1 | 全体 `WeakPower(1→2)` + `MagicPower(2)` |
 | 感应 | `Resonance` | 2 | **抽 `5→6` 张** + 为手中至多 3 张攻击牌 `EnchantCard<Sharp>(2)` |
@@ -86,7 +89,7 @@
 | 28 | 入梦 | `EnterDream` | 1 | `PoorSleep`、`Soul` | 弃牌堆加 1 `PoorSleep`（「睡眠不佳」），抽牌堆加 3 `Soul`（敲后 `Soul+`） |
 | 29 | 道是无晴 | `FickleSky` | **2** | `Sown`、`ReplaceEnchantment` | **`13→15` 防**；**弃牌堆至多 2 牌**经 `ReplaceEnchantment<Sown>(1)` 改为播种（吃法强） |
 | 30 | 魔力过载 | `ManaOverload` | 2 | `Void`、`MagicPower` | 抽牌堆加 1 `Void`，得 1 `MagicPower` 与 `12→15` 防 |
-| 31 | 海风环流 | `SeaBreezeCirculation` | 0 | `Exhaust`、`SeaBreeze` | 消耗手牌任意张，每消耗 1 `SeaBreeze` 得 1 法强；弃牌堆加消耗总数 `SeaBreeze` |
+| 31 | 海风环流 | `SeaBreezeCirculation` | 2 | — | 攻击牌（无消耗）：消耗手牌所有无附魔牌，对全体敌人造成 `5/8` 伤×消耗数 |
 
 ### 4.4 能力（已实装 8 张）
 | 中文名 | 类名 | 费 | 对应 Power 类 | 关键实现 |
@@ -111,7 +114,7 @@
 | 行船 | `Voyage` | Phase 3C | 1 | 失 `1` `DexterityPower`，获 `2→3` 回合 `RetainHandPower` |
 | 湾潮 | `BayTide` | Phase 3C | 0 | 敲后 `Retain`，下回合少抽 3 牌，本回合 `DoubleDamagePower` 伤害翻倍 |
 | 洗冤 | `ClearInjustice` | Phase 3C | 1→0 | 本回合每变化/消耗 1 诅咒，抽 1 牌并获 1 `TempMagicPower` |
-| 西风海流 | `WesterlyCurrent` | Phase 3C | 1 | 本回合每变化/消耗/附魔 1 牌，全体打 `5→7`（按变化牌度量防重） |
+| 西风海流 | `WesterlyCurrent` | Phase 3C | 1 | 本回合每变化/消耗/附魔 1 牌，全体打 `10→14`（按变化牌度量防重） |
 | 遗忘 | `Oblivion` | Phase 3C | 1→0 | 将抽牌堆至多 3 张牌变为 `SeaBreeze` |
 
 ### 5.2 攻击牌（7 张 [待实现 Phase 3C]）

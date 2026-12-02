@@ -15,6 +15,12 @@ public sealed class ConvergeImpact : ShoreMagicianCardModel
     private const int MaxClearedEnchantments = 4;
     private int? _pendingSharpAmount;
 
+    protected override void DeepCloneFields()
+    {
+        base.DeepCloneFields();
+        _pendingSharpAmount = null;
+    }
+
     public ConvergeImpact() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
         WithDamage(5, 0);

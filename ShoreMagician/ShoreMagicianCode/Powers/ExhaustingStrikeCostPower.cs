@@ -10,7 +10,13 @@ namespace ShoreMagician.Code.Powers;
 
 public sealed class ExhaustingStrikeCostPower : ShoreMagicianPowerModel
 {
-    private readonly Dictionary<CardModel, int> _excludedCounts = new(ReferenceEqualityComparer.Instance);
+    private Dictionary<CardModel, int> _excludedCounts = new(ReferenceEqualityComparer.Instance);
+
+    protected override void DeepCloneFields()
+    {
+        base.DeepCloneFields();
+        _excludedCounts = new Dictionary<CardModel, int>(_excludedCounts, ReferenceEqualityComparer.Instance);
+    }
 
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;

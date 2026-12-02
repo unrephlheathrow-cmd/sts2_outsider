@@ -14,6 +14,7 @@ namespace ShoreMagician.Code.Powers;
 public sealed class ResonantMagicPower : ShoreMagicianPowerModel
 {
     public CardModel? IgnoreCurrentPlayCard { get; set; }
+    public int IgnoreStacksForCurrentPlay { get; set; }
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -25,17 +26,24 @@ public sealed class ResonantMagicPower : ShoreMagicianPowerModel
         if (cardPlay.Card.Owner?.Creature != Owner)
             return;
 
+        int effectiveAmount;
         if (ReferenceEquals(cardPlay.Card, IgnoreCurrentPlayCard))
         {
+            var ignoredStacks = IgnoreStacksForCurrentPlay;
             IgnoreCurrentPlayCard = null;
-            return;
+            IgnoreStacksForCurrentPlay = 0;
+            effectiveAmount = Amount - ignoredStacks;
+        }
+        else
+        {
+            effectiveAmount = Amount;
         }
 
-        if (!ShoreMagicianModel.WasEnchantedAtPlayStart(cardPlay.Card))
+        if (effectiveAmount <= 0 || !ShoreMagicianModel.WasEnchantedAtPlayStart(cardPlay.Card))
             return;
 
         Flash();
-        await PowerCmd.Apply<TempMagicPower>(choiceContext, Owner, Amount, Owner, null);
+        await PowerCmd.Apply<TempMagicPower>(choiceContext, Owner, effectiveAmount, Owner, null);
     }
 
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)

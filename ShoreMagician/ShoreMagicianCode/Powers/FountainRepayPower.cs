@@ -20,8 +20,14 @@ public sealed class FountainRepayPower : ShoreMagicianPowerModel
         public bool ActiveThisTurn;
     }
 
-    private readonly List<CastCountdown> _casts = [];
+    private List<CastCountdown> _casts = [];
     private int _energySpentThisTurn;
+
+    protected override void DeepCloneFields()
+    {
+        base.DeepCloneFields();
+        _casts = _casts.Select(c => new CastCountdown(c.RemainingTurns) { ActiveThisTurn = c.ActiveThisTurn }).ToList();
+    }
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
@@ -136,7 +142,7 @@ public sealed class FountainRepayPower : ShoreMagicianPowerModel
 
     internal static bool IsCombatVictory(CombatRoom room) =>
         !CombatManager.Instance.IsAboutToLose
-        && room.CombatState.Enemies.All(e => e.IsDead);
+        && room.CombatState.Enemies.Where(e => e.IsPrimaryEnemy).All(e => e.IsDead);
 }
 
 public sealed class FountainRepayRewardPower : ShoreMagicianPowerModel

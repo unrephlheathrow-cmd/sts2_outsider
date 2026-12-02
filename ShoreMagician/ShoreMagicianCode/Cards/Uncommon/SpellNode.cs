@@ -11,15 +11,18 @@ namespace ShoreMagician.Code.Cards.Uncommon;
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class SpellNode : ShoreMagicianCardModel
 {
-    public SpellNode() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public SpellNode() : base(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
-        WithBlock(3, 0);
+        WithDamage(4, 0);
+        WithKeywords(CardKeyword.Exhaust);
         WithKeyword(CardKeyword.Retain, UpgradeType.Add);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await CommonActions.CardBlock(this, cardPlay);
+        await CommonActions.CardAttack(this, cardPlay)
+            .WithHitFx("vfx/vfx_attack_slash")
+            .Execute(choiceContext);
 
         var drawCopy = CreateClone();
         var discardCopy = CreateClone();

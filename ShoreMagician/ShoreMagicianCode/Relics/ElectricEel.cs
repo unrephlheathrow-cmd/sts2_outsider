@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -36,7 +37,7 @@ public sealed class ElectricEel : ShoreMagicianRelicModel
 
     public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
-        if (_triggeredThisCombat || card.Owner != Owner || card.Type != CardType.Curse)
+        if (_triggeredThisCombat || card.Owner != Owner || card.Type != CardType.Curse || CombatManager.Instance.IsOverOrEnding)
             return;
 
         _triggeredThisCombat = true;

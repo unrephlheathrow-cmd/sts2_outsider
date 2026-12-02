@@ -13,7 +13,7 @@ public sealed class Tributary : ShoreMagicianCardModel
 {
     public Tributary() : base(1, CardType.Skill, CardRarity.Common, TargetType.Self)
     {
-        WithBlock(6, 0);
+        WithBlock(8, 0);
         WithCards(1, 1);
     }
 

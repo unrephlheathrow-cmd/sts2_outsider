@@ -9,8 +9,15 @@ namespace ShoreMagician.Code.Powers;
 
 public sealed class ConvergencePower : ShoreMagicianPowerModel
 {
-    private readonly List<ConvergenceEntry> _entries = [];
+    private List<ConvergenceEntry> _entries = [];
     private bool _isRemoving;
+
+    protected override void DeepCloneFields()
+    {
+        base.DeepCloneFields();
+        _entries = [.. _entries];
+        _isRemoving = false;
+    }
 
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;

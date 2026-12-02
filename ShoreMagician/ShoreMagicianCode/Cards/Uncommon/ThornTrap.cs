@@ -42,8 +42,8 @@ public sealed class ThornTrap : ShoreMagicianCardModel
         if (selected == null)
             return;
 
-        var target = selected.TargetType == TargetType.AnyEnemy
-            ? (cardPlay.Target?.IsAlive == true ? cardPlay.Target : Owner.RunState.Rng.CombatTargets.NextItem(Owner.GetAllOpponents()))
+        var target = selected.TargetType == TargetType.AnyEnemy && cardPlay.Target?.IsHittable == true
+            ? cardPlay.Target
             : null;
         await CardCmd.AutoPlay(choiceContext, selected, target);
     }

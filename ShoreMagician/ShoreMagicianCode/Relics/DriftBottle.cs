@@ -55,18 +55,15 @@ public sealed class DriftBottle : ShoreMagicianRelicModel
         if (_triggeredThisTurn || cardPlay.Card.Owner != Owner || cardPlay.Card.Type != CardType.Power)
             return;
 
-        if (Owner.Creature.CombatState is not { } cs || CombatManager.Instance.IsOverOrEnding)
+        if (Owner.Creature.CombatState == null || CombatManager.Instance.IsOverOrEnding)
+            return;
+
+        if (PileType.Draw.GetPile(Owner).Cards.Count + PileType.Discard.GetPile(Owner).Cards.Count == 0)
             return;
 
         _triggeredThisTurn = true;
         Status = RelicStatus.Normal;
-
-        var drawCards = PileType.Draw.GetPile(Owner).Cards;
-        if (drawCards.Count == 0)
-            return;
-
-        var bottomCard = drawCards[^1];
         Flash();
-        await CardCmd.AutoPlay(choiceContext, bottomCard, null, AutoPlayType.Default);
+        await CardPileCmd.AutoPlayFromDrawPile(choiceContext, Owner, 1, CardPilePosition.Bottom, false);
     }
 }

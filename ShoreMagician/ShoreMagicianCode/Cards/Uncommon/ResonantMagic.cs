@@ -19,9 +19,14 @@ public sealed class ResonantMagic : ShoreMagicianCardModel
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        var before = Owner.Creature.GetPower<ResonantMagicPower>()?.Amount ?? 0;
         await CommonActions.ApplySelf<ResonantMagicPower>(choiceContext, this);
         var power = Owner.Creature.GetPower<ResonantMagicPower>();
-        if (power != null)
+        var added = (power?.Amount ?? 0) - before;
+        if (power != null && added > 0)
+        {
             power.IgnoreCurrentPlayCard = this;
+            power.IgnoreStacksForCurrentPlay = added;
+        }
     }
 }

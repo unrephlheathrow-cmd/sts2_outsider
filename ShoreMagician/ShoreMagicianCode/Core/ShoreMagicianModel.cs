@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using ShoreMagician.Code.Cards.Curse;
 using ShoreMagician.Code.Events;
 
 namespace ShoreMagician.Code.Core;
@@ -28,8 +29,10 @@ public sealed class ShoreMagicianModel() : CustomSingletonModel(HookType.Combat)
         public bool CurseDrawnThisTurn;
         public int RedTideTriggersThisTurn;
         public int ClearInjusticeMagicGainedThisTurn;
+        public int SeaBreezeGeneratedThisCombat;
         public bool PreemptiveClaimedInFlight;
         public int DoubleNextReservedCount;
+        public List<CardModel> CardsTransformedThisTurn { get; } = [];
         public List<CardPlaySnapshot> ActivePlays { get; } = [];
     }
 
@@ -39,6 +42,32 @@ public sealed class ShoreMagicianModel() : CustomSingletonModel(HookType.Combat)
 
     public static TurnTracker GetTracker(Player player) =>
         player.PlayerCombatState is { } state ? (Trackers[state] ??= new TurnTracker()) : new TurnTracker();
+
+    public static int GetSeaBreezeGeneratedThisCombat(Player player) =>
+        GetTracker(player).SeaBreezeGeneratedThisCombat;
+
+    public static void DiscountTransformedCardsFromEarlierThisTurn(Player player, int amount, CardModel? excludeCard = null)
+    {
+        if (amount <= 0)
+            return;
+
+        var cards = GetTracker(player).CardsTransformedThisTurn;
+        for (var i = cards.Count - 1; i >= 0; i--)
+        {
+            var card = cards[i];
+            if (ReferenceEquals(card, excludeCard))
+                continue;
+
+            if (card.Pile?.Type.IsCombatPile() != true)
+            {
+                cards.RemoveAt(i);
+                continue;
+            }
+
+            if (!card.EnergyCost.CostsX && card.EnergyCost.GetWithModifiers(CostModifiers.None) >= 0)
+                card.EnergyCost.AddUntilPlayed(-amount);
+        }
+    }
 
     public static int GetEnchantedCardsPlayedThisTurn(Player player) =>
         GetTracker(player).EnchantedCardsPlayedThisTurn;
@@ -124,16 +153,40 @@ public sealed class ShoreMagicianModel() : CustomSingletonModel(HookType.Combat)
             t.ClearInjusticeMagicGainedThisTurn = 0;
             t.PreemptiveClaimedInFlight = false;
             t.DoubleNextReservedCount = 0;
+            t.CardsTransformedThisTurn.Clear();
             t.ActivePlays.Clear();
         }
 
         return Task.CompletedTask;
     }
 
+    public override Task AfterCardGeneratedForCombat(CardModel card, Player? creator)
+    {
+        if (card is SeaBreeze && (creator ?? card.Owner) is { } owner)
+            GetTracker(owner).SeaBreezeGeneratedThisCombat++;
+
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        if (cardPlay.Card.Owner is { } owner)
+            GetTracker(owner).CardsTransformedThisTurn.Remove(cardPlay.Card);
+
+        return Task.CompletedTask;
+    }
+
     public Task OnCardTransformed(PlayerChoiceContext ctx, Player player, CardModel originalCard, CardModel? newCard, CardModel? source)
     {
-        if (newCard?.Type == CardType.Attack)
-            GetTracker(player).TransformedAttackThisTurn = true;
+        var tracker = GetTracker(player);
+        tracker.CardsTransformedThisTurn.Remove(originalCard);
+        if (newCard != null)
+        {
+            if (!tracker.CardsTransformedThisTurn.Contains(newCard))
+                tracker.CardsTransformedThisTurn.Add(newCard);
+            if (newCard.Type == CardType.Attack)
+                tracker.TransformedAttackThisTurn = true;
+        }
         return Task.CompletedTask;
     }
 

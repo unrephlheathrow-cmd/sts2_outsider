@@ -18,6 +18,8 @@ public sealed class SeaBreeze : ShoreMagicianCardModel
     }
 
     public override int MaxUpgradeLevel => 0;
+    public override bool CanBeGeneratedInCombat => false;
+    public override bool CanBeGeneratedByModifiers => false;
     public override bool HasTurnEndInHandEffect => true;
 
     protected override async Task OnTurnEndInHand(PlayerChoiceContext choiceContext)

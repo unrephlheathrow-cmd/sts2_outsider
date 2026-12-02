@@ -27,8 +27,5 @@
         <MakeDir Directories="$(ModsPath)$(ModOutputFolder)/"/>
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)$(ModOutputFolder)/"/>
         <Copy SourceFiles="ShoreMagician.json" DestinationFolder="$(ModsPath)$(ModOutputFolder)/"/>
-        <Copy SourceFiles="$(TargetDir)$(TargetName).pdb"
-              DestinationFolder="$(ModsPath)$(ModOutputFolder)/"
-              Condition="Exists('$(TargetDir)$(TargetName).pdb')"/>
     </Target>
 </Project>

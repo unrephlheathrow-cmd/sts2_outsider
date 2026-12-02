@@ -12,7 +12,7 @@ public sealed class WesterlyCurrent : ShoreMagicianCardModel
 {
     public WesterlyCurrent() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
     {
-        WithPower<WesterlyCurrentPower>(5, 2, false);
+        WithPower<WesterlyCurrentPower>(10, 4, false);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

@@ -3,56 +3,67 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Enchantments;
 using ShoreMagician.Code.Abstract;
 using ShoreMagician.Code.Character;
 using ShoreMagician.Code.Commands;
 using ShoreMagician.Code.Extensions;
+using ShoreMagician.Code.Powers;
 
 namespace ShoreMagician.Code.Cards.Uncommon;
 
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class Trigger : ShoreMagicianCardModel
 {
-    public Trigger() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public Trigger() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
     {
-        WithVar("AdroitAmount", 3);
-        WithEnchantmentTip<Adroit>(3);
+        WithDamage(7, 0);
+        WithPower<MagicPower>(1, 0, true);
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var candidates = Owner.GetHand()
-            .Where(c => c != this
-                && c.Type == CardType.Skill
-                && c.Enchantment == null
-                && !c.Keywords.Contains(CardKeyword.Unplayable)
-                && ShoreMagicianCmd.CanEnchantWith<Adroit>(c))
-            .ToList();
+        await CommonActions.CardAttack(this, cardPlay)
+            .WithHitFx("vfx/vfx_attack_slash")
+            .Execute(choiceContext);
 
-        if (candidates.Count == 0)
-            return;
+        static bool HasStripEffects(CardModel c, CardModel self) =>
+            c != self && (c.Enchantment != null || c.IsUpgraded);
 
+        CardModel? targetCard;
         if (IsUpgraded)
         {
-            var currentEnergy = Math.Max(0, Owner.PlayerCombatState?.Energy ?? 0);
-            int EffectiveRankCost(CardModel c) => c.EnergyCost.CostsX
-                ? currentEnergy
-                : Math.Max(0, c.EnergyCost.GetWithModifiers(CostModifiers.All));
-
-            var maxCost = candidates.Max(EffectiveRankCost);
-            candidates = candidates.Where(c => EffectiveRankCost(c) == maxCost).ToList();
+            targetCard = await CommonActions.SelectSingleCard(
+                this,
+                SelectionScreenPrompt,
+                choiceContext,
+                PileType.Hand,
+                c => HasStripEffects(c, this));
+        }
+        else
+        {
+            var candidates = Owner.GetHand().Where(c => HasStripEffects(c, this)).ToList();
+            targetCard = candidates.Count > 0
+                ? Owner.RunState.Rng.CombatCardGeneration.NextItem(candidates)
+                : null;
         }
 
-        var chosen = Owner.RunState.Rng.CombatCardGeneration.NextItem(candidates);
-        if (chosen == null)
+        if (targetCard == null)
             return;
 
-        await ShoreMagicianCmd.EnchantCard<Adroit>(choiceContext, Owner, chosen, DynamicVars["AdroitAmount"].IntValue, this);
+        var stripped = false;
+        if (targetCard.Enchantment != null)
+        {
+            if (await ShoreMagicianCmd.ClearEnchantment(choiceContext, Owner, targetCard, this))
+                stripped = true;
+        }
 
-        var target = chosen.TargetType == TargetType.AnyEnemy
-            ? Owner.RunState.Rng.CombatTargets.NextItem(Owner.GetAllOpponents())
-            : null;
-        await CardCmd.AutoPlay(choiceContext, chosen, target);
+        if (targetCard.IsUpgraded)
+        {
+            CardCmd.Downgrade(targetCard);
+            stripped = true;
+        }
+
+        if (stripped)
+            await CommonActions.ApplySelf<MagicPower>(choiceContext, this);
     }
 }

@@ -19,7 +19,7 @@ public sealed class Overflow : ShoreMagicianCardModel
     {
         ShoreMagicianModel.MarkOverflowPlayed(Owner);
         await CommonActions.CardAttack(this, cardPlay)
-            .WithHitCount(3)
+            .WithHitCount(2)
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
     }

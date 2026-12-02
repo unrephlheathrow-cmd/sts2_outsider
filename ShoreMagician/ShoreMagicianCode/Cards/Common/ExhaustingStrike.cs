@@ -23,8 +23,10 @@ public sealed class ExhaustingStrike : ShoreMagicianCardModel
             .WithHitFx("vfx/vfx_attack_slash")
             .Execute(choiceContext);
 
+        var before = Owner.Creature.GetPower<ExhaustingStrikeCostPower>()?.Amount ?? 0;
         await PowerCmd.Apply<ExhaustingStrikeCostPower>(choiceContext, Owner.Creature, 1m, Owner.Creature, this);
         var costPower = Owner.Creature.GetPower<ExhaustingStrikeCostPower>();
-        costPower?.RegisterExcluded(this);
+        if (costPower != null && costPower.Amount > before)
+            costPower.RegisterExcluded(this);
     }
 }

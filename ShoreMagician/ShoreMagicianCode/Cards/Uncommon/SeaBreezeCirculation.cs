@@ -2,58 +2,46 @@ using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using ShoreMagician.Code.Abstract;
-using ShoreMagician.Code.Cards.Curse;
 using ShoreMagician.Code.Character;
-using ShoreMagician.Code.Commands;
 using ShoreMagician.Code.Extensions;
-using ShoreMagician.Code.Powers;
 
 namespace ShoreMagician.Code.Cards.Uncommon;
 
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class SeaBreezeCirculation : ShoreMagicianCardModel
 {
-    public SeaBreezeCirculation() : base(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+    public SeaBreezeCirculation() : base(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
     {
-        WithKeywords(CardKeyword.Exhaust);
-        WithPower<MagicPower>(1, 1, true);
-        WithTips(_ => [HoverTipFactory.FromCard<SeaBreeze>()]);
+        WithDamage(5, 3);
+        WithVars(
+            new CalculationBaseVar(0m),
+            new CalculationExtraVar(1m),
+            new CalculatedHitCountVar("CalculatedHits")
+                .WithMultiplier((card, _) => card.Owner?.GetHand().Count(c => c != card && c.Enchantment == null) ?? 0));
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var handCount = Owner.GetHand().Count(c => c != this);
-        if (handCount == 0)
-            return;
+        var unenchanted = Owner.GetHand().Where(c => c != this && c.Enchantment == null).ToList();
+        var exhaustedCount = 0;
 
-        var chosen = (await CommonActions.SelectCards(
-            this,
-            SelectionScreenPrompt,
-            choiceContext,
-            PileType.Hand,
-            c => c != this,
-            0,
-            handCount)).ToList();
-
-        if (chosen.Count == 0)
-            return;
-
-        var seaBreezeCount = chosen.Count(c => c is SeaBreeze);
-        foreach (var card in chosen)
-            await CardCmd.Exhaust(choiceContext, card);
-
-        if (seaBreezeCount > 0)
+        foreach (var card in unenchanted)
         {
-            var magicPerCurse = DynamicVars["MagicPower"].IntValue;
-            await PowerCmd.Apply<MagicPower>(choiceContext, Owner.Creature, seaBreezeCount * magicPerCurse, Owner.Creature, this);
+            if (card.Pile?.Type != PileType.Hand)
+                continue;
+
+            await CardCmd.Exhaust(choiceContext, card);
+            exhaustedCount++;
         }
 
-        await ShoreMagicianCmd.AddGeneratedCardsToCombat<SeaBreeze>(
-            Owner,
-            chosen.Count,
-            PileType.Discard,
-            CardPilePosition.Bottom);
+        if (exhaustedCount > 0)
+        {
+            await CommonActions.CardAttack(this, cardPlay)
+                .WithHitCount(exhaustedCount)
+                .WithHitFx("vfx/vfx_attack_slash")
+                .Execute(choiceContext);
+        }
     }
 }

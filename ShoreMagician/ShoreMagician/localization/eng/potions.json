@@ -1,12 +1,12 @@
 {
   "SHOREMAGICIAN-CONCENTRATED_MAGIC_POTION.title": "Concentrated Magic",
-  "SHOREMAGICIAN-CONCENTRATED_MAGIC_POTION.description": "为手牌中的一张攻击牌[gold]附魔[/gold]：[purple]锋利[/purple][blue]{SharpAmount}[/blue]。",
-  "SHOREMAGICIAN-CONCENTRATED_MAGIC_POTION.selectionScreenPrompt": "选择一张攻击牌以附加[purple]锋利[/purple]。",
+  "SHOREMAGICIAN-CONCENTRATED_MAGIC_POTION.description": "[gold]Enchant[/gold] an Attack in your [gold]Hand[/gold] with [purple]Sharp[/purple] [blue]{SharpAmount}[/blue].",
+  "SHOREMAGICIAN-CONCENTRATED_MAGIC_POTION.selectionScreenPrompt": "Choose an Attack to [gold]Enchant[/gold] with [purple]Sharp[/purple].",
 
   "SHOREMAGICIAN-DISTORTED_MEMORY_POTION.title": "Distorted Memory",
-  "SHOREMAGICIAN-DISTORTED_MEMORY_POTION.description": "将手牌中至多{Cards}张牌[gold]变化[/gold]为0费牌。",
-  "SHOREMAGICIAN-DISTORTED_MEMORY_POTION.selectionScreenPrompt": "选择至多3张要[gold]变化[/gold]为0费牌的手牌。",
+  "SHOREMAGICIAN-DISTORTED_MEMORY_POTION.description": "[gold]Transform[/gold] up to {Cards} cards in your [gold]Hand[/gold] into 0-cost cards.",
+  "SHOREMAGICIAN-DISTORTED_MEMORY_POTION.selectionScreenPrompt": "Choose up to 3 cards in your [gold]Hand[/gold] to [gold]Transform[/gold] into 0-cost cards.",
 
   "SHOREMAGICIAN-WARDING_ELIXIR_POTION.title": "Warding Elixir",
-  "SHOREMAGICIAN-WARDING_ELIXIR_POTION.description": "将[gold]手牌[/gold]和[gold]抽牌堆[/gold]中的所有诅咒和状态牌[gold]变化[/gold]为0费、可打出且带有[gold]消耗[/gold]的[gold]海风[/gold]。"
+  "SHOREMAGICIAN-WARDING_ELIXIR_POTION.description": "[gold]Transform[/gold] ALL Curses and Statuses in your [gold]Hand[/gold] and [gold]Draw Pile[/gold] into playable, 0-cost [gold]Sea Breeze[/gold] cards with [gold]Exhaust[/gold]."
 }

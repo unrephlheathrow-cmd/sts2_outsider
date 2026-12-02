@@ -137,5 +137,9 @@
 
   "SHOREMAGICIAN-WUDING_RIVER_UPGRADED_POWER.title": "无定河+",
   "SHOREMAGICIAN-WUDING_RIVER_UPGRADED_POWER.description": "已[gold]附魔[/gold]的牌可再次[gold]附魔[/gold]（同类数值叠加，不同类替换覆盖）；[gold]变化[/gold]出的牌均已[gold]升级[/gold]且带有随机[gold]附魔[/gold]。",
-  "SHOREMAGICIAN-WUDING_RIVER_UPGRADED_POWER.smartDescription": "已[gold]附魔[/gold]的牌可再次[gold]附魔[/gold]（同类数值叠加，不同类替换覆盖）；[gold]变化[/gold]出的牌均已[gold]升级[/gold]且带有随机[gold]附魔[/gold]。"
+  "SHOREMAGICIAN-WUDING_RIVER_UPGRADED_POWER.smartDescription": "已[gold]附魔[/gold]的牌可再次[gold]附魔[/gold]（同类数值叠加，不同类替换覆盖）；[gold]变化[/gold]出的牌均已[gold]升级[/gold]且带有随机[gold]附魔[/gold]。",
+
+  "SHOREMAGICIAN-GO_WITH_THE_FLOW_POWER.title": "顺势",
+  "SHOREMAGICIAN-GO_WITH_THE_FLOW_POWER.description": "本回合内[gold]变化[/gold]出的牌在打出前耗能减少[blue]X[/blue]点。",
+  "SHOREMAGICIAN-GO_WITH_THE_FLOW_POWER.smartDescription": "本回合内[gold]变化[/gold]出的牌在打出前耗能减少[blue]{Amount}[/blue]点。"
 }

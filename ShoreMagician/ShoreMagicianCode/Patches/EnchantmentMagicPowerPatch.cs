@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Enchantments;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
@@ -15,6 +16,7 @@ using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
 using MegaCrit.Sts2.Core.Random;
+using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.ValueProps;
 using ShoreMagician.Code.Cards.Common;
 using ShoreMagician.Code.Cards.Uncommon;
@@ -68,10 +70,10 @@ public static class EnchantmentMagicPowerPatch
 
     [HarmonyPatch(typeof(EnchantmentModel), nameof(EnchantmentModel.CanEnchant), [typeof(CardModel)])]
     [HarmonyPrefix]
-    public static bool EnchantmentCanEnchantPrefix(EnchantmentModel __instance, CardModel card, ref bool __result, out bool __state)
+    public static bool EnchantmentCanEnchantPrefix(EnchantmentModel __instance, CardModel? card, ref bool __result, out bool __state)
     {
         __state = false;
-        if (card.Enchantment == null)
+        if (card == null || card.Enchantment == null)
             return true;
 
         var isSameType = card.Enchantment.GetType() == __instance.GetType();
@@ -124,9 +126,9 @@ public static class EnchantmentMagicPowerPatch
 
     [HarmonyPatch(typeof(EnchantmentModel), nameof(EnchantmentModel.CanEnchant), [typeof(CardModel)])]
     [HarmonyPostfix]
-    public static void EnchantmentCanEnchantPostfix(EnchantmentModel __instance, CardModel card, ref bool __result)
+    public static void EnchantmentCanEnchantPostfix(EnchantmentModel __instance, CardModel? card, ref bool __result)
     {
-        if (!__result || card.Enchantment == null || _allowReplaceEnchantmentDepth > 0)
+        if (!__result || card?.Enchantment == null || _allowReplaceEnchantmentDepth > 0)
             return;
 
         if (card.Owner?.Character is not Character.ShoreMagician)
@@ -178,6 +180,9 @@ public static class EnchantmentMagicPowerPatch
     [HarmonyPostfix]
     public static void NutritiousSoupAfterObtainedPostfix(NutritiousSoup __instance)
     {
+        if (__instance.Owner == null)
+            return;
+
         var ember = ModelDb.Enchantment<TezcatarasEmber>();
         foreach (var card in PileType.Deck.GetPile(__instance.Owner).Cards.ToList())
         {
@@ -185,9 +190,12 @@ public static class EnchantmentMagicPowerPatch
                 continue;
 
             CardCmd.Enchant<TezcatarasEmber>(card, 1m);
-            var vfx = NCardEnchantVfx.Create(card);
-            if (vfx != null)
-                NRun.Instance?.GlobalUi.CardPreviewContainer.AddChildSafely(vfx);
+            if (!TestMode.IsOn)
+            {
+                var vfx = NCardEnchantVfx.Create(card);
+                if (vfx != null)
+                    NRun.Instance?.GlobalUi.CardPreviewContainer.AddChildSafely(vfx);
+            }
         }
     }
 
@@ -217,30 +225,58 @@ public static class EnchantmentMagicPowerPatch
     }
 
     // 0d. Dispatch ShoreMagicianHook.OnCardTransformed for non-ShoreMagicianCmd in-combat transforms (vanilla / cross-class).
-    [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Transform), [typeof(CardModel), typeof(CardModel), typeof(CardPreviewStyle)])]
-    [HarmonyPostfix]
-    public static void CardCmdTransformPostfix(CardModel original, ref Task<CardPileAddResult?> __result)
+    [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Transform), [typeof(IEnumerable<CardTransformation>), typeof(Rng), typeof(CardPreviewStyle)])]
+    [HarmonyPrefix]
+    public static void CardCmdTransformBatchPrefix(
+        ref IEnumerable<CardTransformation> transformations,
+        out List<(CardModel? Original, Player? Owner, bool WasInCombat)>? __state)
     {
-        if (ShoreMagicianCmd.IsHandlingTransform || !original.IsInCombat || original.Owner == null)
+        __state = null;
+        if (ShoreMagicianCmd.IsHandlingTransform)
             return;
 
-        __result = WrapVanillaTransformAsync(__result, original);
+        var list = transformations.ToList();
+        transformations = list;
+        if (!list.Any(t => t.Original is { IsInCombat: true, Owner: not null }))
+            return;
+
+        __state = list.Select(t => ((CardModel?)t.Original, t.Original?.Owner, t.Original?.IsInCombat == true)).ToList();
     }
 
-    private static async Task<CardPileAddResult?> WrapVanillaTransformAsync(Task<CardPileAddResult?> inner, CardModel original)
+    [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Transform), [typeof(IEnumerable<CardTransformation>), typeof(Rng), typeof(CardPreviewStyle)])]
+    [HarmonyPostfix]
+    public static void CardCmdTransformBatchPostfix(
+        List<(CardModel? Original, Player? Owner, bool WasInCombat)>? __state,
+        ref Task<IEnumerable<CardPileAddResult>> __result)
     {
-        var result = await inner;
-        if (result?.cardAdded is { } replacement && original.Owner != null)
+        if (__state == null)
+            return;
+
+        __result = WrapVanillaTransformBatchAsync(__result, __state);
+    }
+
+    private static async Task<IEnumerable<CardPileAddResult>> WrapVanillaTransformBatchAsync(
+        Task<IEnumerable<CardPileAddResult>> inner,
+        List<(CardModel? Original, Player? Owner, bool WasInCombat)> tracked)
+    {
+        var results = (await inner).ToList();
+        var count = Math.Min(tracked.Count, results.Count);
+        for (var i = 0; i < count; i++)
         {
-            await ShoreMagicianHook.OnCardTransformed(
-                new BlockingPlayerChoiceContext(),
-                original.Owner,
-                original,
-                replacement,
-                null);
+            var (original, owner, wasInCombat) = tracked[i];
+            var res = results[i];
+            if (original != null && wasInCombat && owner != null && res.success && res.cardAdded is { } replacement)
+            {
+                await ShoreMagicianHook.OnCardTransformed(
+                    new BlockingPlayerChoiceContext(),
+                    owner,
+                    original,
+                    replacement,
+                    null);
+            }
         }
 
-        return result;
+        return results;
     }
 
     // 1. DisplayAmount on card enchantment badge shows final effective value.
@@ -292,7 +328,11 @@ public static class EnchantmentMagicPowerPatch
     public static void SharpDamagePostfix(Sharp __instance, ValueProp props, ref decimal __result)
     {
         if (props.IsPoweredAttack() && __instance.HasCard && __instance.Card.IsInCombat)
-            __result = __instance.GetEffectiveAmount();
+        {
+            var delta = __instance.GetEffectiveAmount() - __instance.Amount;
+            if (delta != 0)
+                __result += delta;
+        }
     }
 
     // 5. Nimble adds effective amount to block.
@@ -301,7 +341,11 @@ public static class EnchantmentMagicPowerPatch
     public static void NimbleBlockPostfix(Nimble __instance, ref decimal __result)
     {
         if (__instance.HasCard && __instance.Card.IsInCombat)
-            __result = __instance.GetEffectiveAmount();
+        {
+            var delta = __instance.GetEffectiveAmount() - __instance.Amount;
+            if (delta != 0)
+                __result += delta;
+        }
     }
 
     // 6. Adroit computes BlockVar = effective amount both for preview and execution.
@@ -334,7 +378,10 @@ public static class EnchantmentMagicPowerPatch
     [HarmonyPrefix]
     public static bool SwiftOnPlayPrefix(Swift __instance, PlayerChoiceContext choiceContext, ref Task __result)
     {
-        if (!__instance.HasCard || !__instance.Card.IsInCombat)
+        if (!__instance.HasCard
+            || !__instance.Card.IsInCombat
+            || __instance.Status != EnchantmentStatus.Normal
+            || __instance.GetEffectiveAmount() == __instance.Amount)
             return true;
 
         __result = ExecuteSwiftAsync(__instance, choiceContext);
@@ -358,7 +405,10 @@ public static class EnchantmentMagicPowerPatch
     [HarmonyPrefix]
     public static bool SownOnPlayPrefix(Sown __instance, ref Task __result)
     {
-        if (!__instance.HasCard || !__instance.Card.IsInCombat)
+        if (!__instance.HasCard
+            || !__instance.Card.IsInCombat
+            || __instance.Status != EnchantmentStatus.Normal
+            || __instance.GetEffectiveAmount() == __instance.Amount)
             return true;
 
         __result = ExecuteSownAsync(__instance);
@@ -387,7 +437,7 @@ public static class EnchantmentMagicPowerPatch
 
         var tracker = ShoreMagicianModel.GetTracker(__instance.Owner);
         var wasEnchanted = __instance.Enchantment != null;
-        var isBoosted = __instance.Enchantment.IsBoostedEnchantment();
+        var isBoosted = __instance.Enchantment.IsActiveBoostedEnchantment();
 
         var usePreemptive = isBoosted
             && __instance.Owner.Creature.HasPower<PreemptiveVoicePower>()
@@ -452,7 +502,7 @@ public static class EnchantmentMagicPowerPatch
                         await PowerCmd.Decrement(doublePower);
                 }
 
-                if (snapshot.WasEnchantedAtStart && card is not PreemptiveVoice)
+                if (snapshot.WasEnchantedAtStart && (snapshot.ClaimedPreemptiveVoice || card is not PreemptiveVoice))
                     tracker.EnchantedCardsPlayedThisTurn++;
             }
         }
