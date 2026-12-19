@@ -39,10 +39,10 @@ $dotnet = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet\dotnet.exe'
 $env:DOTNET_ROOT = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet'
 
 # 构建 Release 并重新打包 SpearGuard.pck（排除 Tests/）
-& $dotnet publish 'd:\experiment\sts2_shoremagician\SpearGuard\SpearGuard.csproj' -c Release --no-restore --nologo
+& $dotnet publish 'd:\experiment\sts2_outsider\SpearGuard\SpearGuard.csproj' -c Release --no-restore --nologo
 
 # 运行全部无头自动化测试（ExportDebug）
-powershell -ExecutionPolicy Bypass -File 'd:\experiment\sts2_shoremagician\SpearGuard\build\test.ps1'
+powershell -ExecutionPolicy Bypass -File 'd:\experiment\sts2_outsider\SpearGuard\build\test.ps1'
 ```
 
 完成新批次卡牌或机制并通过测试后，同步更新 `SpearGuard/docs/开发与交接文档.md`、`SpearGuard/docs/着甲侍卫_角色与架构设计文档.md` 与 `SpearGuard/README.md`。

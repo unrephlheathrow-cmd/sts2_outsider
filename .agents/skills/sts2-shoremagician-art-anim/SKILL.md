@@ -22,7 +22,7 @@ description: >-
    - 全程仅使用本机已有工具：
      - **图像处理 / 网格与 `.tscn` 生成**：Windows PowerShell + 内置 `.NET System.Drawing`（注意 `Add-Type` 为 **C# 5 语法**：禁止 `$"..."`、`using var`、目标类型 `new()`）。
      - **WebP 解码 / GPU 渲染验收 / 资源导入 / `.pck` 打包**：本机 Godot `D:\download\Godot_v4.5.1-stable_win64.exe\Godot_v4.5.1-stable_win64_console.exe`。
-     - **C# Release 编译**：`& "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe" build "d:\experiment\sts2_shoremagician\ShoreMagician\ShoreMagician.csproj" -c Release --no-restore`。
+     - **C# Release 编译**：`& "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe" build "d:\experiment\sts2_outsider\ShoreMagician\ShoreMagician.csproj" -c Release --no-restore`。
 2. **高清原图严禁经聊天框传输**：
    - 聊天框上传图片会被自动压缩降采样为 `1024px` 宽有损 JPG（如 `5504×3072` 会被压成 `1024×571` / `98 KB`），导致选人界面等大图发糊。
    - **标准交接法**：请用户直接把高清原图放进 `_dev_archive/art_refs/` 对应子目录并告知文件名，再由本机直接读取处理。
@@ -30,7 +30,7 @@ description: >-
    - 替换任何现有 `.tscn` 或美术图层前，先备份至 `_dev_archive/old_assets/`。
    - 所有一次性脚本、坐标网格图、GPU 验收拼图放在当前对话的 `scratch/` 目录，**严禁**留在 `ShoreMagician/` 中被 `pack_mod.gd` 打进 `.pck`。
 4. **发布目录双校验**：
-   - 每次资源或代码更新后，游戏目录 `d:\driver\steam\steamapps\common\Slay the Spire 2\mods\ShoreMagician\` 与上传目录 `d:\experiment\sts2_shoremagician\SteamUpload\` **必须且仅包含完全一致的 3 个文件**（`ShoreMagician.dll`、`ShoreMagician.pck`、`ShoreMagician.json`），并用 SHA256 校验 `[MATCH]`。
+   - 每次资源或代码更新后，游戏目录 `d:\driver\steam\steamapps\common\Slay the Spire 2\mods\ShoreMagician\` 与上传目录 `d:\experiment\sts2_outsider\SteamUpload\` **必须且仅包含完全一致的 3 个文件**（`ShoreMagician.dll`、`ShoreMagician.pck`、`ShoreMagician.json`），并用 SHA256 校验 `[MATCH]`。
 
 ---
 

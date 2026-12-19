@@ -11,7 +11,7 @@ description: >-
 
 本 Skill 为 **Coastal Sorcerer（海岸术士）** 角色 Mod（内部 ID 沿用 `ShoreMagician`）的强制开发规范（对应文本总纲 [开发架构标准.md](../../../_dev_archive/docs/开发架构标准.md)）。执行任何编码任务前，严格遵循以下约束，**严禁猜测未验证的 API**。
 
-## Project Token Guardrails (sts2_shoremagician)
+## Project Token Guardrails (sts2_outsider)
 - **Hard Ignore:** Never search, list, or read `.godot/`, `build/`, `_dev_archive/`, `*.import`, or binary assets (`images/**/*.png`) unless explicitly requested.
 - **Multimodal Isolation:** Do not inspect or attach `.png` card/art files during pure coding or refactoring tasks.
 - **Reference First:** Before running broad codebase searches for STS2 APIs, card wiring, or asset specs, read the relevant doc under `.agents/skills/sts2-shoremagician-dev/references/` (`api-cheatsheet.md`, `card-implementation-map.md`) or `.agents/skills/sts2-shoremagician/references/`.

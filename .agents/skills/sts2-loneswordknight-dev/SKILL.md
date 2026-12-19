@@ -43,7 +43,7 @@ description: >-
 ```powershell
 $dotnet = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet\dotnet.exe'
 $godot  = 'D:\download\Godot_v4.5.1-stable_win64.exe\Godot_v4.5.1-stable_win64_console.exe'
-$root   = 'd:\experiment\sts2_shoremagician\LoneSwordKnight'
+$root   = 'd:\experiment\sts2_outsider\LoneSwordKnight'
 $outPck = 'd:\driver\steam\steamapps\common\Slay the Spire 2\mods\LoneSwordKnight\LoneSwordKnight.pck'
 
 # 1. 新图片写入后刷新 .import / .ctex

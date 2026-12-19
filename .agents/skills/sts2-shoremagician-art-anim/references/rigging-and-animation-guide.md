@@ -70,7 +70,7 @@
 - 在本机 GPU 上直接实例化场景并 `anim.seek(t, true)` + `await process_frame` × 2 后保存 `root.get_texture().get_image().save_png(...)`：
   ```powershell
   $godot = 'D:\download\Godot_v4.5.1-stable_win64.exe\Godot_v4.5.1-stable_win64_console.exe'
-  & $godot --path 'd:\experiment\sts2_shoremagician\ShoreMagician' --rendering-driver opengl3 --resolution 1280x720 -s '<scratch>\capture_scene.gd' -- 'res://ShoreMagician/scenes/char_select_bg.tscn' '<out_dir>' char_select
+  & $godot --path 'd:\experiment\sts2_outsider\ShoreMagician' --rendering-driver opengl3 --resolution 1280x720 -s '<scratch>\capture_scene.gd' -- 'res://ShoreMagician/scenes/char_select_bg.tscn' '<out_dir>' char_select
   ```
 - **选人场景验收必加外框**：`capture_scene.gd` 中必须把 `char_select_bg.tscn` 包在 1:1 复刻的 `AnimatedBg`（`PRESET_FULL_RECT`, `offset=(-388,-80,+252,+40)`, `pivot=(1280,600)`, `scale=(1.1,1.1)`）里，渲染结果才与游戏内完全一致！
 - **预期无害日志提示**：独立 Godot 进程加载 `shore_magician.tscn` / `merchant.tscn` / `rest_site.tscn` 时，会提示找不到游戏本体脚本 `res://src/Core/Nodes/.../*.cs` 或 `res://scenes/ui/selection_reticle.tscn`（它们在运行时位于 `sts2.dll` / `SlayTheSpire2.pck` 中）；Godot 仍会完整渲染全部节点与 `AnimationPlayer`，不影响实机画面验收。
@@ -79,9 +79,9 @@
 ```powershell
 $dotnet   = "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe"
 $godot    = 'D:\download\Godot_v4.5.1-stable_win64.exe\Godot_v4.5.1-stable_win64_console.exe'
-$proj     = 'd:\experiment\sts2_shoremagician\ShoreMagician'
+$proj     = 'd:\experiment\sts2_outsider\ShoreMagician'
 $modsDir  = 'd:\driver\steam\steamapps\common\Slay the Spire 2\mods\ShoreMagician'
-$steamDir = 'd:\experiment\sts2_shoremagician\SteamUpload'
+$steamDir = 'd:\experiment\sts2_outsider\SteamUpload'
 
 # 1. C# 编译（若改动了 .cs）
 & $dotnet build "$proj\ShoreMagician.csproj" -c Release --no-restore
