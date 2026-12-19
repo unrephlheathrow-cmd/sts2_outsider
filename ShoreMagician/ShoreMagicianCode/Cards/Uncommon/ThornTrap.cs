@@ -31,7 +31,11 @@ public sealed class ThornTrap : ShoreMagicianCardModel
         if (!exhaustPile.Cards.Any(c => c.Enchantment != null))
             return;
 
-        var prefs = new CardSelectorPrefs(SelectionScreenPrompt, 1) { Cancelable = true };
+        var prefs = new CardSelectorPrefs(SelectionScreenPrompt, 1)
+        {
+            Cancelable = true,
+            RequireManualConfirmation = true
+        };
         var selected = (await CardSelectCmd.FromCombatPile(
             choiceContext,
             exhaustPile,

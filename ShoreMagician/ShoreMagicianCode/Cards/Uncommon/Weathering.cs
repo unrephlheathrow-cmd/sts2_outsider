@@ -29,7 +29,11 @@ public sealed class Weathering : ShoreMagicianCardModel
             .ToList();
 
         foreach (var target in targetsToExhaust)
+        {
+            if (target.Pile?.Type is not (PileType.Draw or PileType.Hand))
+                continue;
             await CardCmd.Exhaust(choiceContext, target);
+        }
 
         await ShoreMagicianCmd.AddGeneratedCardsToCombat<SeaBreeze>(
             Owner,

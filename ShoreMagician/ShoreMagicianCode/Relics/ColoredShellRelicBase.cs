@@ -95,11 +95,12 @@ public abstract class ColoredShellRelicBase : ShoreMagicianRelicModel
             .Where(c => c.Type == CardType.Power)
             .ToList();
 
-        if (unlockedPowers.Count == 0)
+        var runAllowedPowers = CardFactory.FilterForRun(player.RunState, unlockedPowers).ToList();
+        if (runAllowedPowers.Count == 0)
             return false;
 
-        var card = TryCreateExtraPowerCard(targetPool, creationOptions.RarityOdds, cardRewardOptions, allowDupes: false)
-            ?? TryCreateExtraPowerCard(targetPool, creationOptions.RarityOdds, cardRewardOptions, allowDupes: true);
+        var hasUniqueCandidate = runAllowedPowers.Any(c => cardRewardOptions.TrueForAll(o => o.Card.Id != c.Id));
+        var card = TryCreateExtraPowerCard(targetPool, creationOptions.RarityOdds, cardRewardOptions, allowDupes: !hasUniqueCandidate);
 
         if (card == null)
             return false;

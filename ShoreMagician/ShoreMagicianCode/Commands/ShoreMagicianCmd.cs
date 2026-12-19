@@ -1,3 +1,5 @@
+using System.Reflection;
+using BaseLib.Utils;
 using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -21,10 +23,108 @@ public static class ShoreMagicianCmd
 {
     private static readonly Color LightBlueTransformTint = new(0.50f, 0.85f, 1.0f, 1.0f);
 
+    private sealed class EnchantmentKeywordDiff
+    {
+        public HashSet<CardKeyword> Added { get; } = [];
+        public HashSet<CardKeyword> Removed { get; } = [];
+    }
+
+    private static readonly SpireField<CardModel, EnchantmentKeywordDiff?> EnchantmentKeywordDiffs = new(() => null);
+
+    private static readonly FieldInfo? CardEnchantmentChangedField =
+        typeof(CardModel).GetField("EnchantmentChanged", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+
     [ThreadStatic]
     private static int _handlingTransformDepth;
 
     public static bool IsHandlingTransform => _handlingTransformDepth > 0;
+
+    internal static void NotifyEnchantmentChanged(CardModel card)
+    {
+        if (CardEnchantmentChangedField?.GetValue(card) is Action handler)
+            handler.Invoke();
+    }
+
+    internal static void RecordEnchantmentKeywordDiff(CardModel card, HashSet<CardKeyword>? preKeywords)
+    {
+        if (preKeywords == null)
+            return;
+
+        var diff = EnchantmentKeywordDiffs[card] ??= new EnchantmentKeywordDiff();
+        foreach (var kw in card.Keywords)
+        {
+            if (!preKeywords.Contains(kw))
+            {
+                if (!diff.Removed.Remove(kw))
+                    diff.Added.Add(kw);
+            }
+        }
+
+        foreach (var kw in preKeywords)
+        {
+            if (!card.Keywords.Contains(kw))
+            {
+                if (!diff.Added.Remove(kw))
+                    diff.Removed.Add(kw);
+            }
+        }
+    }
+
+    internal static void ClearEnchantmentWithKeywordRevert(CardModel card)
+    {
+        var existing = card.Enchantment;
+        if (existing == null)
+            return;
+
+        var diff = EnchantmentKeywordDiffs[card];
+        EnchantmentKeywordDiffs[card] = null;
+
+        if (diff != null)
+        {
+            foreach (var kw in diff.Added)
+            {
+                if (!card.CanonicalKeywords.Contains(kw) && card.Keywords.Contains(kw))
+                    card.RemoveKeyword(kw);
+            }
+
+            foreach (var kw in diff.Removed)
+            {
+                if (!card.Keywords.Contains(kw))
+                    card.AddKeyword(kw);
+            }
+        }
+        else
+        {
+            // Fallback for cards enchanted before save/load where no runtime diff was recorded.
+            switch (existing)
+            {
+                case Steady:
+                    if (!card.CanonicalKeywords.Contains(CardKeyword.Retain) && card.Keywords.Contains(CardKeyword.Retain))
+                        card.RemoveKeyword(CardKeyword.Retain);
+                    break;
+                case Goopy:
+                    if (!card.CanonicalKeywords.Contains(CardKeyword.Exhaust) && card.Keywords.Contains(CardKeyword.Exhaust))
+                        card.RemoveKeyword(CardKeyword.Exhaust);
+                    break;
+                case RoyallyApproved:
+                    if (!card.CanonicalKeywords.Contains(CardKeyword.Innate) && card.Keywords.Contains(CardKeyword.Innate))
+                        card.RemoveKeyword(CardKeyword.Innate);
+                    if (!card.CanonicalKeywords.Contains(CardKeyword.Retain) && card.Keywords.Contains(CardKeyword.Retain))
+                        card.RemoveKeyword(CardKeyword.Retain);
+                    break;
+                case SoulsPower:
+                    if (card.CanonicalKeywords.Contains(CardKeyword.Exhaust) && !card.Keywords.Contains(CardKeyword.Exhaust))
+                        card.AddKeyword(CardKeyword.Exhaust);
+                    break;
+                case TezcatarasEmber:
+                    if (!card.CanonicalKeywords.Contains(CardKeyword.Eternal) && card.Keywords.Contains(CardKeyword.Eternal))
+                        card.RemoveKeyword(CardKeyword.Eternal);
+                    break;
+            }
+        }
+
+        CardCmd.ClearEnchantment(card);
+    }
 
     public static bool CanEnchantWith<T>(CardModel card) where T : EnchantmentModel =>
         ModelDb.Enchantment<T>().CanEnchant(card);
@@ -69,14 +169,15 @@ public static class ShoreMagicianCmd
         CardModel targetCard,
         CardModel? cardSource)
     {
-        if (targetCard.Enchantment is not Sharp sharp || sharp.Amount <= 0)
+        if (targetCard.Enchantment is not Sharp sharp || sharp.Amount <= 0 || sharp.Amount >= 9999)
             return false;
 
-        var delta = Math.Clamp(sharp.Amount, 1, 9999 - sharp.Amount);
+        var delta = Math.Min(sharp.Amount, 9999 - sharp.Amount);
         if (delta <= 0)
             return false;
 
         sharp.Amount += delta;
+        NotifyEnchantmentChanged(targetCard);
 
         await PlayLightBlueTransformVfxAsync(targetCard);
         await ShoreMagicianHook.OnCardEnchanted(ctx, sourcePlayer, targetCard, sharp, sharp.Amount, cardSource);
@@ -159,11 +260,14 @@ public static class ShoreMagicianCmd
             return false;
 
         if (clearExisting && targetCard.Enchantment != null)
-            CardCmd.ClearEnchantment(targetCard);
+            ClearEnchantmentWithKeywordRevert(targetCard);
 
         var applied = CardCmd.Enchant<T>(targetCard, finalAmount);
+        if (applied == null)
+            return false;
+
         await PlayLightBlueTransformVfxAsync(targetCard);
-        await ShoreMagicianHook.OnCardEnchanted(ctx, sourcePlayer, targetCard, applied!, finalAmount, cardSource);
+        await ShoreMagicianHook.OnCardEnchanted(ctx, sourcePlayer, targetCard, applied, finalAmount, cardSource);
 
         // Treat enchanting as a transformation-equivalent card creation for combat hooks (e.g. ArsenalPower).
         if (targetCard.IsInCombat && targetCard.Pile?.Type.IsCombatPile() == true && sourcePlayer.Creature.CombatState != null)
@@ -199,7 +303,7 @@ public static class ShoreMagicianCmd
         if (targetCard.Enchantment == null)
             return false;
 
-        CardCmd.ClearEnchantment(targetCard);
+        ClearEnchantmentWithKeywordRevert(targetCard);
         await ShoreMagicianHook.OnEnchantmentCleared(ctx, sourcePlayer, targetCard, cardSource);
         return true;
     }
@@ -285,9 +389,13 @@ public static class ShoreMagicianCmd
 
         if (sameTypeRareOptions.Count == 0)
         {
-            sameTypeRareOptions = owner.Character.CardPool.AllCards
-                .Where(c => c.Rarity == CardRarity.Rare && c.Type == card.Type && c.Id != card.Id)
-                .ToList();
+            var unlockedRares = owner.Character.CardPool
+                .GetUnlockedCards(owner.UnlockState, owner.RunState.CardMultiplayerConstraint)
+                .Where(c => c.Rarity == CardRarity.Rare
+                    && c.Type == card.Type
+                    && c.CanBeGeneratedInCombat
+                    && c.Id != card.Id);
+            sameTypeRareOptions = CardFactory.FilterForRun(owner.RunState, unlockedRares).ToList();
         }
 
         CardModel? replacement;
@@ -340,6 +448,26 @@ public static class ShoreMagicianCmd
             return null;
 
         var rng = owner.RunState.Rng.CombatCardGeneration;
+        if (MoonOfLighthousePower.TryCreateCurseReplacement(card, rng) is { } lighthouseCard)
+        {
+            Task<CardPileAddResult?> task;
+            _handlingTransformDepth++;
+            try
+            {
+                task = CardCmd.Transform(card, lighthouseCard);
+            }
+            finally
+            {
+                _handlingTransformDepth--;
+            }
+
+            var res = await task;
+            var rep = res?.cardAdded;
+            if (rep != null)
+                await ShoreMagicianHook.OnCardTransformed(ctx, owner, card, rep, cardSource);
+            return rep;
+        }
+
         static bool IsZeroCostCard(CardModel c, ModelId excludeId) =>
             c.EnergyCost.Canonical == 0
             && !c.EnergyCost.CostsX

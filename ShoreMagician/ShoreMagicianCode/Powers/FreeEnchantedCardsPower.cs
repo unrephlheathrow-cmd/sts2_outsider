@@ -33,6 +33,9 @@ public sealed class FreeEnchantedCardsPower : ShoreMagicianPowerModel
         if (cardPlay.Card.Owner?.Creature != Owner)
             return;
 
+        if (!cardPlay.IsLastInSeries)
+            return;
+
         if (ReferenceEquals(cardPlay.Card, IgnoreCurrentPlayCard))
         {
             IgnoreCurrentPlayCard = null;

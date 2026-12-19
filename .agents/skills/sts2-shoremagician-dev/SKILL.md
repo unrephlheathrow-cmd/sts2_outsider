@@ -29,7 +29,7 @@ description: >-
    - **唯一指令入口**：施加附魔（`EnchantCard`）、修改/覆盖附魔（`ReplaceEnchantment`）、清除附魔（`ClearEnchantment`）、变化卡牌（`TransformCard` / `TransformToRareSameType`）**必须**调用 `ShoreMagicianCmd`。
    - **以变化牌为统一度量衡（防重计数）**：附魔、修改附魔、移除附魔统一各自只算作 **1 次变化**。修改现有附魔（如 `聚拢冲击`、`道是无晴`、`变幻打击`）**必须**调用 `ReplaceEnchantment<T>`，禁止先 `ClearEnchantment` 再 `EnchantCard` 导致触发 2 次。
    - **常规排斥二次附魔 vs 改魔覆盖**：常规选牌必须用 `ShoreMagicianCmd.CanEnchantWith<T>(card)`（排斥已有附魔的牌）；仅明确说明“变为某种附魔形态”的效果可调用 `ReplaceEnchantment<T>`。
-   - **适用范围与法强**：`Nimble`（灵巧）限带格挡牌、`Sharp` 限攻击牌、**`Adroit`（伶俐）可附魔攻击牌**；法强（`MagicPower` + `TempMagicPower`）与翻倍统一由 `Patches/EnchantmentMagicPowerPatch.cs` 与 `EnchantmentExtensions.GetEffectiveAmount()` 增幅 **`Sharp` / `Nimble` / `Adroit` / `Swift` / `Sown`**（`Glam` 与 `Steady` 无数值，不得纳入法强）。
+   - **适用范围与法强**：`Nimble`（灵巧）限带格挡牌、`Sharp` 限攻击牌、**`Adroit`（伶俐）可附魔攻击牌**；法强（`MagicPower` + `TempMagicPower`）统一由 `Patches/EnchantmentMagicPowerPatch.cs` 与 `EnchantmentExtensions.GetEffectiveAmount()` 增幅 **`Sharp` / `Nimble` / `Adroit`**（`Swift` 与 `Sown` 不吃法强，但仍吃附魔翻倍；`Glam` 与 `Steady` 无数值，不得纳入法强或翻倍）。
    - **红色潮汐堆叠准则**：`RedTidePower` 多张叠加增加每次触发的格挡 `Amount`，全池每回合仍固定最多触发 `4` 次。
 3. **敌人状态尽量沿用原版，规避 Bug**：
    - **禁止**为敌方负面效果自建回合拆除 Power（如早期的 `StagnantSlowDurationPower`），`SlowPower`（缓慢）等状态直接沿用原版机制与全局行为。

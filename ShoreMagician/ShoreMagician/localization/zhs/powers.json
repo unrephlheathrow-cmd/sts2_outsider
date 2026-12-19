@@ -1,11 +1,11 @@
 {
   "SHOREMAGICIAN-MAGIC_POWER.title": "魔力强度",
-  "SHOREMAGICIAN-MAGIC_POWER.description": "使卡牌上的[gold]附魔[/gold]数值提高[blue]X[/blue]点。",
-  "SHOREMAGICIAN-MAGIC_POWER.smartDescription": "使卡牌上的[gold]附魔[/gold]数值提高[blue]{Amount}[/blue]点。",
+  "SHOREMAGICIAN-MAGIC_POWER.description": "使卡牌上的[gold]附魔[/gold]数值提高[blue]X[/blue]点（[purple]迅捷[/purple]与[purple]播种[/purple]除外）。",
+  "SHOREMAGICIAN-MAGIC_POWER.smartDescription": "使卡牌上的[gold]附魔[/gold]数值提高[blue]{Amount}[/blue]点（[purple]迅捷[/purple]与[purple]播种[/purple]除外）。",
 
   "SHOREMAGICIAN-TEMP_MAGIC_POWER.title": "临时魔力强度",
-  "SHOREMAGICIAN-TEMP_MAGIC_POWER.description": "本回合使卡牌上的[gold]附魔[/gold]数值提高[blue]X[/blue]点。",
-  "SHOREMAGICIAN-TEMP_MAGIC_POWER.smartDescription": "本回合使卡牌上的[gold]附魔[/gold]数值提高[blue]{Amount}[/blue]点。",
+  "SHOREMAGICIAN-TEMP_MAGIC_POWER.description": "本回合使卡牌上的[gold]附魔[/gold]数值提高[blue]X[/blue]点（[purple]迅捷[/purple]与[purple]播种[/purple]除外）。",
+  "SHOREMAGICIAN-TEMP_MAGIC_POWER.smartDescription": "本回合使卡牌上的[gold]附魔[/gold]数值提高[blue]{Amount}[/blue]点（[purple]迅捷[/purple]与[purple]播种[/purple]除外）。",
 
   "SHOREMAGICIAN-TURN_ILL_TO_GOOD_POWER.title": "逢凶化吉",
   "SHOREMAGICIAN-TURN_ILL_TO_GOOD_POWER.description": "每回合首次抽到诅咒牌时，获得[blue]X[/blue]点[gold]魔力强度[/gold]。",

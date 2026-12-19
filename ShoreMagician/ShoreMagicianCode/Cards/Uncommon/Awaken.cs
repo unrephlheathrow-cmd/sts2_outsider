@@ -43,8 +43,12 @@ public sealed class Awaken : ShoreMagicianCardModel
 
         foreach (var card in toExhaust)
         {
-            await CardCmd.Exhaust(choiceContext, card);
-            await CommonActions.CardBlock(this, cardPlay);
+            if (card.Pile?.Type != PileType.Hand)
+                continue;
+
+            var exhausted = await CardCmd.Exhaust(choiceContext, card);
+            if (exhausted != null)
+                await CommonActions.CardBlock(this, cardPlay);
         }
     }
 }

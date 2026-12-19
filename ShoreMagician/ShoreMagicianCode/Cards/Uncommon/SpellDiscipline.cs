@@ -11,7 +11,7 @@ namespace ShoreMagician.Code.Cards.Uncommon;
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class SpellDiscipline : ShoreMagicianCardModel
 {
-    public SpellDiscipline() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.None)
+    public SpellDiscipline() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithCostUpgradeBy(-1);
         WithKeywords(CardKeyword.Ethereal);

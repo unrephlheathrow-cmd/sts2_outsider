@@ -1,11 +1,11 @@
 {
   "SHOREMAGICIAN-MAGIC_POWER.title": "Magic Power",
-  "SHOREMAGICIAN-MAGIC_POWER.description": "Increases numeric [gold]Enchantment[/gold] values on your cards by [blue]X[/blue].",
-  "SHOREMAGICIAN-MAGIC_POWER.smartDescription": "Increases numeric [gold]Enchantment[/gold] values on your cards by [blue]{Amount}[/blue].",
+  "SHOREMAGICIAN-MAGIC_POWER.description": "Increases numeric [gold]Enchantment[/gold] values on your cards by [blue]X[/blue] (excluding [purple]Swift[/purple] and [purple]Sown[/purple]).",
+  "SHOREMAGICIAN-MAGIC_POWER.smartDescription": "Increases numeric [gold]Enchantment[/gold] values on your cards by [blue]{Amount}[/blue] (excluding [purple]Swift[/purple] and [purple]Sown[/purple]).",
 
   "SHOREMAGICIAN-TEMP_MAGIC_POWER.title": "Temporary Magic Power",
-  "SHOREMAGICIAN-TEMP_MAGIC_POWER.description": "Increases numeric [gold]Enchantment[/gold] values on your cards by [blue]X[/blue] this turn.",
-  "SHOREMAGICIAN-TEMP_MAGIC_POWER.smartDescription": "Increases numeric [gold]Enchantment[/gold] values on your cards by [blue]{Amount}[/blue] this turn.",
+  "SHOREMAGICIAN-TEMP_MAGIC_POWER.description": "Increases numeric [gold]Enchantment[/gold] values on your cards by [blue]X[/blue] this turn (excluding [purple]Swift[/purple] and [purple]Sown[/purple]).",
+  "SHOREMAGICIAN-TEMP_MAGIC_POWER.smartDescription": "Increases numeric [gold]Enchantment[/gold] values on your cards by [blue]{Amount}[/blue] this turn (excluding [purple]Swift[/purple] and [purple]Sown[/purple]).",
 
   "SHOREMAGICIAN-TURN_ILL_TO_GOOD_POWER.title": "Silver Lining",
   "SHOREMAGICIAN-TURN_ILL_TO_GOOD_POWER.description": "The first time you draw a Curse each turn, gain [blue]X[/blue] [gold]Magic Power[/gold].",

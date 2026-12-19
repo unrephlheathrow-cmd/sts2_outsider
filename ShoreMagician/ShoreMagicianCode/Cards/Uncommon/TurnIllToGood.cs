@@ -11,7 +11,7 @@ namespace ShoreMagician.Code.Cards.Uncommon;
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class TurnIllToGood : ShoreMagicianCardModel
 {
-    public TurnIllToGood() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.None)
+    public TurnIllToGood() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithKeyword(CardKeyword.Innate, UpgradeType.Add);
         WithPower<TurnIllToGoodPower>(2, 0, false);

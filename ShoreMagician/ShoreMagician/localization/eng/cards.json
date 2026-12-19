@@ -109,7 +109,7 @@
   "SHOREMAGICIAN-ACCELERATE.selectionScreenPrompt": "Choose a card to [gold]Enchant[/gold] with [purple]Swift[/purple].",
 
   "SHOREMAGICIAN-SPELL_NODE.title": "Spell Node",
-  "SHOREMAGICIAN-SPELL_NODE.description": "Deal {Damage:diff()} damage.\nAdd a copy of this card into your [gold]Draw Pile[/gold] and [gold]Discard Pile[/gold].",
+  "SHOREMAGICIAN-SPELL_NODE.description": "Gain {Block:diff()} [gold]Block[/gold].\nAdd a copy of this card into your [gold]Draw Pile[/gold] and [gold]Discard Pile[/gold].",
 
   "SHOREMAGICIAN-AWAKEN.title": "Clarity",
   "SHOREMAGICIAN-AWAKEN.description": "[gold]Exhaust[/gold] {IfUpgraded:show:any number of|ALL} unenchanted cards in your [gold]Hand[/gold]. Gain {Block:diff()} [gold]Block[/gold] for each card [gold]Exhausted[/gold].",

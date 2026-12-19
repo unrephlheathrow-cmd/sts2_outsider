@@ -30,6 +30,9 @@ public static class StringExtensions
     public static string RelicImagePath(this string file) =>
         WithFallback("relics", file, "todo_relic.png");
 
+    public static string RelicOutlineImagePath(this string file) =>
+        WithFallback("relics", file, "todo_relic_outline.png");
+
     public static string PotionImagePath(this string file) =>
         WithFallback("potions", file, "todo_potion.png");
 

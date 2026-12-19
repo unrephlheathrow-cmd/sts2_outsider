@@ -1,5 +1,6 @@
 using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.RestSite;
@@ -50,7 +51,7 @@ public sealed class SailclothEnchantRestSiteOption(Player owner) : RestSiteOptio
                 continue;
 
             CardCmd.Enchant<Swift>(card, Sailcloth.SwiftAmount);
-            if (!TestMode.IsOn)
+            if (!TestMode.IsOn && LocalContext.IsMe(Owner))
             {
                 SfxCmd.Play("event:/sfx/ui/cards/card_transform");
                 var vfx = NCardEnchantVfx.Create(card);
@@ -68,9 +69,12 @@ public sealed class SailclothEnchantRestSiteOption(Player owner) : RestSiteOptio
         SfxCmd.Play("event:/sfx/ui/cards/card_transform");
         Owner.GetRelic<Sailcloth>()?.Flash();
         var characterNode = NRestSiteRoom.Instance?.Characters.FirstOrDefault(c => c.Player == Owner);
+        if (characterNode == null)
+            return Task.CompletedTask;
+
         var flashVfx = NRelicFlashVfx.Create(ModelDb.Relic<Sailcloth>());
         if (flashVfx != null)
-            characterNode?.AddChildSafely(flashVfx);
+            characterNode.AddChildSafely(flashVfx);
 
         return Task.CompletedTask;
     }

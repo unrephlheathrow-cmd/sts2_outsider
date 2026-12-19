@@ -19,7 +19,7 @@ public sealed class CallousedSkinPower : ShoreMagicianPowerModel
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
         [HoverTipFactory.FromCard<SeaBreeze>(), HoverTipFactory.FromPower<TempMagicPower>()];
 
-    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target == Owner && cardSource is SeaBreeze)
             return 0m;
@@ -46,7 +46,7 @@ public sealed class CallousedSkinUpgradedPower : ShoreMagicianPowerModel
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<TempMagicPower>()];
 
     // Mirrors TungstenRod HP-loss reduction logic.
-    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostAfterOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (target != Owner || amount <= 0m)
             return amount;

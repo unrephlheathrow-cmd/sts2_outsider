@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.Screens.CardSelection;
 using MegaCrit.Sts2.Core.Random;
+using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.TestSupport;
 using MegaCrit.Sts2.Core.ValueProps;
 using ShoreMagician.Code.Cards.Curse;
@@ -32,15 +33,8 @@ public static class RelicMechanicsPatch
         slowPower.Owner.IsEnemy
         && (slowPower.Owner.CombatState?.Players.Any(p => p.GetRelic<Starfish>() != null) ?? false);
 
-    // 1. Register Spell Booklet (EnchantedBuckler) -> Arcane Lexicon (ArcaneLexicon) in Touch of Orobas.
-    [HarmonyPatch(typeof(TouchOfOrobas), nameof(TouchOfOrobas.RefinementUpgrades), MethodType.Getter)]
-    [HarmonyPostfix]
-    public static void TouchOfOrobasRefinementUpgradesPostfix(Dictionary<ModelId, RelicModel> __result)
-    {
-        __result[ModelDb.Relic<EnchantedBuckler>().Id] = ModelDb.Relic<ArcaneLexicon>();
-    }
-
-    // 2. Mysterious Talisman prevents Curses from transforming into Enthralled, Normality, Bad Luck, or Debt.
+    // 1. Mysterious Talisman prevents Curses from transforming into Enthralled, Normality, Bad Luck, or Debt.
+    // Keep GetDefaultTransformationOptions pure (no Flash); flash only when CreateRandomCardForTransform actually selects a Curse replacement.
     [HarmonyPatch(typeof(CardFactory), nameof(CardFactory.GetDefaultTransformationOptions))]
     [HarmonyPostfix]
     public static void MysteriousTalismanCurseOptionsPostfix(CardModel original, ref IEnumerable<CardModel> __result)
@@ -48,8 +42,7 @@ public static class RelicMechanicsPatch
         if (original.Type != CardType.Curse)
             return;
 
-        var talisman = original.Owner?.GetRelic<MysteriousTalisman>();
-        if (talisman == null)
+        if (original.Owner?.GetRelic<MysteriousTalisman>() == null)
             return;
 
         var originalList = __result.ToList();
@@ -57,11 +50,16 @@ public static class RelicMechanicsPatch
             .Where(c => c is not (Enthralled or Normality or BadLuck or Debt))
             .ToList();
 
-        if (filtered.Count > 0)
-        {
+        if (filtered.Count > 0 && filtered.Count < originalList.Count)
             __result = filtered;
-            talisman.Flash();
-        }
+    }
+
+    [HarmonyPatch(typeof(CardFactory), nameof(CardFactory.CreateRandomCardForTransform), [typeof(CardModel), typeof(bool), typeof(Rng)])]
+    [HarmonyPostfix]
+    public static void MysteriousTalismanFlashOnCurseTransformPostfix(CardModel original, CardModel __result)
+    {
+        if (original.Type == CardType.Curse && __result.Type == CardType.Curse)
+            original.Owner?.GetRelic<MysteriousTalisman>()?.Flash();
     }
 
     // 3. Moon Sand makes Sea Breeze cost 0 Energy in combat (bypassing CardEnergyCost's _base < 0 early return).
@@ -170,6 +168,12 @@ public static class RelicMechanicsPatch
     {
         __state = false;
         if (TestMode.IsOn)
+            return;
+
+        if (CardSelectorStack._testSelector != null
+            || (RunManager.Instance?.CardSelectorStack is { } selectorStack
+                && (selectorStack.LocalSelector != null
+                    || (cards.Count > 0 && cards[0].Owner is { } owner && selectorStack.GetSelector(owner) != null))))
             return;
 
         if (cards.Count > 0

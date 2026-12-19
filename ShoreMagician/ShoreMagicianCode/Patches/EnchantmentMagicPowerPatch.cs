@@ -1,5 +1,7 @@
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Enchantments;
@@ -32,7 +34,7 @@ namespace ShoreMagician.Code.Patches;
 public static class EnchantmentMagicPowerPatch
 {
     [ThreadStatic]
-    private static bool _allowWudingStacking;
+    private static int _allowWudingStackingDepth;
 
     [ThreadStatic]
     private static int _allowReplaceEnchantmentDepth;
@@ -64,7 +66,7 @@ public static class EnchantmentMagicPowerPatch
     [HarmonyPostfix]
     public static void EnchantmentIsStackablePostfix(ref bool __result)
     {
-        if (_allowWudingStacking)
+        if (_allowWudingStackingDepth > 0)
             __result = true;
     }
 
@@ -83,7 +85,7 @@ public static class EnchantmentMagicPowerPatch
         if (isSameType && wudingActive && WudingRiverPower.IsNumericStackable(__instance))
         {
             __state = true;
-            _allowWudingStacking = true;
+            _allowWudingStackingDepth++;
             return true;
         }
 
@@ -103,7 +105,7 @@ public static class EnchantmentMagicPowerPatch
                 return false;
             }
 
-            if (card.Pile?.Type == PileType.Deck && card.Keywords.Contains(CardKeyword.Eternal))
+            if (card.Pile?.Type == PileType.Deck && card.Keywords.Contains(CardKeyword.Unplayable))
             {
                 __result = false;
                 return false;
@@ -121,7 +123,7 @@ public static class EnchantmentMagicPowerPatch
     public static void EnchantmentCanEnchantFinalizer(bool __state)
     {
         if (__state)
-            _allowWudingStacking = false;
+            _allowWudingStackingDepth = Math.Max(0, _allowWudingStackingDepth - 1);
     }
 
     [HarmonyPatch(typeof(EnchantmentModel), nameof(EnchantmentModel.CanEnchant), [typeof(CardModel)])]
@@ -145,34 +147,49 @@ public static class EnchantmentMagicPowerPatch
     }
 
     // 0a1. Under WudingRiver, handle different-type overwrite cleanly even for vanilla CardCmd.Enchant calls,
+    // track enchantment keyword deltas for clean revert on ClearEnchantment,
     // and re-enable Disabled one-shot numeric enchantments (Swift/Sown/Vigorous) when stacked.
+    public sealed record EnchantPrefixState(HashSet<CardKeyword> PreKeywords, bool WasSameTypeExisting);
+
     [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Enchant), [typeof(EnchantmentModel), typeof(CardModel), typeof(decimal)])]
     [HarmonyPrefix]
-    public static void CardCmdEnchantPrefix(EnchantmentModel enchantment, CardModel card)
+    public static void CardCmdEnchantPrefix(EnchantmentModel enchantment, CardModel card, out EnchantPrefixState __state)
     {
-        if (card.Enchantment == null || card.Enchantment.GetType() == enchantment.GetType())
-            return;
+        if (card.Enchantment != null
+            && card.Enchantment.GetType() != enchantment.GetType()
+            && WudingRiverPower.IsActiveFor(card.Owner)
+            && enchantment.CanEnchant(card))
+        {
+            ShoreMagicianCmd.ClearEnchantmentWithKeywordRevert(card);
+        }
 
-        if (WudingRiverPower.IsActiveFor(card.Owner) && enchantment.CanEnchant(card))
-            CardCmd.ClearEnchantment(card);
+        var wasSameTypeExisting = card.Enchantment != null && card.Enchantment.GetType() == enchantment.GetType();
+        __state = new EnchantPrefixState([.. card.Keywords], wasSameTypeExisting);
     }
 
     [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Enchant), [typeof(EnchantmentModel), typeof(CardModel), typeof(decimal)])]
     [HarmonyPostfix]
-    public static void CardCmdEnchantPostfix(CardModel card, EnchantmentModel? __result)
+    public static void CardCmdEnchantPostfix(CardModel card, EnchantmentModel? __result, EnchantPrefixState __state)
     {
         if (__result == null)
             return;
 
+        ShoreMagicianCmd.RecordEnchantmentKeywordDiff(card, __state.PreKeywords);
+
+        var reenabled = false;
         if (__result.Status == EnchantmentStatus.Disabled
             && WudingRiverPower.IsNumericStackable(__result)
             && WudingRiverPower.IsActiveFor(card.Owner))
         {
             __result.Status = EnchantmentStatus.Normal;
+            reenabled = true;
         }
 
         if (__result is Adroit adroit && card.IsInCombat)
             adroit.RecalculateValues();
+
+        if (__state.WasSameTypeExisting || reenabled)
+            ShoreMagicianCmd.NotifyEnchantmentChanged(card);
     }
 
     // 0a2. NutritiousSoup also enchants ManaStrike (Common) in deck with TezcatarasEmber.
@@ -190,7 +207,7 @@ public static class EnchantmentMagicPowerPatch
                 continue;
 
             CardCmd.Enchant<TezcatarasEmber>(card, 1m);
-            if (!TestMode.IsOn)
+            if (!TestMode.IsOn && LocalContext.IsMe(__instance.Owner))
             {
                 var vfx = NCardEnchantVfx.Create(card);
                 if (vfx != null)
@@ -225,11 +242,14 @@ public static class EnchantmentMagicPowerPatch
     }
 
     // 0d. Dispatch ShoreMagicianHook.OnCardTransformed for non-ShoreMagicianCmd in-combat transforms (vanilla / cross-class).
+    // Mirror CardCmd.PileIndexSort ordering so tracked entries stay aligned with returned CardPileAddResult entries.
+    public sealed record TrackedTransform(CardModel? Original, Player? Owner, bool WasInCombat, int PileOrder, int IndexInPile);
+
     [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Transform), [typeof(IEnumerable<CardTransformation>), typeof(Rng), typeof(CardPreviewStyle)])]
     [HarmonyPrefix]
     public static void CardCmdTransformBatchPrefix(
         ref IEnumerable<CardTransformation> transformations,
-        out List<(CardModel? Original, Player? Owner, bool WasInCombat)>? __state)
+        out List<TrackedTransform>? __state)
     {
         __state = null;
         if (ShoreMagicianCmd.IsHandlingTransform)
@@ -240,13 +260,25 @@ public static class EnchantmentMagicPowerPatch
         if (!list.Any(t => t.Original is { IsInCombat: true, Owner: not null }))
             return;
 
-        __state = list.Select(t => ((CardModel?)t.Original, t.Original?.Owner, t.Original?.IsInCombat == true)).ToList();
+        __state = list.Select(t =>
+        {
+            var orig = (CardModel?)t.Original;
+            var pile = orig?.Pile;
+            var idx = pile != null && orig != null ? pile.Cards.ToList().IndexOf(orig) : -1;
+            return new TrackedTransform(orig, orig?.Owner, orig?.IsInCombat == true, pile != null ? (int)pile.Type : -1, idx);
+        }).ToList();
+
+        __state.Sort((a, b) =>
+        {
+            var cmp = a.PileOrder.CompareTo(b.PileOrder);
+            return cmp != 0 ? cmp : a.IndexInPile.CompareTo(b.IndexInPile);
+        });
     }
 
     [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Transform), [typeof(IEnumerable<CardTransformation>), typeof(Rng), typeof(CardPreviewStyle)])]
     [HarmonyPostfix]
     public static void CardCmdTransformBatchPostfix(
-        List<(CardModel? Original, Player? Owner, bool WasInCombat)>? __state,
+        List<TrackedTransform>? __state,
         ref Task<IEnumerable<CardPileAddResult>> __result)
     {
         if (__state == null)
@@ -257,20 +289,20 @@ public static class EnchantmentMagicPowerPatch
 
     private static async Task<IEnumerable<CardPileAddResult>> WrapVanillaTransformBatchAsync(
         Task<IEnumerable<CardPileAddResult>> inner,
-        List<(CardModel? Original, Player? Owner, bool WasInCombat)> tracked)
+        List<TrackedTransform> tracked)
     {
         var results = (await inner).ToList();
         var count = Math.Min(tracked.Count, results.Count);
         for (var i = 0; i < count; i++)
         {
-            var (original, owner, wasInCombat) = tracked[i];
+            var item = tracked[i];
             var res = results[i];
-            if (original != null && wasInCombat && owner != null && res.success && res.cardAdded is { } replacement)
+            if (item.Original != null && item.WasInCombat && item.Owner != null && res.success && res.cardAdded is { } replacement)
             {
                 await ShoreMagicianHook.OnCardTransformed(
                     new BlockingPlayerChoiceContext(),
-                    owner,
-                    original,
+                    item.Owner,
+                    item.Original,
                     replacement,
                     null);
             }
@@ -288,13 +320,17 @@ public static class EnchantmentMagicPowerPatch
             __result = __instance.GetEffectiveAmount();
     }
 
-    // 2. Tooltip description shows final effective {Amount} (and Adroit {Block}).
+    // 2. Tooltip description shows final effective {Amount} (and Adroit {Block} without wiping Dexterity/Frail preview).
     [HarmonyPatch(typeof(EnchantmentModel), nameof(EnchantmentModel.DynamicDescription), MethodType.Getter)]
     [HarmonyPrefix]
     public static void DynamicDescriptionPrefix(EnchantmentModel __instance)
     {
-        if (__instance is Adroit && __instance.HasCard && __instance.Card.IsInCombat)
-            __instance.RecalculateValues();
+        if (__instance is Adroit adroit && adroit.HasCard && adroit.Card.IsInCombat
+            && adroit.DynamicVars.Block.BaseValue != adroit.GetEffectiveAmount())
+        {
+            adroit.RecalculateValues();
+            adroit.Card.UpdateDynamicVarPreview(CardPreviewMode.Normal, null, adroit.DynamicVars);
+        }
     }
 
     [HarmonyPatch(typeof(EnchantmentModel), nameof(EnchantmentModel.DynamicDescription), MethodType.Getter)]
@@ -305,13 +341,17 @@ public static class EnchantmentMagicPowerPatch
             __result.Add("Amount", (decimal)__instance.GetEffectiveAmount());
     }
 
-    // 3. Extra card text on the card face shows final effective {Amount} (and Adroit {Block}).
+    // 3. Extra card text on the card face shows final effective {Amount} (and Adroit {Block} without wiping preview).
     [HarmonyPatch(typeof(EnchantmentModel), nameof(EnchantmentModel.DynamicExtraCardText), MethodType.Getter)]
     [HarmonyPrefix]
     public static void DynamicExtraCardTextPrefix(EnchantmentModel __instance)
     {
-        if (__instance is Adroit && __instance.HasCard && __instance.Card.IsInCombat)
-            __instance.RecalculateValues();
+        if (__instance is Adroit adroit && adroit.HasCard && adroit.Card.IsInCombat
+            && adroit.DynamicVars.Block.BaseValue != adroit.GetEffectiveAmount())
+        {
+            adroit.RecalculateValues();
+            adroit.Card.UpdateDynamicVarPreview(CardPreviewMode.Normal, null, adroit.DynamicVars);
+        }
     }
 
     [HarmonyPatch(typeof(EnchantmentModel), nameof(EnchantmentModel.DynamicExtraCardText), MethodType.Getter)]
@@ -366,8 +406,8 @@ public static class EnchantmentMagicPowerPatch
     }
 
     [HarmonyPatch(typeof(CardModel), nameof(CardModel.UpdateDynamicVarPreview))]
-    [HarmonyPostfix]
-    public static void CardPreviewPostfix(CardModel __instance)
+    [HarmonyPrefix]
+    public static void CardPreviewPrefix(CardModel __instance)
     {
         if (__instance.Enchantment is Adroit adroit && __instance.IsInCombat)
             adroit.RecalculateValues();
@@ -480,9 +520,15 @@ public static class EnchantmentMagicPowerPatch
 
     private static async Task WrapCleanup(Task inner, CardModel card, ShoreMagicianModel.CardPlaySnapshot snapshot)
     {
+        var faulted = false;
         try
         {
             await inner;
+        }
+        catch
+        {
+            faulted = true;
+            throw;
         }
         finally
         {
@@ -497,12 +543,15 @@ public static class EnchantmentMagicPowerPatch
                 if (snapshot.ClaimedDoubleNext)
                 {
                     tracker.DoubleNextReservedCount = Math.Max(0, tracker.DoubleNextReservedCount - 1);
-                    var doublePower = card.Owner.Creature.GetPower<DoubleNextEnchantmentPower>();
-                    if (doublePower != null)
-                        await PowerCmd.Decrement(doublePower);
+                    if (!faulted && !CombatManager.Instance.IsOverOrEnding && !card.Owner.Creature.IsDead)
+                    {
+                        var doublePower = card.Owner.Creature.GetPower<DoubleNextEnchantmentPower>();
+                        if (doublePower != null)
+                            await PowerCmd.Decrement(doublePower);
+                    }
                 }
 
-                if (snapshot.WasEnchantedAtStart && (snapshot.ClaimedPreemptiveVoice || card is not PreemptiveVoice))
+                if (!faulted && snapshot.WasEnchantedAtStart && (snapshot.ClaimedPreemptiveVoice || card is not PreemptiveVoice))
                     tracker.EnchantedCardsPlayedThisTurn++;
             }
         }

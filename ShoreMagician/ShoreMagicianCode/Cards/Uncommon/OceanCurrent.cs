@@ -10,7 +10,7 @@ namespace ShoreMagician.Code.Cards.Uncommon;
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class OceanCurrent : ShoreMagicianCardModel
 {
-    public OceanCurrent() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.None)
+    public OceanCurrent() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithCostUpgradeBy(-1);
         WithPower<OceanCurrentPower>(1, 0, false);

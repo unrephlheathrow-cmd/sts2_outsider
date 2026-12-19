@@ -18,7 +18,7 @@ namespace ShoreMagician.Code.Relics;
 [Pool(typeof(ShoreMagicianRelicPool))]
 public sealed class ArcaneLexicon : ShoreMagicianRelicModel
 {
-    public override RelicRarity Rarity => RelicRarity.Starter;
+    public override RelicRarity Rarity => RelicRarity.Ancient;
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.Static(StaticHoverTip.Block)];
 

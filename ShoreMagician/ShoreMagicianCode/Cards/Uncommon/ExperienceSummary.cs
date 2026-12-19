@@ -15,7 +15,7 @@ public sealed class ExperienceSummary : ShoreMagicianCardModel
 {
     public override bool CanBeGeneratedInCombat => false;
 
-    public ExperienceSummary() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+    public ExperienceSummary() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<ExperienceSummaryPower>(1, 0, false);
         WithVar("AdroitAmount", 2, 1);

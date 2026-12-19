@@ -10,7 +10,7 @@ namespace ShoreMagician.Code.Cards.Uncommon;
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class PreemptiveVoice : ShoreMagicianCardModel
 {
-    public PreemptiveVoice() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+    public PreemptiveVoice() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithCostUpgradeBy(-1);
         WithPower<PreemptiveVoicePower>(1, 0, false);

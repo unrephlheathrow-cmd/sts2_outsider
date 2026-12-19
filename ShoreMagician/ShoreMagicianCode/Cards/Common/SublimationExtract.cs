@@ -35,7 +35,7 @@ public sealed class SublimationExtract : ShoreMagicianCardModel
             var hadPower = Owner.Creature.HasPower<FreeEnchantedCardsPower>();
             await CommonActions.ApplySelf<FreeEnchantedCardsPower>(choiceContext, this);
             var power = Owner.Creature.GetPower<FreeEnchantedCardsPower>();
-            if (!hadPower && power != null)
+            if (!hadPower && cardPlay.IsFirstInSeries && power != null)
                 power.IgnoreCurrentPlayCard = this;
         }
     }

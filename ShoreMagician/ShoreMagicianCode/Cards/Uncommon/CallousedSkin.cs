@@ -13,7 +13,7 @@ namespace ShoreMagician.Code.Cards.Uncommon;
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class CallousedSkin : ShoreMagicianCardModel
 {
-    public CallousedSkin() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.None)
+    public CallousedSkin() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithVar("MagicGain", 1);
         WithTips(e => e.IsUpgraded

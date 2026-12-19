@@ -38,7 +38,11 @@ public sealed class VortexForm : ShoreMagicianCardModel
                 discardCount);
 
             foreach (var card in toHand.ToList())
+            {
+                if (card.Pile?.Type != PileType.Discard)
+                    continue;
                 await CardPileCmd.Add(card, PileType.Hand, CardPilePosition.Bottom);
+            }
         }
 
         var drawCount = Owner.GetDrawPile().Count;
@@ -56,7 +60,11 @@ public sealed class VortexForm : ShoreMagicianCardModel
                 maxExhaust);
 
             foreach (var card in toExhaust.ToList())
+            {
+                if (card.Pile?.Type != PileType.Draw)
+                    continue;
                 await CardCmd.Exhaust(choiceContext, card);
+            }
         }
 
         await CommonActions.ApplySelf<VortexFormPower>(choiceContext, this);

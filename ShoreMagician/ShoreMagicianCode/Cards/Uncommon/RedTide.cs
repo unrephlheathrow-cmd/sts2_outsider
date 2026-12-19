@@ -11,7 +11,7 @@ namespace ShoreMagician.Code.Cards.Uncommon;
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class RedTide : ShoreMagicianCardModel
 {
-    public RedTide() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+    public RedTide() : base(1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithPower<RedTidePower>(3, 1, false);
         WithTip(StaticHoverTip.Block);

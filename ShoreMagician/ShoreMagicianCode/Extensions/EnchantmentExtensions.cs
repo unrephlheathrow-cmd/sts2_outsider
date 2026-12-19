@@ -9,6 +9,9 @@ namespace ShoreMagician.Code.Extensions;
 
 public static class EnchantmentExtensions
 {
+    public static bool IsMagicPowerAffected(this EnchantmentModel? enchantment) =>
+        enchantment is Sharp or Nimble or Adroit;
+
     public static bool IsBoostedEnchantment(this EnchantmentModel? enchantment) =>
         enchantment is Sharp or Nimble or Adroit or Swift or Sown;
 
@@ -45,7 +48,9 @@ public static class EnchantmentExtensions
         if (!enchantment.IsBoostedEnchantment() || !enchantment.HasCard || enchantment.Card.Owner == null || !enchantment.Card.IsInCombat)
             return enchantment.Amount;
 
-        var magic = enchantment.Card.Owner.GetMagicPowerAmount();
+        var magic = enchantment.IsMagicPowerAffected()
+            ? enchantment.Card.Owner.GetMagicPowerAmount()
+            : 0;
         var total = Math.Max(0, enchantment.Amount + magic);
         if (enchantment.Card.IsEnchantmentDoubled())
             total *= 2;

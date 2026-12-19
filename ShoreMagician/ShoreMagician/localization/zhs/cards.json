@@ -109,7 +109,7 @@
   "SHOREMAGICIAN-ACCELERATE.selectionScreenPrompt": "选择一张牌以附加[purple]迅捷[/purple]。",
 
   "SHOREMAGICIAN-SPELL_NODE.title": "法术节点",
-  "SHOREMAGICIAN-SPELL_NODE.description": "造成{Damage:diff()}点伤害。\n打出后往[gold]抽牌堆[/gold]和[gold]弃牌堆[/gold]各加入一张复制品。",
+  "SHOREMAGICIAN-SPELL_NODE.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n打出后往[gold]抽牌堆[/gold]和[gold]弃牌堆[/gold]各加入一张复制品。",
 
   "SHOREMAGICIAN-AWAKEN.title": "醒神",
   "SHOREMAGICIAN-AWAKEN.description": "[gold]消耗[/gold]手牌中{IfUpgraded:show:任意数量|所有}无[gold]附魔[/gold]的牌，每消耗一张获得{Block:diff()}点[gold]格挡[/gold]。",

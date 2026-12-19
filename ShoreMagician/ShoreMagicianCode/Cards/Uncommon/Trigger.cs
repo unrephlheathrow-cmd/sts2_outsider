@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -57,7 +58,8 @@ public sealed class Trigger : ShoreMagicianCardModel
                 stripped = true;
         }
 
-        if (targetCard.IsUpgraded)
+        var upgradeLevels = targetCard.CurrentUpgradeLevel;
+        for (var i = 0; i < upgradeLevels && targetCard.IsUpgraded && !CombatManager.Instance.IsEnding; i++)
         {
             CardCmd.Downgrade(targetCard);
             stripped = true;

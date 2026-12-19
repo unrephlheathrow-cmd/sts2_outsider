@@ -19,9 +19,10 @@ public static class ShoreMagicianMainFile
         var assembly = Assembly.GetExecutingAssembly();
         ScriptManagerBridge.LookupScriptsInAssembly(assembly);
 
-        var patcher = ModPatcher.Create(ModId, Logger);
-        patcher.AddAllFrom(assembly);
-        patcher.PatchAll();
+        ModPatcher.Create(ModId, Logger)
+            .Add(typeof(EnchantmentMagicPowerPatch))
+            .Add(typeof(RelicMechanicsPatch))
+            .PatchAll();
 
         Logger.Info("ShoreMagician mod initialized.");
     }

@@ -12,7 +12,7 @@ namespace ShoreMagician.Code.Cards.Uncommon;
 [Pool(typeof(ShoreMagicianCardPool))]
 public sealed class MoonOfLighthouse : ShoreMagicianCardModel
 {
-    public MoonOfLighthouse() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.None)
+    public MoonOfLighthouse() : base(2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
     {
         WithCostUpgradeBy(-1);
         WithPower<MoonOfLighthousePower>(1, 0, false);
