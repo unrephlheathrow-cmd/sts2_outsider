@@ -5,6 +5,10 @@ const SKIP_EXTENSIONS: Array[String] = [
 	".ogg", ".mp3", ".wav",
 ]
 
+const EXCLUDE_EXTENSIONS: Array[String] = [
+	".kra", ".psd",
+]
+
 const REMAP_PATH_KEYS: Array[String] = [
 	"path.s3tc_bptc",
 	"path.etc2_astc",
@@ -65,13 +69,19 @@ func _pack_folder_recursive(packer: PCKPacker, path: String) -> void:
 		if dir.current_is_dir():
 			_pack_folder_recursive(packer, full_path)
 		else:
-			var is_raw_image: bool = SKIP_EXTENSIONS.any(
+			var is_excluded: bool = EXCLUDE_EXTENSIONS.any(
 				func(ext: String) -> bool: return file_name.ends_with(ext)
 			)
-			if not is_raw_image:
-				packer.add_file(full_path, full_path)
-			if file_name.ends_with(".import"):
-				_pack_imported_dependency(packer, full_path)
+			if not is_excluded:
+				var is_raw_image: bool = SKIP_EXTENSIONS.any(
+					func(ext: String) -> bool: return file_name.ends_with(ext)
+				)
+				if not is_raw_image:
+					var err: int = packer.add_file(full_path, full_path)
+					if err != OK:
+						printerr("Failed to pack file: ", full_path)
+				if file_name.ends_with(".import"):
+					_pack_imported_dependency(packer, full_path)
 		file_name = dir.get_next()
 
 func _pack_imported_dependency(packer: PCKPacker, import_file_path: String) -> void:
@@ -81,5 +91,7 @@ func _pack_imported_dependency(packer: PCKPacker, import_file_path: String) -> v
 	for key in REMAP_PATH_KEYS:
 		var cache_path = config.get_value("remap", key, "")
 		if cache_path is String and cache_path != "" and FileAccess.file_exists(cache_path):
-			packer.add_file(cache_path, cache_path)
+			var err: int = packer.add_file(cache_path, cache_path)
+			if err != OK:
+				printerr("Failed to pack imported cache: ", cache_path)
 			break

@@ -9,6 +9,7 @@
         <AssemblyName Condition="'$(Configuration)' == 'Debug'">ShoreMagicianEditorStub</AssemblyName>
         <AssemblyName Condition="'$(Configuration)' != 'Debug'">ShoreMagician</AssemblyName>
         <ModOutputFolder>ShoreMagician</ModOutputFolder>
+        <PackFolders>ShoreMagician</PackFolders>
     </PropertyGroup>
 
     <ItemGroup>
@@ -27,5 +28,26 @@
         <MakeDir Directories="$(ModsPath)$(ModOutputFolder)/"/>
         <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)$(ModOutputFolder)/"/>
         <Copy SourceFiles="ShoreMagician.json" DestinationFolder="$(ModsPath)$(ModOutputFolder)/"/>
+        <Copy SourceFiles="$(TargetDir)$(TargetName).pdb"
+              DestinationFolder="$(ModsPath)$(ModOutputFolder)/"
+              Condition="Exists('$(TargetDir)$(TargetName).pdb')"/>
+    </Target>
+
+    <Target Name="GodotImport" BeforeTargets="GodotPublish"
+            Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(SkipGodotImport)' != 'true'">
+        <Exec Command="&quot;$(GodotPath)&quot; --headless --audio-driver Dummy --path &quot;$(MSBuildProjectDirectory)&quot; --import --quit"
+              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1;Configuration=$(Configuration)"
+              IgnoreExitCode="true"
+              IgnoreStandardErrorWarningFormat="true"/>
+    </Target>
+
+    <Target Name="GodotPublish" AfterTargets="Publish"
+            Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
+        <MakeDir Directories="$(ModsPath)$(ModOutputFolder)/"/>
+        <Message Text="--- PACKING $(ModOutputFolder).pck: '$(PackFolders)' ---" Importance="high"/>
+        <Exec Command="&quot;$(GodotPath)&quot; --headless --audio-driver Dummy --path &quot;$(MSBuildProjectDirectory)&quot; -s build/pack_mod.gd -- &quot;$(ModsPath)$(ModOutputFolder)/$(ModOutputFolder).pck&quot; $(PackFolders.Replace(';', ' '))"
+              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1;Configuration=$(Configuration)"
+              IgnoreExitCode="false"
+              IgnoreStandardErrorWarningFormat="true"/>
     </Target>
 </Project>
