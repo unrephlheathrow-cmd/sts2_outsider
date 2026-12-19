@@ -1,0 +1,102 @@
+{
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.title": "Forehand",
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.description": "Stance (exclusive with [gold]Backhand[/gold] and [gold]Two-Handed[/gold]). The first Attack card you play costs [blue]1[/blue] less, then exit this Stance.",
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.smartDescription": "Stance (exclusive with [gold]Backhand[/gold] and [gold]Two-Handed[/gold]). The first Attack card you play costs [blue]1[/blue] less, then exit this Stance.",
+
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.title": "Backhand",
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.description": "Stance (exclusive with [gold]Forehand[/gold] and [gold]Two-Handed[/gold]). The first time you gain [gold]Block[/gold] from a card, it is doubled, then exit this Stance.",
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.smartDescription": "Stance (exclusive with [gold]Forehand[/gold] and [gold]Two-Handed[/gold]). The first time you gain [gold]Block[/gold] from a card, it is doubled, then exit this Stance.",
+
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.title": "Two-Handed",
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.description": "Stance (exclusive with [gold]Forehand[/gold] and [gold]Backhand[/gold]). Your next card's attack damage and card [gold]Block[/gold] are doubled, then exit this Stance.",
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.smartDescription": "Stance (exclusive with [gold]Forehand[/gold] and [gold]Backhand[/gold]). Your next card's attack damage and card [gold]Block[/gold] are doubled, then exit this Stance.",
+
+  "LONESWORDKNIGHT-MARK_POWER.title": "Mark",
+  "LONESWORDKNIGHT-MARK_POWER.description": "When triggered, deals [blue]X[/blue] damage to this enemy (blockable, unaffected by powers), then removes [gold]Mark[/gold].",
+  "LONESWORDKNIGHT-MARK_POWER.smartDescription": "When triggered, deals [blue]{Amount}[/blue] damage to this enemy (blockable, unaffected by powers), then removes [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-HIGH_STANCE_POWER.title": "High Guard",
+  "LONESWORDKNIGHT-HIGH_STANCE_POWER.description": "Your next [blue]X[/blue] card(s) are played an additional time and ignore [gold]Cautious[/gold].",
+  "LONESWORDKNIGHT-HIGH_STANCE_POWER.smartDescription": "Your next [blue]{Amount}[/blue] card(s) are played an additional time and ignore [gold]Cautious[/gold].",
+
+  "LONESWORDKNIGHT-DUEL_ETIQUETTE_POWER.title": "Duel Etiquette",
+  "LONESWORDKNIGHT-DUEL_ETIQUETTE_POWER.description": "At the start of your next [blue]X[/blue] turn(s), enter [gold]Forehand[/gold] Stance.",
+  "LONESWORDKNIGHT-DUEL_ETIQUETTE_POWER.smartDescription": "At the start of your next [blue]{Amount}[/blue] turn(s), enter [gold]Forehand[/gold] Stance.",
+
+  "LONESWORDKNIGHT-WELL_PREPARED_POWER.title": "Well Prepared",
+  "LONESWORDKNIGHT-WELL_PREPARED_POWER.description": "At the end of your turn, gain [blue]X[/blue] [gold]Block[/gold] for each distinct keyword in your hand.",
+  "LONESWORDKNIGHT-WELL_PREPARED_POWER.smartDescription": "At the end of your turn, gain [blue]{Amount}[/blue] [gold]Block[/gold] for each distinct keyword in your hand.",
+
+  "LONESWORDKNIGHT-IRON_WRIST_POWER.title": "Iron Wrist",
+  "LONESWORDKNIGHT-IRON_WRIST_POWER.description": "Your Attacks deal [blue]X[/blue]% additional damage to enemies that have [gold]Block[/gold].",
+  "LONESWORDKNIGHT-IRON_WRIST_POWER.smartDescription": "Your Attacks deal [blue]{Amount}[/blue]% additional damage to enemies that have [gold]Block[/gold].",
+
+  "LONESWORDKNIGHT-DEAD_STARE_POWER.title": "Dead Stare",
+  "LONESWORDKNIGHT-DEAD_STARE_POWER.description": "Whenever you apply [gold]Mark[/gold], apply [blue]X[/blue] additional [gold]Mark[/gold].",
+  "LONESWORDKNIGHT-DEAD_STARE_POWER.smartDescription": "Whenever you apply [gold]Mark[/gold], apply [blue]{Amount}[/blue] additional [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-DISPATCH_POWER.title": "Dispatch",
+  "LONESWORDKNIGHT-DISPATCH_POWER.description": "At the end of your next [blue]X[/blue] turn(s), choose a card in your hand to gain [gold]Retain[/gold] and [gold]Retrieve[/gold].",
+  "LONESWORDKNIGHT-DISPATCH_POWER.smartDescription": "At the end of your next [blue]{Amount}[/blue] turn(s), choose a card in your hand to gain [gold]Retain[/gold] and [gold]Retrieve[/gold].",
+  "LONESWORDKNIGHT-DISPATCH_POWER.selectionScreenPrompt": "Choose card(s) to gain [gold]Retain[/gold] and [gold]Retrieve[/gold].",
+
+  "LONESWORDKNIGHT-SECRET_ORDER_POWER.title": "Secret Order",
+  "LONESWORDKNIGHT-SECRET_ORDER_POWER.description": "At the start of your turn, choose [blue]X[/blue] card(s) in your hand to [gold]Upgrade[/gold].",
+  "LONESWORDKNIGHT-SECRET_ORDER_POWER.smartDescription": "At the start of your turn, choose [blue]{Amount}[/blue] card(s) in your hand to [gold]Upgrade[/gold].",
+
+  "LONESWORDKNIGHT-CATCH_BREATH_POWER.title": "Catch Breath",
+  "LONESWORDKNIGHT-CATCH_BREATH_POWER.description": "The first time you change Stance each turn, gain [blue]X[/blue] Energy.",
+  "LONESWORDKNIGHT-CATCH_BREATH_POWER.smartDescription": "The first time you change Stance each turn, gain [blue]{Amount}[/blue] Energy.",
+
+  "LONESWORDKNIGHT-TRI_POINT_BLEED_POWER.title": "Tri-Point Bleed",
+  "LONESWORDKNIGHT-TRI_POINT_BLEED_POWER.description": "Whenever you trigger [gold]Mark[/gold], draw [blue]X[/blue] card(s).",
+  "LONESWORDKNIGHT-TRI_POINT_BLEED_POWER.smartDescription": "Whenever you trigger [gold]Mark[/gold], draw [blue]{Amount}[/blue] card(s).",
+
+  "LONESWORDKNIGHT-SWORD_AURA_POWER.title": "Sword Aura",
+  "LONESWORDKNIGHT-SWORD_AURA_POWER.description": "Whenever you play a card with base cost [blue]2[/blue] or more, deal [blue]X[/blue] damage to ALL enemies.",
+  "LONESWORDKNIGHT-SWORD_AURA_POWER.smartDescription": "Whenever you play a card with base cost [blue]2[/blue] or more, deal [blue]{Amount}[/blue] damage to ALL enemies.",
+
+  "LONESWORDKNIGHT-PHANTOM_RAPIER_POWER.title": "Phantom Rapier",
+  "LONESWORDKNIGHT-PHANTOM_RAPIER_POWER.description": "[gold]Cautious[/gold] no longer restricts you; [gold]Cautious[/gold] cards in your hand gain [gold]Retain[/gold].",
+  "LONESWORDKNIGHT-PHANTOM_RAPIER_POWER.smartDescription": "[gold]Cautious[/gold] no longer restricts you; [gold]Cautious[/gold] cards in your hand gain [gold]Retain[/gold].",
+
+  "LONESWORDKNIGHT-ALL_ENEMY_NEXT_ATTACK_POWER.title": "Raised Blade",
+  "LONESWORDKNIGHT-ALL_ENEMY_NEXT_ATTACK_POWER.description": "Your next [blue]X[/blue] Attack card(s) affect ALL enemies.",
+  "LONESWORDKNIGHT-ALL_ENEMY_NEXT_ATTACK_POWER.smartDescription": "Your next [blue]{Amount}[/blue] Attack card(s) affect ALL enemies.",
+
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.title": "Pinnacle Form",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.description": "Enemies' [gold]Vulnerable[/gold], [gold]Weak[/gold], [gold]Poison[/gold], and [gold]Mark[/gold] never decrease or clear (even when triggered).",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.smartDescription": "Enemies' [gold]Vulnerable[/gold], [gold]Weak[/gold], [gold]Poison[/gold], and [gold]Mark[/gold] never decrease or clear (even when triggered).",
+
+  "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.title": "Graceful Swan",
+  "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.description": "Whenever you switch directly between [gold]Forehand[/gold] and [gold]Backhand[/gold], draw [blue]X[/blue] cards and discard [blue]1[/blue] card.",
+  "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.smartDescription": "Whenever you switch directly between [gold]Forehand[/gold] and [gold]Backhand[/gold], draw [blue]{Amount}[/blue] cards and discard [blue]1[/blue] card.",
+
+  "LONESWORDKNIGHT-HUMMING_BLADE_POWER.title": "Humming Blade",
+  "LONESWORDKNIGHT-HUMMING_BLADE_POWER.description": "The first time you apply [gold]Mark[/gold] each turn, draw [blue]X[/blue] card(s).",
+  "LONESWORDKNIGHT-HUMMING_BLADE_POWER.smartDescription": "The first time you apply [gold]Mark[/gold] each turn, draw [blue]{Amount}[/blue] card(s).",
+
+  "LONESWORDKNIGHT-DUAL_FOCUS_POWER.title": "Dual Focus",
+  "LONESWORDKNIGHT-DUAL_FOCUS_POWER.description": "Whenever you trigger [gold]Mark[/gold], deal [blue]X[/blue] damage to all other enemies.",
+  "LONESWORDKNIGHT-DUAL_FOCUS_POWER.smartDescription": "Whenever you trigger [gold]Mark[/gold], deal [blue]{Amount}[/blue] damage to all other enemies.",
+
+  "LONESWORDKNIGHT-SUBTLE_BLADE_POWER.title": "Subtle Blade",
+  "LONESWORDKNIGHT-SUBTLE_BLADE_POWER.description": "Whenever you play a [gold]Cautious[/gold] card, gain [gold]Block[/gold] equal to [blue]X[/blue]% of your hand size.",
+  "LONESWORDKNIGHT-SUBTLE_BLADE_POWER.smartDescription": "Whenever you play a [gold]Cautious[/gold] card, gain [gold]Block[/gold] equal to [blue]{Amount}[/blue]% of your hand size.",
+
+  "LONESWORDKNIGHT-RESONANT_BLADE_POWER.title": "Resonant Blade",
+  "LONESWORDKNIGHT-RESONANT_BLADE_POWER.description": "[gold]Mark[/gold] trigger damage is affected by [gold]Vulnerable[/gold] and [gold]Debilitate[/gold].",
+  "LONESWORDKNIGHT-RESONANT_BLADE_POWER.smartDescription": "[gold]Mark[/gold] trigger damage is affected by [gold]Vulnerable[/gold] and [gold]Debilitate[/gold].",
+
+  "LONESWORDKNIGHT-QUICK_HAND_POWER.title": "Quick Hand",
+  "LONESWORDKNIGHT-QUICK_HAND_POWER.description": "Your X-cost cards have their X value increased by [blue]X[/blue].",
+  "LONESWORDKNIGHT-QUICK_HAND_POWER.smartDescription": "Your X-cost cards have their X value increased by [blue]{Amount}[/blue].",
+
+  "LONESWORDKNIGHT-AMBITION_POWER.title": "Ambition",
+  "LONESWORDKNIGHT-AMBITION_POWER.description": "At the start of your turn, move [blue]X[/blue] random card(s) from your discard pile into your hand.",
+  "LONESWORDKNIGHT-AMBITION_POWER.smartDescription": "At the start of your turn, move [blue]{Amount}[/blue] random card(s) from your discard pile into your hand.",
+
+  "LONESWORDKNIGHT-UNSTOPPABLE_POWER.title": "Unstoppable",
+  "LONESWORDKNIGHT-UNSTOPPABLE_POWER.description": "Whenever you kill an enemy, enter [gold]Two-Handed[/gold] Stance.",
+  "LONESWORDKNIGHT-UNSTOPPABLE_POWER.smartDescription": "Whenever you kill an enemy, enter [gold]Two-Handed[/gold] Stance."
+}

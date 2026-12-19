@@ -1,0 +1,10 @@
+{
+  "LONESWORDKNIGHT-EYE_OINTMENT_POTION.title": "Eye Ointment",
+  "LONESWORDKNIGHT-EYE_OINTMENT_POTION.description": "Add [blue]{Cards}[/blue] [gold]{Cards:plural:Flaw|Flaws}[/gold] into your [gold]Hand[/gold].",
+
+  "LONESWORDKNIGHT-FLUORESCENT_LIQUID_POTION.title": "Fluorescent Liquid",
+  "LONESWORDKNIGHT-FLUORESCENT_LIQUID_POTION.description": "Apply [blue]{MarkPower}[/blue] [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-QUICK_WIT_SPRAY_POTION.title": "Quick-Wit Spray",
+  "LONESWORDKNIGHT-QUICK_WIT_SPRAY_POTION.description": "Choose [blue]1[/blue] of [blue]3[/blue] random [gold]Cautious[/gold] cards to add into your [gold]Hand[/gold]. It is free to play this combat."
+}

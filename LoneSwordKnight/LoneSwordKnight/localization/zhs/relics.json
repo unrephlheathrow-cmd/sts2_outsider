@@ -1,0 +1,41 @@
+{
+  "LONESWORDKNIGHT-LION_CREST.title": "狮子纹章",
+  "LONESWORDKNIGHT-LION_CREST.description": "每场战斗开始时，进入[gold]正手[/gold]姿态。",
+  "LONESWORDKNIGHT-LION_CREST.flavor": "镌刻着无声雄狮的旧日家徽，提醒着持剑者永远先手出锋。",
+
+  "LONESWORDKNIGHT-HEREDITARY_INSIGNIA.title": "世袭徽记",
+  "LONESWORDKNIGHT-HEREDITARY_INSIGNIA.description": "每场战斗开始时，进入[gold]双手[/gold]姿态，并给予所有敌人[blue]10[/blue]层[gold]标记[/gold]。",
+  "LONESWORDKNIGHT-HEREDITARY_INSIGNIA.flavor": "唯有承袭祖辈全套剑礼之人，方能在拔剑一瞬便锁定满场破绽。",
+
+  "LONESWORDKNIGHT-REINFORCED_GUARD.title": "加固护手",
+  "LONESWORDKNIGHT-REINFORCED_GUARD.description": "每当你进入[gold]侧手[/gold]姿态时，获得[blue]3[/blue]点[gold]格挡[/gold]。",
+  "LONESWORDKNIGHT-REINFORCED_GUARD.flavor": "在文艺复兴式护手内侧多铆了一层锻钢，拨挡时多一分稳妥。",
+
+  "LONESWORDKNIGHT-LIME_POUCH.title": "石灰袋",
+  "LONESWORDKNIGHT-LIME_POUCH.description": "每场战斗中，你首次对意图为攻击的敌人打出牌后，将一张[gold]破绽[/gold]加入你的手牌。",
+  "LONESWORDKNIGHT-LIME_POUCH.flavor": "骑士守则从未允许过这袋石灰，但活下来的决斗者都懂得怎么解开袋绳。",
+
+  "LONESWORDKNIGHT-ANCIENT_AGARWOOD.title": "古沉香",
+  "LONESWORDKNIGHT-ANCIENT_AGARWOOD.description": "每[blue]3[/blue]场战斗后，将一张[purple]亡灵契约师[/purple]的能力牌加入战斗奖励。",
+  "LONESWORDKNIGHT-ANCIENT_AGARWOOD.flavor": "冷冽的枯木烟气萦绕剑柄，引来超越生死的技艺残响。",
+
+  "LONESWORDKNIGHT-ROSIN.title": "松香",
+  "LONESWORDKNIGHT-ROSIN.description": "每[blue]3[/blue]场战斗后，将一张[green]静默猎手[/green]的能力牌加入战斗奖励。",
+  "LONESWORDKNIGHT-ROSIN.flavor": "涂抹于剑柄与手套间的微黏琥珀脂，令出招更迅疾致命。",
+
+  "LONESWORDKNIGHT-SOFT_SILK.title": "绵柔绸缎",
+  "LONESWORDKNIGHT-SOFT_SILK.description": "每回合开始的抽牌中，每抽到一张带有词条的牌，获得[blue]2[/blue]点[gold]格挡[/gold]。",
+  "LONESWORDKNIGHT-SOFT_SILK.flavor": "柔韧的炭黑丝绸缠于腕间，随呼吸与剑势悄然卸去来力。",
+
+  "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.title": "金剑穗",
+  "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.description": "每场战斗中，你打出的第一张[gold]谨慎[/gold]牌视为被动打出（不计入每回合次数）。",
+  "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.flavor": "金丝编就的剑穗只在决斗的第一瞬闪过微光。",
+
+  "LONESWORDKNIGHT-BOUNTY_LIST.title": "悬赏录",
+  "LONESWORDKNIGHT-BOUNTY_LIST.description": "每场战斗中，你首次施加[gold]标记[/gold]时，对目标额外施加[blue]2[/blue]层[gold]易伤[/gold]和[blue]2[/blue]层[gold]虚弱[/gold]。",
+  "LONESWORDKNIGHT-BOUNTY_LIST.flavor": "纸页泛黄的名册上早已写好每个对手的弱点与赏格。",
+
+  "LONESWORDKNIGHT-BLADE_POLISH.title": "抛光剂",
+  "LONESWORDKNIGHT-BLADE_POLISH.description": "你对带有[gold]标记[/gold]的敌人造成的攻击伤害提高[blue]25[/blue]%。",
+  "LONESWORDKNIGHT-BLADE_POLISH.flavor": "镜面般的冷钢剑身，一旦映出破绽便再无失手可能。"
+}

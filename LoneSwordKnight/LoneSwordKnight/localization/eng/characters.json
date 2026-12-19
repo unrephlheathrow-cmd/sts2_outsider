@@ -1,0 +1,19 @@
+{
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.aromaPrinciple": "[sine][blue]...Iron, cold oil, and rain-washed stone...[/blue][/sine]",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.banter.alive.endTurnPing": "Blade lowered. Your turn.",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.banter.dead.endTurnPing": "...",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.bestiaryQuote": "One blade measures the distance; three stances decide the duel.",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.cardsModifierDescription": "Lone Sword Knight cards now appear in rewards and shops.",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.cardsModifierTitle": "Lone Sword Knight Cards",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.description": "A solitary Renaissance rapier duelist.\nShifts cleanly between [gold]Forehand[/gold], [gold]Backhand[/gold], and [gold]Two-Handed[/gold] stances while exploiting [gold]Mark[/gold] and enemy intent.",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.eventDeathPrevention": "My blade is unbroken... the duel is not over.",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.goldMonologue": "[sine]A fair purse... enough to keep the edge keen.[/sine]",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.possessiveAdjective": "his",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.pronounObject": "him",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.pronounPossessive": "his",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.pronounSubject": "he",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.title": "Lone Sword Knight",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.titleObject": "the Lone Sword Knight",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.shortTitle": "Lone Sword Knight",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.unlockText": "Unlocked by default."
+}

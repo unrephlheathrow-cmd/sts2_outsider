@@ -1,0 +1,6 @@
+{
+  "LONESWORDKNIGHT-CAUTIOUS.title": "Cautious",
+  "LONESWORDKNIGHT-CAUTIOUS.description": "You may only manually play [blue]1[/blue] [gold]Cautious[/gold] card per turn. Passive plays (such as [gold]Sly[/gold], Stampede, Simpleton, Cascade, etc.) are not restricted and do not count toward this limit.",
+  "LONESWORDKNIGHT-RETRIEVE.title": "Retrieve",
+  "LONESWORDKNIGHT-RETRIEVE.description": "Whenever you shuffle your draw pile, move this card directly into your [gold]Hand[/gold] (does not count as drawing)."
+}

@@ -1,0 +1,41 @@
+{
+  "LONESWORDKNIGHT-LION_CREST.title": "Lion Crest",
+  "LONESWORDKNIGHT-LION_CREST.description": "At the start of each combat, enter [gold]Forehand[/gold] Stance.",
+  "LONESWORDKNIGHT-LION_CREST.flavor": "An old family crest bearing a silent lion, reminding the duelist to always claim the initiative.",
+
+  "LONESWORDKNIGHT-HEREDITARY_INSIGNIA.title": "Hereditary Insignia",
+  "LONESWORDKNIGHT-HEREDITARY_INSIGNIA.description": "At the start of each combat, enter [gold]Two-Handed[/gold] Stance and apply [blue]10[/blue] [gold]Mark[/gold] to ALL enemies.",
+  "LONESWORDKNIGHT-HEREDITARY_INSIGNIA.flavor": "Only one who inherits the full lineage of blades can expose every foe the instant steel leaves its sheath.",
+
+  "LONESWORDKNIGHT-REINFORCED_GUARD.title": "Reinforced Guard",
+  "LONESWORDKNIGHT-REINFORCED_GUARD.description": "Whenever you enter [gold]Backhand[/gold] Stance, gain [blue]3[/blue] [gold]Block[/gold].",
+  "LONESWORDKNIGHT-REINFORCED_GUARD.flavor": "An extra layer of forged steel riveted inside the swept hilt for steadier parries.",
+
+  "LONESWORDKNIGHT-LIME_POUCH.title": "Lime Pouch",
+  "LONESWORDKNIGHT-LIME_POUCH.description": "The first time each combat you play a card targeting an enemy that intends to attack, add a [gold]Flaw[/gold] to your hand.",
+  "LONESWORDKNIGHT-LIME_POUCH.flavor": "No dueling code permits it, yet every survivor knows how to loosen the drawstring.",
+
+  "LONESWORDKNIGHT-ANCIENT_AGARWOOD.title": "Ancient Agarwood",
+  "LONESWORDKNIGHT-ANCIENT_AGARWOOD.description": "Every [blue]3[/blue] combats, add a [purple]Necrobinder[/purple] Power card to combat rewards.",
+  "LONESWORDKNIGHT-ANCIENT_AGARWOOD.flavor": "Cold, ancient woodsmoke curls around the hilt, drawing echoes of techniques beyond death.",
+
+  "LONESWORDKNIGHT-ROSIN.title": "Rosin",
+  "LONESWORDKNIGHT-ROSIN.description": "Every [blue]3[/blue] combats, add a [green]Silent[/green] Power card to combat rewards.",
+  "LONESWORDKNIGHT-ROSIN.flavor": "Tacky amber resin rubbed onto grip and glove for swifter, deadlier cuts.",
+
+  "LONESWORDKNIGHT-SOFT_SILK.title": "Soft Silk",
+  "LONESWORDKNIGHT-SOFT_SILK.description": "At the start of your turn, gain [blue]2[/blue] [gold]Block[/gold] for each card with a keyword drawn.",
+  "LONESWORDKNIGHT-SOFT_SILK.flavor": "Supple charcoal silk wrapped around the wrist, turning aside blows with every breath.",
+
+  "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.title": "Gold Sword Tassel",
+  "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.description": "The first [gold]Cautious[/gold] card you play each combat counts as a passive play (does not use your per-turn limit).",
+  "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.flavor": "A tassel spun from gold thread that glints only at the duel's opening instant.",
+
+  "LONESWORDKNIGHT-BOUNTY_LIST.title": "Bounty List",
+  "LONESWORDKNIGHT-BOUNTY_LIST.description": "The first time you apply [gold]Mark[/gold] each combat, also apply [blue]2[/blue] [gold]Vulnerable[/gold] and [blue]2[/blue] [gold]Weak[/gold] to the target(s).",
+  "LONESWORDKNIGHT-BOUNTY_LIST.flavor": "Yellowed pages cataloguing every rival's weakness and price.",
+
+  "LONESWORDKNIGHT-BLADE_POLISH.title": "Blade Polish",
+  "LONESWORDKNIGHT-BLADE_POLISH.description": "Your Attacks deal [blue]25[/blue]% additional damage to enemies that have [gold]Mark[/gold].",
+  "LONESWORDKNIGHT-BLADE_POLISH.flavor": "Mirror-bright steel leaves no room for hesitation once an opening appears."
+}

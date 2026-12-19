@@ -1,0 +1,266 @@
+{
+  "LONESWORDKNIGHT-STRIKE_LONE_SWORD.title": "Strike",
+  "LONESWORDKNIGHT-STRIKE_LONE_SWORD.description": "Deal {Damage:diff()} damage.",
+
+  "LONESWORDKNIGHT-DEFEND_LONE_SWORD.title": "Defend",
+  "LONESWORDKNIGHT-DEFEND_LONE_SWORD.description": "Gain {Block:diff()} [gold]Block[/gold].",
+
+  "LONESWORDKNIGHT-DIRECT_THRUST.title": "Direct Thrust",
+  "LONESWORDKNIGHT-DIRECT_THRUST.description": "Deal {Damage:diff()} damage.\nEnter [gold]Forehand[/gold].",
+
+  "LONESWORDKNIGHT-SWORD_FLOURISH.title": "Sword Flourish",
+  "LONESWORDKNIGHT-SWORD_FLOURISH.description": "Gain {Block:diff()} [gold]Block[/gold].\nEnter [gold]Backhand[/gold].",
+
+  "LONESWORDKNIGHT-OPENING.title": "Opening",
+  "LONESWORDKNIGHT-OPENING.description": "Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].\nEnter [gold]Forehand[/gold].",
+
+  "LONESWORDKNIGHT-FLAW.title": "Flaw",
+  "LONESWORDKNIGHT-FLAW.description": "Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold] and {DebilitatePower:diff()} [gold]Debilitate[/gold].",
+
+  "LONESWORDKNIGHT-LUNGE.title": "Lunge",
+  "LONESWORDKNIGHT-LUNGE.description": "Gain {Block:diff()} [gold]Block[/gold].\nDeal {Damage:diff()} damage.\nEnter [gold]Forehand[/gold].",
+
+  "LONESWORDKNIGHT-PIERCING_THRUST.title": "Piercing Thrust",
+  "LONESWORDKNIGHT-PIERCING_THRUST.description": "Deal {Damage:diff()} damage twice.\nDraw {Cards:diff()} card.",
+
+  "LONESWORDKNIGHT-PINPOINT_STRIKE.title": "Pinpoint Strike",
+  "LONESWORDKNIGHT-PINPOINT_STRIKE.description": "Deal {Damage:diff()} damage.\nApply {MarkPower:diff()} [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-HOOK_CUT.title": "Hook Cut",
+  "LONESWORDKNIGHT-HOOK_CUT.description": "Deal {Damage:diff()} damage.\nTrigger the target's [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-WRIST_FLICK.title": "Wrist Flick",
+  "LONESWORDKNIGHT-WRIST_FLICK.description": "Deal {Damage:diff()} damage.\nTrigger the target's [gold]Mark[/gold].\nApply {WeakPower:diff()} [gold]Weak[/gold].",
+
+  "LONESWORDKNIGHT-RECKLESS_ADVANCE.title": "Reckless Advance",
+  "LONESWORDKNIGHT-RECKLESS_ADVANCE.description": "Deal {Damage:diff()} damage to ALL enemies.\nEnter [gold]Backhand[/gold].",
+
+  "LONESWORDKNIGHT-FIRST_STRIKE.title": "First Strike",
+  "LONESWORDKNIGHT-FIRST_STRIKE.description": "Deal {Damage:diff()} damage.\nApply {MarkPower:diff()} [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-SWEEPING_SLASH.title": "Sweeping Slash",
+  "LONESWORDKNIGHT-SWEEPING_SLASH.description": "Deal {Damage:diff()} damage to ALL enemies.\nTrigger ALL enemies' [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-FOREHAND_CLEAVE.title": "Forehand Cleave",
+  "LONESWORDKNIGHT-FOREHAND_CLEAVE.description": "Deal {Damage:diff()} damage.\nDeals double damage if played while in [gold]Forehand[/gold].",
+
+  "LONESWORDKNIGHT-BACKHAND_CLEAVE.title": "Backhand Cleave",
+  "LONESWORDKNIGHT-BACKHAND_CLEAVE.description": "Gain {Block:diff()} [gold]Block[/gold].\nDeal {Damage:diff()} damage.\nGains double [gold]Block[/gold] if played while in [gold]Backhand[/gold].",
+
+  "LONESWORDKNIGHT-WRIST_SNAP.title": "Wrist Snap",
+  "LONESWORDKNIGHT-WRIST_SNAP.description": "Draw {Cards:diff()} cards.\nDiscard {DiscardCount:diff()} cards.\nDeal {Damage:diff()} damage for each Attack discarded.",
+
+  "LONESWORDKNIGHT-DAMPEN_SPIRIT.title": "Dampen Spirit",
+  "LONESWORDKNIGHT-DAMPEN_SPIRIT.description": "Enemy loses {StrengthLoss:diff()} [gold]Strength[/gold].",
+
+  "LONESWORDKNIGHT-BACKSTEP.title": "Backstep",
+  "LONESWORDKNIGHT-BACKSTEP.description": "Gain {Block:diff()} [gold]Block[/gold].\nEnter [gold]Backhand[/gold].",
+
+  "LONESWORDKNIGHT-BORROW_FORCE.title": "Borrow Force",
+  "LONESWORDKNIGHT-BORROW_FORCE.description": "Apply {WeakPower:diff()} [gold]Weak[/gold].\nDeal damage equal to the target's intended attack damage to all other enemies.",
+
+  "LONESWORDKNIGHT-IRON_GATE_GUARD.title": "Iron Gate Guard",
+  "LONESWORDKNIGHT-IRON_GATE_GUARD.description": "Gain {Block:diff()} [gold]Block[/gold].\nEnter [gold]Forehand[/gold].\nDraw {Cards:diff()} card.",
+
+  "LONESWORDKNIGHT-LONG_TAIL_GUARD.title": "Long Tail Guard",
+  "LONESWORDKNIGHT-LONG_TAIL_GUARD.description": "Apply {WeakPower:diff()} [gold]Weak[/gold] to ALL enemies.\nEnter [gold]Backhand[/gold].",
+
+  "LONESWORDKNIGHT-HIGH_GUARD.title": "High Guard",
+  "LONESWORDKNIGHT-HIGH_GUARD.description": "Draw {Cards:diff()} card(s).\nEnter [gold]Two-Handed[/gold].",
+
+  "LONESWORDKNIGHT-KEEN_SENSE.title": "Keen Sense",
+  "LONESWORDKNIGHT-KEEN_SENSE.description": "Apply {MarkPower:diff()} [gold]Mark[/gold] to ALL enemies that intend to attack.",
+
+  "LONESWORDKNIGHT-TAUNT.title": "Taunt",
+  "LONESWORDKNIGHT-TAUNT.description": "Apply {MarkPower:diff()} [gold]Mark[/gold].\nIf the target does not intend to attack, add an [gold]Opening[/gold] to your hand.",
+
+  "LONESWORDKNIGHT-FLOURISH_TRICKS.title": "Flourish Tricks",
+  "LONESWORDKNIGHT-FLOURISH_TRICKS.description": "Gain {CalculationExtra:diff()} [gold]Block[/gold] for each card with a keyword in your hand.{InCombat:\n(Currently {CalculatedBlock:diff()} [gold]Block[/gold])|}",
+
+  "LONESWORDKNIGHT-INTERCEPT_ASSAULT.title": "Intercept Assault",
+  "LONESWORDKNIGHT-INTERCEPT_ASSAULT.description": "Can only be played on an enemy that intends to attack.\nDeal {Damage:diff()} damage.\nGain {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+
+  "LONESWORDKNIGHT-SIDESTEP_RIPOSTE.title": "Sidestep Riposte",
+  "LONESWORDKNIGHT-SIDESTEP_RIPOSTE.description": "Deal {Damage:diff()} damage.\nApply {VulnerablePower:diff()} [gold]Vulnerable[/gold] and {DebilitatePower:diff()} [gold]Debilitate[/gold] to ALL enemies that intend to attack.",
+
+  "LONESWORDKNIGHT-DUCKING_UPPERCUT.title": "Ducking Uppercut",
+  "LONESWORDKNIGHT-DUCKING_UPPERCUT.description": "Deal {Damage:diff()} damage.\nIf the target intends to attack, apply {WeakPower:diff()} [gold]Weak[/gold] and {DebilitatePower:diff()} [gold]Debilitate[/gold].",
+
+  "LONESWORDKNIGHT-SCAR_STRIKE.title": "Scar Strike",
+  "LONESWORDKNIGHT-SCAR_STRIKE.description": "Deal {Damage:diff()} damage.\nThen deal damage equal to the target's [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-GRACEFUL_DRAGON.title": "Graceful Dragon",
+  "LONESWORDKNIGHT-GRACEFUL_DRAGON.description": "Deal {Damage:diff()} damage.\nGain [gold]Block[/gold] equal to {BlockPercent:diff()}% of the target's [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-BLADE_SHADOW.title": "Blade Shadow",
+  "LONESWORDKNIGHT-BLADE_SHADOW.description": "Deal {Damage:diff()} damage to ALL enemies.\nTrigger ALL enemies' [gold]Mark[/gold] twice.",
+
+  "LONESWORDKNIGHT-AGGRAVATE.title": "Aggravate",
+  "LONESWORDKNIGHT-AGGRAVATE.description": "Deal {Damage:diff()} damage.\nApply {MarkPower:diff()} [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-CURTAIN_CALL.title": "Curtain Call",
+  "LONESWORDKNIGHT-CURTAIN_CALL.description": "Discard your entire hand.\nDeal {Damage:diff()} damage to ALL enemies.\nEnter [gold]Backhand[/gold].",
+
+  "LONESWORDKNIGHT-FLURRY_THRUST.title": "Flurry Thrust",
+  "LONESWORDKNIGHT-FLURRY_THRUST.description": "Deal {Damage:diff()} damage.\nDraw cards equal to the number of cards with keywords in your hand, then discard {DiscardCount:diff()} card.",
+
+  "LONESWORDKNIGHT-FEINT.title": "Feint",
+  "LONESWORDKNIGHT-FEINT.description": "Deal {Damage:diff()} damage to a random enemy.\nIf it has [gold]Mark[/gold], draw {Cards:diff()} cards and discard {DiscardCount:diff()} card.",
+
+  "LONESWORDKNIGHT-SAND_IN_EYES.title": "Sand in Eyes",
+  "LONESWORDKNIGHT-SAND_IN_EYES.description": "Discard {DiscardCount:diff()} cards.\nApply {WeakPower:diff()} [gold]Weak[/gold] and add a [gold]Flaw[/gold] to your hand.",
+
+  "LONESWORDKNIGHT-FIGHTING_RETREAT.title": "Fighting Retreat",
+  "LONESWORDKNIGHT-FIGHTING_RETREAT.description": "Gain {Block:diff()} [gold]Block[/gold].\nApply {MarkPower:diff()} [gold]Mark[/gold] to ALL enemies that have [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-WIDE_SWEEP.title": "Wide Sweep",
+  "LONESWORDKNIGHT-WIDE_SWEEP.description": "Deal {Damage:diff()} damage to ALL enemies.\nDeals {BonusDamage:diff()} additional damage for every {MarkStep} [gold]Mark[/gold] on each enemy.",
+
+  "LONESWORDKNIGHT-REPULSE_STRIKE.title": "Repulse Strike",
+  "LONESWORDKNIGHT-REPULSE_STRIKE.description": "Deal {Damage:diff()} damage.\nDeals {BonusPercent}% additional damage to [gold]Weak[/gold] enemies.",
+
+  "LONESWORDKNIGHT-PERVASIVE_THRUST.title": "Pervasive Thrust",
+  "LONESWORDKNIGHT-PERVASIVE_THRUST.description": "Deal damage equal to {BlockPercent}% of the target's [gold]Block[/gold].{InCombat:\n(Currently {CalculatedDamage:diff()} damage)|}",
+
+  "LONESWORDKNIGHT-DUEL_ETIQUETTE.title": "Duel Etiquette",
+  "LONESWORDKNIGHT-DUEL_ETIQUETTE.description": "At the start of your next X{IfUpgraded:show:+1} turn(s), enter [gold]Forehand[/gold].",
+
+  "LONESWORDKNIGHT-BIND_BLADE.title": "Bind Blade",
+  "LONESWORDKNIGHT-BIND_BLADE.description": "Enemy loses {StrengthLoss:diff()} [gold]Strength[/gold] this turn.\n[gold]Forehand[/gold]: Apply {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
+
+  "LONESWORDKNIGHT-MANEUVER.title": "Maneuver",
+  "LONESWORDKNIGHT-MANEUVER.description": "Draw {Cards:diff()} cards.",
+
+  "LONESWORDKNIGHT-DYNAMIC_READ.title": "Dynamic Read",
+  "LONESWORDKNIGHT-DYNAMIC_READ.description": "Apply {MarkPower:diff()} [gold]Mark[/gold].\nGive a card in your discard pile [gold]Retrieve[/gold].",
+  "LONESWORDKNIGHT-DYNAMIC_READ.selectionScreenPrompt": "Choose a card in your discard pile to gain [gold]Retrieve[/gold].",
+
+  "LONESWORDKNIGHT-CLASHING_STEEL.title": "Clashing Steel",
+  "LONESWORDKNIGHT-CLASHING_STEEL.description": "Gain {PlatingPower:diff()} [gold]Plating[/gold] X times (up to {MaxCount:diff()} times).",
+
+  "LONESWORDKNIGHT-FEINT_STEP.title": "Feint Step",
+  "LONESWORDKNIGHT-FEINT_STEP.description": "Apply {CalculatedMarkExtra:diff()} [gold]Mark[/gold] for each distinct keyword in your hand.{InCombat:\n(Currently {CalculatedMark:diff()} [gold]Mark[/gold])|}",
+
+  "LONESWORDKNIGHT-HAWKEYE.title": "Hawkeye",
+  "LONESWORDKNIGHT-HAWKEYE.description": "Apply {MarkPower:diff()} [gold]Mark[/gold].\nPermanently increases this card's [gold]Mark[/gold] by {MarkIncrease:diff()} each time it is played.",
+
+  "LONESWORDKNIGHT-STANDOFF.title": "Standoff",
+  "LONESWORDKNIGHT-STANDOFF.description": "Gain {Block:diff()} [gold]Block[/gold].\nEnter [gold]Backhand[/gold].",
+
+  "LONESWORDKNIGHT-STALKING_GAZE.title": "Stalking Gaze",
+  "LONESWORDKNIGHT-STALKING_GAZE.description": "Enter [gold]Forehand[/gold].\nShuffle a [gold]Flaw[/gold] into your draw pile{IfUpgraded:show: and add a [gold]Flaw[/gold] to your discard pile}.",
+
+  "LONESWORDKNIGHT-ALL_DUST_RISES.title": "All Dust Rises",
+  "LONESWORDKNIGHT-ALL_DUST_RISES.description": "[gold]Exhaust[/gold] {ExhaustCount:diff()} cards from your hand.\nGive the rest of your hand [gold]Ethereal[/gold] and discard them.",
+
+  "LONESWORDKNIGHT-FOCUS_MIND.title": "Focus Mind",
+  "LONESWORDKNIGHT-FOCUS_MIND.description": "Restore your Energy to maximum.",
+
+  "LONESWORDKNIGHT-DEEP_RESERVE.title": "Deep Reserve",
+  "LONESWORDKNIGHT-DEEP_RESERVE.description": "[gold]Retain[/gold] your hand this turn.\nEnter [gold]Two-Handed[/gold].",
+
+  "LONESWORDKNIGHT-WELL_PREPARED.title": "Well Prepared",
+  "LONESWORDKNIGHT-WELL_PREPARED.description": "At the end of your turn, gain {WellPreparedPower:diff()} [gold]Block[/gold] for each distinct keyword in your hand.",
+
+  "LONESWORDKNIGHT-IRON_WRIST.title": "Iron Wrist",
+  "LONESWORDKNIGHT-IRON_WRIST.description": "Your Attacks deal {IronWristPower:diff()}% additional damage to enemies with [gold]Block[/gold].",
+
+  "LONESWORDKNIGHT-DEAD_STARE.title": "Dead Stare",
+  "LONESWORDKNIGHT-DEAD_STARE.description": "Whenever you apply [gold]Mark[/gold], apply {DeadStarePower:diff()} additional [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-DISPATCH.title": "Dispatch",
+  "LONESWORDKNIGHT-DISPATCH.description": "At the end of your next {DispatchPower:diff()} turns (including this turn), choose a card in your hand to gain [gold]Retain[/gold] and [gold]Retrieve[/gold].",
+
+  "LONESWORDKNIGHT-SECRET_ORDER.title": "Secret Order",
+  "LONESWORDKNIGHT-SECRET_ORDER.description": "At the start of your turn, [gold]Upgrade[/gold] a card in your hand.",
+
+  "LONESWORDKNIGHT-CATCH_BREATH.title": "Catch Breath",
+  "LONESWORDKNIGHT-CATCH_BREATH.description": "The first time you change Stance each turn, gain {Energy:energyIcons()}.",
+
+  "LONESWORDKNIGHT-TRI_POINT_BLEED.title": "Tri-Point Bleed",
+  "LONESWORDKNIGHT-TRI_POINT_BLEED.description": "Whenever you trigger [gold]Mark[/gold], draw {TriPointBleedPower:diff()} cards.",
+
+  "LONESWORDKNIGHT-SWORD_AURA.title": "Sword Aura",
+  "LONESWORDKNIGHT-SWORD_AURA.description": "Whenever you play a card with base cost 2 or more, deal {SwordAuraPower:diff()} damage to ALL enemies.",
+
+  "LONESWORDKNIGHT-IMPALE.title": "Impale",
+  "LONESWORDKNIGHT-IMPALE.description": "Deal {Damage:diff()} damage.\nEnter [gold]Two-Handed[/gold].",
+
+  "LONESWORDKNIGHT-PHANTOM_RAPIER.title": "Phantom Rapier",
+  "LONESWORDKNIGHT-PHANTOM_RAPIER.description": "[gold]Cautious[/gold] no longer restricts you.\n[gold]Cautious[/gold] cards in your hand gain [gold]Retain[/gold].",
+
+  "LONESWORDKNIGHT-UNORTHODOX_EDGE.title": "Unorthodox Edge",
+  "LONESWORDKNIGHT-UNORTHODOX_EDGE.description": "Trigger the target's [gold]Mark[/gold].\nDeal {Damage:diff()} damage.\nApply {MarkPower:diff()} [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-TRUMP_CARD.title": "Trump Card",
+  "LONESWORDKNIGHT-TRUMP_CARD.description": "Deal {Damage:diff()} damage.\n[gold]Vulnerable[/gold] and [gold]Debilitate[/gold] effects are doubled on this card.",
+
+  "LONESWORDKNIGHT-OFF_BALANCE_STRIKE.title": "Off-Balance Strike",
+  "LONESWORDKNIGHT-OFF_BALANCE_STRIKE.description": "Deal {Damage:diff()} damage.\n[gold]Backhand[/gold]: Add a [gold]Flaw[/gold] to your hand.",
+
+  "LONESWORDKNIGHT-THOUSAND_WEIGHT_POINT.title": "Thousand-Weight Point",
+  "LONESWORDKNIGHT-THOUSAND_WEIGHT_POINT.description": "Deal {Damage:diff()} damage.\nWhenever you apply [gold]Mark[/gold], return this card from your discard pile to your hand.",
+
+  "LONESWORDKNIGHT-FIERCE_EDGE.title": "Fierce Edge",
+  "LONESWORDKNIGHT-FIERCE_EDGE.description": "Deal {Damage:diff()} damage.\nDeals double damage if the target has [gold]Mark[/gold].\n[gold]Forehand[/gold]: Hit an additional time.",
+
+  "LONESWORDKNIGHT-WILD_FLURRY.title": "Wild Flurry",
+  "LONESWORDKNIGHT-WILD_FLURRY.description": "Deal {Damage:diff()} damage to a random enemy X times.\nGain {energyPrefix:energyIcons(1)} next turn for each hit against a [gold]Marked[/gold] enemy.",
+
+  "LONESWORDKNIGHT-PROBE_THE_WATERS.title": "Probe the Waters",
+  "LONESWORDKNIGHT-PROBE_THE_WATERS.description": "Enter [gold]Backhand[/gold].\nDeal {Damage:diff()} damage.",
+
+  "LONESWORDKNIGHT-CLEAN_RETREAT.title": "Clean Retreat",
+  "LONESWORDKNIGHT-CLEAN_RETREAT.description": "Gain {Block:diff()} [gold]Block[/gold] X times.",
+
+  "LONESWORDKNIGHT-FLAWLESS.title": "Flawless",
+  "LONESWORDKNIGHT-FLAWLESS.description": "Enter [gold]Forehand[/gold].\nGain {Block:diff()} [gold]Block[/gold].",
+
+  "LONESWORDKNIGHT-REBUKE.title": "Rebuke",
+  "LONESWORDKNIGHT-REBUKE.description": "Draw {Cards:diff()} cards.\nDiscard {DiscardCount:diff()} cards.\nFor each card with a keyword discarded, ALL enemies lose {StrengthLoss:diff()} [gold]Strength[/gold].",
+
+  "LONESWORDKNIGHT-CLOSE_IN.title": "Close In",
+  "LONESWORDKNIGHT-CLOSE_IN.description": "Double the target's [gold]Mark[/gold].{IfUpgraded:show:\nReduce this card's cost by 1 for the rest of combat each time it is played.}",
+
+  "LONESWORDKNIGHT-RAISE_BLADE.title": "Raise Blade",
+  "LONESWORDKNIGHT-RAISE_BLADE.description": "[gold]Backhand[/gold]: Enter [gold]Two-Handed[/gold].\n[gold]Forehand[/gold]: Your next Attack affects ALL enemies.",
+
+  "LONESWORDKNIGHT-INTIMIDATE.title": "Intimidate",
+  "LONESWORDKNIGHT-INTIMIDATE.description": "Apply {WeakPower:diff()} [gold]Weak[/gold] to ALL enemies that have [gold]Mark[/gold].",
+
+  "LONESWORDKNIGHT-WAIT_AT_EASE.title": "Wait at Ease",
+  "LONESWORDKNIGHT-WAIT_AT_EASE.description": "Apply {MarkPower:diff()} [gold]Mark[/gold] to ALL enemies.\nTrigger [gold]Mark[/gold] on each enemy whose [gold]Mark[/gold] exceeds its current HP.",
+
+  "LONESWORDKNIGHT-SIZE_UP.title": "Size Up",
+  "LONESWORDKNIGHT-SIZE_UP.description": "[gold]Transform[/gold] {TransformCount:diff()} cards in your draw pile into [gold]Opening[/gold].",
+
+  "LONESWORDKNIGHT-GRANDMASTER_FORM.title": "Pinnacle Form",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM.description": "Enemies' [gold]Vulnerable[/gold], [gold]Weak[/gold], [gold]Poison[/gold], and [gold]Mark[/gold] never decrease or clear (even when triggered).",
+
+  "LONESWORDKNIGHT-GRACEFUL_SWAN.title": "Graceful Swan",
+  "LONESWORDKNIGHT-GRACEFUL_SWAN.description": "Whenever you switch directly between [gold]Forehand[/gold] and [gold]Backhand[/gold], draw {GracefulSwanPower:diff()} cards and discard 1 card.",
+
+  "LONESWORDKNIGHT-HUMMING_BLADE.title": "Humming Blade",
+  "LONESWORDKNIGHT-HUMMING_BLADE.description": "The first time you apply [gold]Mark[/gold] each turn, draw {HummingBladePower:diff()} cards.",
+
+  "LONESWORDKNIGHT-DUAL_FOCUS.title": "Dual Focus",
+  "LONESWORDKNIGHT-DUAL_FOCUS.description": "Whenever you trigger [gold]Mark[/gold], deal {DualFocusPower:diff()} damage to all other enemies.",
+
+  "LONESWORDKNIGHT-SUBTLE_BLADE.title": "Subtle Blade",
+  "LONESWORDKNIGHT-SUBTLE_BLADE.description": "Whenever you play a [gold]Cautious[/gold] card, gain [gold]Block[/gold] equal to {SubtleBladePower:diff()}% of your hand size.",
+
+  "LONESWORDKNIGHT-RESONANT_BLADE.title": "Resonant Blade",
+  "LONESWORDKNIGHT-RESONANT_BLADE.description": "[gold]Mark[/gold] trigger damage is affected by [gold]Vulnerable[/gold] and [gold]Debilitate[/gold].",
+
+  "LONESWORDKNIGHT-QUICK_HAND.title": "Quick Hand",
+  "LONESWORDKNIGHT-QUICK_HAND.description": "Your X-cost cards have their X value increased by {QuickHandPower:diff()}.",
+
+  "LONESWORDKNIGHT-BLOODLINE.title": "Bloodline",
+  "LONESWORDKNIGHT-BLOODLINE.description": "Gain {DexterityPower:diff()} [gold]Dexterity[/gold] and {StrengthPower:diff()} [gold]Strength[/gold] for each enemy in combat.",
+
+  "LONESWORDKNIGHT-AMBITION.title": "Ambition",
+  "LONESWORDKNIGHT-AMBITION.description": "At the start of your turn, move a random card from your discard pile into your hand.",
+
+  "LONESWORDKNIGHT-UNSTOPPABLE.title": "Unstoppable",
+  "LONESWORDKNIGHT-UNSTOPPABLE.description": "Whenever an enemy dies, enter [gold]Two-Handed[/gold]."
+}

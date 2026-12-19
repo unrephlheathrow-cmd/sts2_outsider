@@ -1,0 +1,10 @@
+{
+  "LONESWORDKNIGHT-EYE_OINTMENT_POTION.title": "明目药膏",
+  "LONESWORDKNIGHT-EYE_OINTMENT_POTION.description": "将[blue]{Cards}[/blue]张[gold]破绽[/gold]加入你的[gold]手牌[/gold]。",
+
+  "LONESWORDKNIGHT-FLUORESCENT_LIQUID_POTION.title": "荧光液体",
+  "LONESWORDKNIGHT-FLUORESCENT_LIQUID_POTION.description": "给予[blue]{MarkPower}[/blue]层[gold]标记[/gold]。",
+
+  "LONESWORDKNIGHT-QUICK_WIT_SPRAY_POTION.title": "急智喷剂",
+  "LONESWORDKNIGHT-QUICK_WIT_SPRAY_POTION.description": "从[blue]3[/blue]张随机[gold]谨慎[/gold]牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。这张牌在本场战斗可以免费打出。"
+}

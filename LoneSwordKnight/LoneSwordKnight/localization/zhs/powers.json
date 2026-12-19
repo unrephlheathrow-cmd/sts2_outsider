@@ -1,0 +1,102 @@
+{
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.title": "正手",
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.description": "姿态（与[gold]侧手[/gold]、[gold]双手[/gold]互斥）。进入后的第一张攻击牌耗能减少[blue]1[/blue]点，触发后退出此姿态。",
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.smartDescription": "姿态（与[gold]侧手[/gold]、[gold]双手[/gold]互斥）。进入后的第一张攻击牌耗能减少[blue]1[/blue]点，触发后退出此姿态。",
+
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.title": "侧手",
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.description": "姿态（与[gold]正手[/gold]、[gold]双手[/gold]互斥）。进入后的第一次从卡牌获得[gold]格挡[/gold]翻倍，触发后退出此姿态。",
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.smartDescription": "姿态（与[gold]正手[/gold]、[gold]双手[/gold]互斥）。进入后的第一次从卡牌获得[gold]格挡[/gold]翻倍，触发后退出此姿态。",
+
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.title": "双手",
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.description": "姿态（与[gold]正手[/gold]、[gold]侧手[/gold]互斥）。进入后的第一张牌造成的攻击伤害与获得的卡牌[gold]格挡[/gold]翻倍，触发后退出此姿态。",
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.smartDescription": "姿态（与[gold]正手[/gold]、[gold]侧手[/gold]互斥）。进入后的第一张牌造成的攻击伤害与获得的卡牌[gold]格挡[/gold]翻倍，触发后退出此姿态。",
+
+  "LONESWORDKNIGHT-MARK_POWER.title": "标记",
+  "LONESWORDKNIGHT-MARK_POWER.description": "被触发时，对该敌人造成等于[gold]标记[/gold]层数（[blue]X[/blue]）的伤害（可被格挡，不受能力增减），随后清除[gold]标记[/gold]。",
+  "LONESWORDKNIGHT-MARK_POWER.smartDescription": "被触发时，对该敌人造成[blue]{Amount}[/blue]点伤害（可被格挡，不受能力增减），随后清除[gold]标记[/gold]。",
+
+  "LONESWORDKNIGHT-HIGH_STANCE_POWER.title": "高位架势",
+  "LONESWORDKNIGHT-HIGH_STANCE_POWER.description": "你的下[blue]X[/blue]张牌将被额外打出一次，且无视[gold]谨慎[/gold]限制。",
+  "LONESWORDKNIGHT-HIGH_STANCE_POWER.smartDescription": "你的下[blue]{Amount}[/blue]张牌将被额外打出一次，且无视[gold]谨慎[/gold]限制。",
+
+  "LONESWORDKNIGHT-DUEL_ETIQUETTE_POWER.title": "决斗礼仪",
+  "LONESWORDKNIGHT-DUEL_ETIQUETTE_POWER.description": "在接下来的[blue]X[/blue]个回合开始时，进入[gold]正手[/gold]姿态。",
+  "LONESWORDKNIGHT-DUEL_ETIQUETTE_POWER.smartDescription": "在接下来的[blue]{Amount}[/blue]个回合开始时，进入[gold]正手[/gold]姿态。",
+
+  "LONESWORDKNIGHT-WELL_PREPARED_POWER.title": "有备无患",
+  "LONESWORDKNIGHT-WELL_PREPARED_POWER.description": "回合结束时，手牌中每有一种词条，获得[blue]X[/blue]点[gold]格挡[/gold]。",
+  "LONESWORDKNIGHT-WELL_PREPARED_POWER.smartDescription": "回合结束时，手牌中每有一种词条，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。",
+
+  "LONESWORDKNIGHT-IRON_WRIST_POWER.title": "钢铁手腕",
+  "LONESWORDKNIGHT-IRON_WRIST_POWER.description": "你的攻击对拥有[gold]格挡[/gold]的敌人额外造成[blue]X[/blue]%伤害。",
+  "LONESWORDKNIGHT-IRON_WRIST_POWER.smartDescription": "你的攻击对拥有[gold]格挡[/gold]的敌人额外造成[blue]{Amount}[/blue]%伤害。",
+
+  "LONESWORDKNIGHT-DEAD_STARE_POWER.title": "死盯",
+  "LONESWORDKNIGHT-DEAD_STARE_POWER.description": "你施加[gold]标记[/gold]时，额外施加[blue]X[/blue]层。",
+  "LONESWORDKNIGHT-DEAD_STARE_POWER.smartDescription": "你施加[gold]标记[/gold]时，额外施加[blue]{Amount}[/blue]层。",
+
+  "LONESWORDKNIGHT-DISPATCH_POWER.title": "调遣",
+  "LONESWORDKNIGHT-DISPATCH_POWER.description": "接下来[blue]X[/blue]个回合结束时，选择手牌中的一张牌，为其添加[gold]保留[/gold]和[gold]寻回[/gold]。",
+  "LONESWORDKNIGHT-DISPATCH_POWER.smartDescription": "接下来[blue]{Amount}[/blue]个回合结束时，选择手牌中的一张牌，为其添加[gold]保留[/gold]和[gold]寻回[/gold]。",
+  "LONESWORDKNIGHT-DISPATCH_POWER.selectionScreenPrompt": "选择手牌添加[gold]保留[/gold]与[gold]寻回[/gold]。",
+
+  "LONESWORDKNIGHT-SECRET_ORDER_POWER.title": "密令",
+  "LONESWORDKNIGHT-SECRET_ORDER_POWER.description": "回合开始时，选择手牌中[blue]X[/blue]张牌进行[gold]升级[/gold]。",
+  "LONESWORDKNIGHT-SECRET_ORDER_POWER.smartDescription": "回合开始时，选择手牌中[blue]{Amount}[/blue]张牌进行[gold]升级[/gold]。",
+
+  "LONESWORDKNIGHT-CATCH_BREATH_POWER.title": "喘息",
+  "LONESWORDKNIGHT-CATCH_BREATH_POWER.description": "每回合首次切换姿态时，获得[blue]X[/blue]点能量。",
+  "LONESWORDKNIGHT-CATCH_BREATH_POWER.smartDescription": "每回合首次切换姿态时，获得[blue]{Amount}[/blue]点能量。",
+
+  "LONESWORDKNIGHT-TRI_POINT_BLEED_POWER.title": "三尖放血",
+  "LONESWORDKNIGHT-TRI_POINT_BLEED_POWER.description": "每当你触发[gold]标记[/gold]时，抽[blue]X[/blue]张牌。",
+  "LONESWORDKNIGHT-TRI_POINT_BLEED_POWER.smartDescription": "每当你触发[gold]标记[/gold]时，抽[blue]{Amount}[/blue]张牌。",
+
+  "LONESWORDKNIGHT-SWORD_AURA_POWER.title": "剑气",
+  "LONESWORDKNIGHT-SWORD_AURA_POWER.description": "每当你打出原费用大于等于[blue]2[/blue]的牌时，对所有敌人造成[blue]X[/blue]点伤害。",
+  "LONESWORDKNIGHT-SWORD_AURA_POWER.smartDescription": "每当你打出原费用大于等于[blue]2[/blue]的牌时，对所有敌人造成[blue]{Amount}[/blue]点伤害。",
+
+  "LONESWORDKNIGHT-PHANTOM_RAPIER_POWER.title": "幽冥绣剑",
+  "LONESWORDKNIGHT-PHANTOM_RAPIER_POWER.description": "[gold]谨慎[/gold]词条不再限制你；带有[gold]谨慎[/gold]的手牌获得[gold]保留[/gold]。",
+  "LONESWORDKNIGHT-PHANTOM_RAPIER_POWER.smartDescription": "[gold]谨慎[/gold]词条不再限制你；带有[gold]谨慎[/gold]的手牌获得[gold]保留[/gold]。",
+
+  "LONESWORDKNIGHT-ALL_ENEMY_NEXT_ATTACK_POWER.title": "举剑势",
+  "LONESWORDKNIGHT-ALL_ENEMY_NEXT_ATTACK_POWER.description": "你的下[blue]X[/blue]张攻击牌对所有敌人生效。",
+  "LONESWORDKNIGHT-ALL_ENEMY_NEXT_ATTACK_POWER.smartDescription": "你的下[blue]{Amount}[/blue]张攻击牌对所有敌人生效。",
+
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.title": "巅峰形态",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.description": "敌人的[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]中毒[/gold]和[gold]标记[/gold]始终保持为最高数值（触发也不会清空）。",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.smartDescription": "敌人的[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]中毒[/gold]和[gold]标记[/gold]始终保持为最高数值（触发也不会清空）。",
+
+  "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.title": "翩若惊鸿",
+  "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.description": "[gold]正手[/gold]与[gold]侧手[/gold]直接相互转换时，抽[blue]X[/blue]张牌并丢弃[blue]1[/blue]张牌。",
+  "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.smartDescription": "[gold]正手[/gold]与[gold]侧手[/gold]直接相互转换时，抽[blue]{Amount}[/blue]张牌并丢弃[blue]1[/blue]张牌。",
+
+  "LONESWORDKNIGHT-HUMMING_BLADE_POWER.title": "嗡鸣剑",
+  "LONESWORDKNIGHT-HUMMING_BLADE_POWER.description": "每回合首次施加[gold]标记[/gold]时，抽[blue]X[/blue]张牌。",
+  "LONESWORDKNIGHT-HUMMING_BLADE_POWER.smartDescription": "每回合首次施加[gold]标记[/gold]时，抽[blue]{Amount}[/blue]张牌。",
+
+  "LONESWORDKNIGHT-DUAL_FOCUS_POWER.title": "一心二用",
+  "LONESWORDKNIGHT-DUAL_FOCUS_POWER.description": "每当你触发[gold]标记[/gold]时，对其余敌人造成[blue]X[/blue]点伤害。",
+  "LONESWORDKNIGHT-DUAL_FOCUS_POWER.smartDescription": "每当你触发[gold]标记[/gold]时，对其余敌人造成[blue]{Amount}[/blue]点伤害。",
+
+  "LONESWORDKNIGHT-SUBTLE_BLADE_POWER.title": "精微剑",
+  "LONESWORDKNIGHT-SUBTLE_BLADE_POWER.description": "每当你打出带有[gold]谨慎[/gold]的牌时，获得等同于当前手牌数[blue]X[/blue]%的[gold]格挡[/gold]。",
+  "LONESWORDKNIGHT-SUBTLE_BLADE_POWER.smartDescription": "每当你打出带有[gold]谨慎[/gold]的牌时，获得等同于当前手牌数[blue]{Amount}[/blue]%的[gold]格挡[/gold]。",
+
+  "LONESWORDKNIGHT-RESONANT_BLADE_POWER.title": "震荡剑",
+  "LONESWORDKNIGHT-RESONANT_BLADE_POWER.description": "[gold]标记[/gold]触发造成的伤害受[gold]易伤[/gold]与[gold]摧残[/gold]影响。",
+  "LONESWORDKNIGHT-RESONANT_BLADE_POWER.smartDescription": "[gold]标记[/gold]触发造成的伤害受[gold]易伤[/gold]与[gold]摧残[/gold]影响。",
+
+  "LONESWORDKNIGHT-QUICK_HAND_POWER.title": "快手",
+  "LONESWORDKNIGHT-QUICK_HAND_POWER.description": "你的X费牌实际效果增加[blue]X[/blue]。",
+  "LONESWORDKNIGHT-QUICK_HAND_POWER.smartDescription": "你的X费牌实际效果增加[blue]{Amount}[/blue]。",
+
+  "LONESWORDKNIGHT-AMBITION_POWER.title": "野望",
+  "LONESWORDKNIGHT-AMBITION_POWER.description": "回合开始时，从弃牌堆随机将[blue]X[/blue]张牌移入你的手牌。",
+  "LONESWORDKNIGHT-AMBITION_POWER.smartDescription": "回合开始时，从弃牌堆随机将[blue]{Amount}[/blue]张牌移入你的手牌。",
+
+  "LONESWORDKNIGHT-UNSTOPPABLE_POWER.title": "势如破竹",
+  "LONESWORDKNIGHT-UNSTOPPABLE_POWER.description": "每当你击杀一名敌人时，进入[gold]双手[/gold]姿态。",
+  "LONESWORDKNIGHT-UNSTOPPABLE_POWER.smartDescription": "每当你击杀一名敌人时，进入[gold]双手[/gold]姿态。"
+}

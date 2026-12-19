@@ -1,0 +1,19 @@
+{
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.aromaPrinciple": "[sine][blue]……铁锈、冷油与雨后石阶的气息……[/blue][/sine]",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.banter.alive.endTurnPing": "收剑，轮到你了。",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.banter.dead.endTurnPing": "……",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.bestiaryQuote": "一剑定距，三势分明。",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.cardsModifierDescription": "孤剑爵士的卡牌现在会出现在奖励与商店中。",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.cardsModifierTitle": "孤剑爵士卡牌",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.description": "手持护手刺剑的独行决斗家。\n在[gold]正手[/gold]、[gold]侧手[/gold]与[gold]双手[/gold]姿态间精准切换，洞悉敌人的[gold]标记[/gold]与破绽。",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.eventDeathPrevention": "剑还未断……决斗尚未结束。",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.goldMonologue": "[sine]体面的酬劳……足以打磨锋刃。[/sine]",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.possessiveAdjective": "他的",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.pronounObject": "他",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.pronounPossessive": "他的",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.pronounSubject": "他",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.title": "孤剑爵士",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.titleObject": "孤剑爵士",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.shortTitle": "孤剑爵士",
+  "LONESWORDKNIGHT-LONE_SWORD_KNIGHT.unlockText": "可直接游玩。"
+}
