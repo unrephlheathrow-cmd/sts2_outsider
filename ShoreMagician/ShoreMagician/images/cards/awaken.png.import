@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/awaken.png-9bb182e05ba4801c2b3a4461171d81db.c
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.87
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

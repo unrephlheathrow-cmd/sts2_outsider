@@ -11,6 +11,13 @@ config/icon="res://ShoreMagician/mod_image.png"
 
 export/convert_text_resources_to_binary=false
 
+[importer_defaults]
+
+texture={
+"compress/lossy_quality": 0.87,
+"compress/mode": 1
+}
+
 [rendering]
 
 renderer/rendering_method="mobile"

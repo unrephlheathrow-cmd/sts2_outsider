@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/enter_dream.png-a1ce4a384a1102656f1e3223bcfe2
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.87
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

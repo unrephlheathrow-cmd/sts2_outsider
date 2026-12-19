@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/bay_tide.png-f0af0ea75e9c197b0037a09a5040d975
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.87
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

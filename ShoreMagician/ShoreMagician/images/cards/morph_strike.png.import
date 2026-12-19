@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/morph_strike.png-f29ebc195f7b0bdc1b842e77e9d5
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.87
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
