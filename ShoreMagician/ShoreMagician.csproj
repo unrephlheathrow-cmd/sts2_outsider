@@ -19,8 +19,12 @@
         <None Include="ShoreMagician.json"/>
     </ItemGroup>
 
-    <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <ItemGroup Condition="'$(Configuration)' != 'Debug' and '$(Configuration)' != 'Release'">
         <Compile Include="ShoreMagicianCode/**/*.cs"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(Configuration)' == 'Release'">
+        <Compile Include="ShoreMagicianCode/**/*.cs" Exclude="ShoreMagicianCode/Tests/**/*.cs"/>
     </ItemGroup>
 
     <Target Name="CopyToModsFolderOnBuild" AfterTargets="PostBuildEvent"

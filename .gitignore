@@ -1,6 +1,7 @@
 # Godot 4 cache & editor state
-ShoreMagician/.godot/
+**/.godot/
 *.tmp
+*.uid
 
 # .NET / C# build outputs & local machine paths
 **/bin/
@@ -8,14 +9,22 @@ ShoreMagician/.godot/
 .vs/
 *.user
 *.suo
-ShoreMagician/local.props
+**/local.props
 
-# Third-party reference & tutorial folders (not part of this mod repo)
+# Release outputs & packaging archives
+SteamUpload/
+**/dist/
+*.pck
+*.zip
+
+# Dev archive & third-party reference folders (not part of mod source)
+_dev_archive/
 WatcherMod_onlyforreference/
 SlayTheSpire2ModdingTutorials-master/
 
 # Raw / temporary large art & animation sources
 *.gif
+*.kra
 art_refs/
 
 # OS junk
