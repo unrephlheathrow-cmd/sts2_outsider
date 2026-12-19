@@ -1,0 +1,19 @@
+{
+  "SPEARGUARD-SPEAR_GUARD.aromaPrinciple": "[sine][blue]……旧铁、油灰与干涸苔藓的气息……[/blue][/sine]",
+  "SPEARGUARD-SPEAR_GUARD.banter.alive.endTurnPing": "长矛就绪，轮到你了。",
+  "SPEARGUARD-SPEAR_GUARD.banter.dead.endTurnPing": "……",
+  "SPEARGUARD-SPEAR_GUARD.bestiaryQuote": "甲胄不退，长矛定距。",
+  "SPEARGUARD-SPEAR_GUARD.cardsModifierDescription": "着甲侍卫的卡牌现在会出现在奖励与商店中。",
+  "SPEARGUARD-SPEAR_GUARD.cardsModifierTitle": "着甲侍卫卡牌",
+  "SPEARGUARD-SPEAR_GUARD.description": "身披重甲的长矛侍卫。\n掌控跨回合的出牌[gold]节奏[/gold]，以[gold]对峙[/gold]锁定强敌，借[gold]连携[/gold]在不耗费出牌次数的情况下齐发招式。",
+  "SPEARGUARD-SPEAR_GUARD.eventDeathPrevention": "甲未碎……哨位尚在。",
+  "SPEARGUARD-SPEAR_GUARD.goldMonologue": "[sine]足以修补甲叶与矛锋。[/sine]",
+  "SPEARGUARD-SPEAR_GUARD.possessiveAdjective": "他的",
+  "SPEARGUARD-SPEAR_GUARD.pronounObject": "他",
+  "SPEARGUARD-SPEAR_GUARD.pronounPossessive": "他的",
+  "SPEARGUARD-SPEAR_GUARD.pronounSubject": "他",
+  "SPEARGUARD-SPEAR_GUARD.title": "着甲侍卫",
+  "SPEARGUARD-SPEAR_GUARD.titleObject": "着甲侍卫",
+  "SPEARGUARD-SPEAR_GUARD.shortTitle": "着甲侍卫",
+  "SPEARGUARD-SPEAR_GUARD.unlockText": "可直接游玩。"
+}

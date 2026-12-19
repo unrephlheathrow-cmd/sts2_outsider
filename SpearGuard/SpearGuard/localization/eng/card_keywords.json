@@ -1,0 +1,6 @@
+{
+  "SPEARGUARD-LINKED.title": "Linked",
+  "SPEARGUARD-LINKED.description": "When you play a [gold]Linked[/gold] card (does not self-trigger), lock all other [gold]Linked[/gold] cards currently in your hand. After the played card resolves, trigger them by priority then left to right and discard them normally (can trigger [gold]Sly[/gold]). Triggered cards do not count as card plays.",
+  "SPEARGUARD-RETRIEVE.title": "Retrieve",
+  "SPEARGUARD-RETRIEVE.description": "Whenever you shuffle your draw pile, move this card directly into your [gold]Hand[/gold] (does not count as drawing)."
+}

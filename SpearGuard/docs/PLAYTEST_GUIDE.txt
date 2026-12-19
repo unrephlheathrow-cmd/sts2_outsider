@@ -1,0 +1,10 @@
+着甲侍卫（Spear Guard）Mod 试玩安装说明
+
+前置依赖：
+- 《杀戮尖塔 2》 v0.113.1 及以上
+- BaseLib v3.4.8 及以上
+
+安装方法：
+将本压缩包内的 SpearGuard 文件夹完整复制到游戏目录下的 mods/ 目录中即可（形如 Slay the Spire 2/mods/SpearGuard/）。
+
+当前版本：M0 / M1 垂直切片脚手架（v0.1.0，占位美术，持续开发中）。

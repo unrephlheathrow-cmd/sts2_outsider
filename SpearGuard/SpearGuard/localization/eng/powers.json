@@ -1,0 +1,11 @@
+{
+  "SPEARGUARD-STANDOFF_POWER.title": "Standoff",
+  "SPEARGUARD-STANDOFF_POWER.description": "Takes [blue]75%[/blue] more attack damage. While any living enemy has [gold]Standoff[/gold], other enemies without [gold]Standoff[/gold] deal [blue]75%[/blue] more attack damage to you. Lasts [blue]X[/blue] turns.",
+  "SPEARGUARD-STANDOFF_POWER.smartDescription": "Takes [blue]75%[/blue] more attack damage. While any living enemy has [gold]Standoff[/gold], other enemies without [gold]Standoff[/gold] deal [blue]75%[/blue] more attack damage to you. Lasts [blue]{Amount}[/blue] turns.",
+  "SPEARGUARD-UNARMED_POWER.title": "Unarmed",
+  "SPEARGUARD-UNARMED_POWER.description": "Your next [blue]X[/blue] Attack card(s) have their base damage set to [blue]5[/blue] (normal modifiers such as Strength, Vulnerable, and [gold]Standoff[/gold] still apply).",
+  "SPEARGUARD-UNARMED_POWER.smartDescription": "Your next [blue]{Amount}[/blue] Attack card(s) have their base damage set to [blue]5[/blue] (normal modifiers such as Strength, Vulnerable, and [gold]Standoff[/gold] still apply).",
+  "SPEARGUARD-STANDOFF_DISCOUNT_POWER.title": "Shaft Ready",
+  "SPEARGUARD-STANDOFF_DISCOUNT_POWER.description": "Your next [blue]X[/blue] card(s) that apply [gold]Standoff[/gold] cost [blue]1[/blue] less energy.",
+  "SPEARGUARD-STANDOFF_DISCOUNT_POWER.smartDescription": "Your next [blue]{Amount}[/blue] card(s) that apply [gold]Standoff[/gold] cost [blue]1[/blue] less energy."
+}

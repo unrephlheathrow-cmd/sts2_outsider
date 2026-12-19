@@ -1,0 +1,19 @@
+{
+  "SPEARGUARD-SPEAR_GUARD.aromaPrinciple": "[sine][blue]...Old iron, grease, and dry moss...[/blue][/sine]",
+  "SPEARGUARD-SPEAR_GUARD.banter.alive.endTurnPing": "Spear set. Your turn.",
+  "SPEARGUARD-SPEAR_GUARD.banter.dead.endTurnPing": "...",
+  "SPEARGUARD-SPEAR_GUARD.bestiaryQuote": "Armor holds the line; the spear sets the reach.",
+  "SPEARGUARD-SPEAR_GUARD.cardsModifierDescription": "Spear Guard cards now appear in rewards and shops.",
+  "SPEARGUARD-SPEAR_GUARD.cardsModifierTitle": "Spear Guard Cards",
+  "SPEARGUARD-SPEAR_GUARD.description": "A heavy-armored sentinel wielding a spear.\nCommands cross-turn play [gold]rhythm[/gold], locks foes in [gold]Standoff[/gold], and chains [gold]Linked[/gold] cards without spending card plays.",
+  "SPEARGUARD-SPEAR_GUARD.eventDeathPrevention": "Armor intact... the post still stands.",
+  "SPEARGUARD-SPEAR_GUARD.goldMonologue": "[sine]Enough to mend the plates and hone the tip.[/sine]",
+  "SPEARGUARD-SPEAR_GUARD.possessiveAdjective": "his",
+  "SPEARGUARD-SPEAR_GUARD.pronounObject": "him",
+  "SPEARGUARD-SPEAR_GUARD.pronounPossessive": "his",
+  "SPEARGUARD-SPEAR_GUARD.pronounSubject": "he",
+  "SPEARGUARD-SPEAR_GUARD.title": "Spear Guard",
+  "SPEARGUARD-SPEAR_GUARD.titleObject": "the Spear Guard",
+  "SPEARGUARD-SPEAR_GUARD.shortTitle": "Spear Guard",
+  "SPEARGUARD-SPEAR_GUARD.unlockText": "Unlocked by default."
+}

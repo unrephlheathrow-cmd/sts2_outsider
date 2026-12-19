@@ -1,0 +1,57 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1">
+    <Import Project="build/mod.build.props"/>
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <LangVersion>13</LangVersion>
+        <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+        <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+        <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+        <AssemblyName Condition="'$(Configuration)' == 'Debug'">SpearGuardEditorStub</AssemblyName>
+        <AssemblyName Condition="'$(Configuration)' != 'Debug'">SpearGuard</AssemblyName>
+        <ModOutputFolder>SpearGuard</ModOutputFolder>
+        <PackFolders>SpearGuard</PackFolders>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <AdditionalFiles Include="SpearGuard/localization/**/*.json"/>
+        <None Include="SpearGuard/**"/>
+        <None Include="SpearGuardCode/**"/>
+        <None Include="SpearGuard.json"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(Configuration)' != 'Debug' and '$(Configuration)' != 'Release'">
+        <Compile Include="SpearGuardCode/**/*.cs"/>
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(Configuration)' == 'Release'">
+        <Compile Include="SpearGuardCode/**/*.cs" Exclude="SpearGuardCode/Tests/**/*.cs"/>
+    </ItemGroup>
+
+    <Target Name="CopyToModsFolderOnBuild" AfterTargets="PostBuildEvent"
+            Condition="'$(Configuration)' != 'Debug'">
+        <MakeDir Directories="$(ModsPath)$(ModOutputFolder)/"/>
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModsPath)$(ModOutputFolder)/"/>
+        <Copy SourceFiles="SpearGuard.json" DestinationFolder="$(ModsPath)$(ModOutputFolder)/"/>
+        <Copy SourceFiles="$(TargetDir)$(TargetName).pdb"
+              DestinationFolder="$(ModsPath)$(ModOutputFolder)/"
+              Condition="Exists('$(TargetDir)$(TargetName).pdb')"/>
+    </Target>
+
+    <Target Name="GodotImport" BeforeTargets="GodotPublish"
+            Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(SkipGodotImport)' != 'true'">
+        <Exec Command="&quot;$(GodotPath)&quot; --headless --audio-driver Dummy --path &quot;$(MSBuildProjectDirectory)&quot; --import --quit"
+              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1;Configuration=$(Configuration)"
+              IgnoreExitCode="true"
+              IgnoreStandardErrorWarningFormat="true"/>
+    </Target>
+
+    <Target Name="GodotPublish" AfterTargets="Publish"
+            Condition="'$(GodotPath)' != '' and Exists('$(GodotPath)') and '$(IsInnerGodotExport)' != 'true'">
+        <MakeDir Directories="$(ModsPath)$(ModOutputFolder)/"/>
+        <Message Text="--- PACKING $(ModOutputFolder).pck: '$(PackFolders)' ---" Importance="high"/>
+        <Exec Command="&quot;$(GodotPath)&quot; --headless --audio-driver Dummy --path &quot;$(MSBuildProjectDirectory)&quot; -s build/pack_mod.gd -- &quot;$(ModsPath)$(ModOutputFolder)/$(ModOutputFolder).pck&quot; $(PackFolders.Replace(';', ' '))"
+              EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1;Configuration=$(Configuration)"
+              IgnoreExitCode="false"
+              IgnoreStandardErrorWarningFormat="true"/>
+    </Target>
+</Project>

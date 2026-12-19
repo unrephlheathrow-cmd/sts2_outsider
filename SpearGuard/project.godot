@@ -1,0 +1,24 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="SpearGuard"
+config/features=PackedStringArray("4.5", "Mobile")
+config/icon="res://SpearGuard/mod_image.png"
+
+[editor]
+
+export/convert_text_resources_to_binary=false
+
+[importer_defaults]
+
+texture={
+"compress/lossy_quality": 0.87,
+"compress/mode": 1
+}
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

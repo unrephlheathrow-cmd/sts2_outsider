@@ -1,0 +1,17 @@
+{
+  "id": "SpearGuard",
+  "name": "Spear Guard (着甲侍卫)",
+  "author": "ShoreMagicianDev",
+  "description": "Slay the Spire 2 custom character mod — Spear Guard (着甲侍卫), a heavy-armored spear sentinel featuring cross-turn Rhythm/Counter, Standoff, Linked, Unarmed, and Retrieve.",
+  "version": "0.1.0",
+  "has_pck": true,
+  "has_dll": true,
+  "min_game_version": "0.113.1",
+  "dependencies": [
+    {
+      "id": "BaseLib",
+      "min_version": "3.4.8"
+    }
+  ],
+  "affects_gameplay": true
+}

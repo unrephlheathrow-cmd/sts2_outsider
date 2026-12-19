@@ -1,0 +1,11 @@
+{
+  "SPEARGUARD-STANDOFF_POWER.title": "对峙",
+  "SPEARGUARD-STANDOFF_POWER.description": "受到的攻击伤害增加[blue]75%[/blue]。当场上存在存活的[gold]对峙[/gold]敌人时，其他没有[gold]对峙[/gold]的敌人对你造成的攻击伤害增加[blue]75%[/blue]。持续[blue]X[/blue]回合。",
+  "SPEARGUARD-STANDOFF_POWER.smartDescription": "受到的攻击伤害增加[blue]75%[/blue]。当场上存在存活的[gold]对峙[/gold]敌人时，其他没有[gold]对峙[/gold]的敌人对你造成的攻击伤害增加[blue]75%[/blue]。持续[blue]{Amount}[/blue]回合。",
+  "SPEARGUARD-UNARMED_POWER.title": "空手",
+  "SPEARGUARD-UNARMED_POWER.description": "你的下[blue]X[/blue]张攻击牌的基础伤害修改为[blue]5[/blue]点（随后正常计算力量、易伤与[gold]对峙[/gold]等修正）。",
+  "SPEARGUARD-UNARMED_POWER.smartDescription": "你的下[blue]{Amount}[/blue]张攻击牌的基础伤害修改为[blue]5[/blue]点（随后正常计算力量、易伤与[gold]对峙[/gold]等修正）。",
+  "SPEARGUARD-STANDOFF_DISCOUNT_POWER.title": "枪杆势",
+  "SPEARGUARD-STANDOFF_DISCOUNT_POWER.description": "你的下[blue]X[/blue]张施加[gold]对峙[/gold]的牌耗能减少[blue]1[/blue]点。",
+  "SPEARGUARD-STANDOFF_DISCOUNT_POWER.smartDescription": "你的下[blue]{Amount}[/blue]张施加[gold]对峙[/gold]的牌耗能减少[blue]1[/blue]点。"
+}

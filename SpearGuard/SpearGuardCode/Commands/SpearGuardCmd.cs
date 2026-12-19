@@ -1,0 +1,112 @@
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using SpearGuard.Code.Abstract;
+using SpearGuard.Code.Core;
+using SpearGuard.Code.Extensions;
+using SpearGuard.Code.Keywords;
+using SpearGuard.Code.Powers;
+
+namespace SpearGuard.Code.Commands;
+
+/// <summary>
+/// SpearGuard 核心机制唯一指令入口：对峙施加、空手施加、连携锁定派发。
+/// </summary>
+public static class SpearGuardCmd
+{
+    public static async Task ApplyStandoff(
+        PlayerChoiceContext choiceContext,
+        Creature target,
+        int amount,
+        Creature applier,
+        CardModel? source)
+    {
+        if (!target.IsAlive || amount <= 0)
+            return;
+
+        await PowerCmd.Apply<StandoffPower>(choiceContext, target, amount, applier, source);
+    }
+
+    public static async Task ApplyUnarmed(
+        PlayerChoiceContext choiceContext,
+        Creature creature,
+        int amount,
+        CardModel? sourceCard)
+    {
+        if (!creature.IsAlive || amount <= 0)
+            return;
+
+        var power = await PowerCmd.Apply<UnarmedPower>(choiceContext, creature, amount, creature, sourceCard);
+        if (sourceCard != null && power != null)
+            power.MarkSkipCard(sourceCard);
+    }
+
+    /// <summary>
+    /// 按已锁定的手牌快照与优先级顺序结算连携：
+    /// 不自触发，新抽上手的连携牌不参与本轮；正常弃置（可触发奇巧），不计入出牌数。
+    /// </summary>
+    public static async Task ResolveLockedLinkedCards(
+        PlayerChoiceContext choiceContext,
+        Player player,
+        CardModel triggerSource,
+        IReadOnlyList<CardModel> lockedTargets)
+    {
+        var tracker = SpearGuardModel.GetTracker(player);
+        if (tracker.IsResolvingLinked)
+            return;
+
+        tracker.IsResolvingLinked = true;
+        try
+        {
+            var activeTargets = lockedTargets
+                .Where(c => !ReferenceEquals(c, triggerSource) && c.Pile?.Type == PileType.Hand)
+                .ToList();
+
+            var linkedCount = activeTargets.Count;
+            if (linkedCount == 0)
+                return;
+
+            foreach (var card in activeTargets)
+            {
+                if (CombatManager.Instance.IsOverOrEnding)
+                    break;
+
+                if (card.Pile?.Type != PileType.Hand)
+                    continue;
+
+                if (card is ILinkedCard linkedCard)
+                    await linkedCard.OnLinkedTrigger(choiceContext, player, triggerSource, linkedCount);
+
+                if (CombatManager.Instance.IsOverOrEnding)
+                    break;
+
+                if (card.Pile?.Type == PileType.Hand)
+                    await CardCmd.Discard(choiceContext, card);
+            }
+        }
+        finally
+        {
+            tracker.IsResolvingLinked = false;
+        }
+    }
+
+    public static async Task ResolveLinkedCardsInHand(
+        PlayerChoiceContext choiceContext,
+        Player player,
+        CardModel triggerSource)
+    {
+        var snapshot = player.GetHand()
+            .Where(c => !ReferenceEquals(c, triggerSource) && c.Keywords.Contains(SpearGuardKeywords.Linked))
+            .Select((card, index) => (card, index, priority: (card as ILinkedCard)?.LinkedPriority ?? 0))
+            .OrderByDescending(x => x.priority)
+            .ThenBy(x => x.index)
+            .Select(x => x.card)
+            .ToList();
+
+        await ResolveLockedLinkedCards(choiceContext, player, triggerSource, snapshot);
+    }
+}
