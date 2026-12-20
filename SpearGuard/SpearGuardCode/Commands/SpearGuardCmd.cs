@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.ValueProps;
 using SpearGuard.Code.Abstract;
 using SpearGuard.Code.Core;
 using SpearGuard.Code.Extensions;
@@ -40,9 +41,15 @@ public static class SpearGuardCmd
         if (!creature.IsAlive || amount <= 0)
             return;
 
+        var hadUnarmedBefore = (creature.GetPower<UnarmedPower>()?.Amount ?? 0) > 0;
         var power = await PowerCmd.Apply<UnarmedPower>(choiceContext, creature, amount, creature, sourceCard);
         if (sourceCard != null && power != null)
-            power.MarkSkipCard(sourceCard);
+        {
+            if (!hadUnarmedBefore)
+                power.MarkSkipCard(sourceCard);
+            else
+                power.ClearSkipCard(sourceCard);
+        }
     }
 
     /// <summary>
@@ -70,6 +77,8 @@ public static class SpearGuardCmd
             if (linkedCount == 0)
                 return;
 
+            tracker.LinkedTriggerCountThisTurn++;
+
             foreach (var card in activeTargets)
             {
                 if (CombatManager.Instance.IsOverOrEnding)
@@ -81,11 +90,26 @@ public static class SpearGuardCmd
                 if (card is ILinkedCard linkedCard)
                     await linkedCard.OnLinkedTrigger(choiceContext, player, triggerSource, linkedCount);
 
+                if (!CombatManager.Instance.IsOverOrEnding
+                    && player.Creature.GetPower<YearsOnWatchPower>() is { Amount: > 0 } watchPower)
+                {
+                    watchPower.Flash();
+                    await CreatureCmd.GainBlock(player.Creature, watchPower.Amount, ValueProp.Unpowered, null);
+                }
+
                 if (CombatManager.Instance.IsOverOrEnding)
                     break;
 
                 if (card.Pile?.Type == PileType.Hand)
                     await CardCmd.Discard(choiceContext, card);
+            }
+
+            if (!CombatManager.Instance.IsOverOrEnding
+                && tracker.LinkedTriggerCountThisTurn == 2
+                && player.Creature.GetPower<StriveForPerfectionPower>() is { Amount: > 0 } strivePower)
+            {
+                strivePower.Flash();
+                await PlayerCmd.GainEnergy(strivePower.Amount, player);
             }
         }
         finally

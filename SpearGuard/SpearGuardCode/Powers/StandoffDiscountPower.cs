@@ -40,6 +40,8 @@ public sealed class StandoffDiscountPower : SpearGuardPowerModel
         if (cardPlay.Card.Owner?.Creature != Owner
             || !cardPlay.IsLastInSeries
             || cardPlay.Card is not IStandoffApplierCard
+            || cardPlay.Card.EnergyCost.CostsX
+            || cardPlay.Card.EnergyCost.GetWithModifiers(CostModifiers.Local) <= 0
             || Amount <= 0)
             return;
 

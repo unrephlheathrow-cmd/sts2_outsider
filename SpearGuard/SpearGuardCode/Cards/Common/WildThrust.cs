@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -29,6 +30,9 @@ public sealed class WildThrust : SpearGuardCardModel
 
         for (var i = 0; i < 2; i++)
         {
+            if (CombatManager.Instance.IsOverOrEnding)
+                break;
+
             var standoffEnemies = Owner.GetStandoffOpponents();
             if (standoffEnemies.Count > 0)
             {

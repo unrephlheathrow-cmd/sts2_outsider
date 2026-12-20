@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.Rooms;
 using SpearGuard.Code.Abstract;
 using SpearGuard.Code.Character;
 using SpearGuard.Code.Core;
@@ -42,5 +43,11 @@ public sealed class TarnishedMedal : SpearGuardRelicModel
         Flash();
         await PowerCmd.Apply<PlatingPower>(choiceContext, Owner.Creature, StartingPlating, Owner.Creature, null);
         InvokeDisplayAmountChanged();
+    }
+
+    public override Task AfterCombatEnd(CombatRoom room)
+    {
+        InvokeDisplayAmountChanged();
+        return Task.CompletedTask;
     }
 }

@@ -1,7 +1,9 @@
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using SpearGuard.Code.Extensions;
 
@@ -28,9 +30,16 @@ public static class TargetFilterPatch
 
     [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.AutoPlay))]
     [HarmonyPrefix]
-    public static bool AutoPlayTargetFilterPrefix(CardModel card, ref Creature? target, ref Task __result)
+    public static bool AutoPlayTargetFilterPrefix(
+        PlayerChoiceContext choiceContext,
+        CardModel card,
+        ref Creature? target,
+        ref Task __result)
     {
         if (card is not ICustomTargetFilterCard filter || card.TargetType != TargetType.AnyEnemy)
+            return true;
+
+        if (CombatManager.Instance.IsOverOrEnding || card.Owner?.Creature.IsDead == true)
             return true;
 
         if (target != null && target.IsHittable && filter.IsCustomValidTarget(target))
@@ -45,7 +54,7 @@ public static class TargetFilterPatch
         var validTargets = owner.GetAllOpponents().Where(filter.IsCustomValidTarget).ToList();
         if (validTargets.Count == 0)
         {
-            __result = Task.CompletedTask;
+            __result = CardCmd.MoveToResultPileWithoutPlaying(choiceContext, card);
             return false;
         }
 

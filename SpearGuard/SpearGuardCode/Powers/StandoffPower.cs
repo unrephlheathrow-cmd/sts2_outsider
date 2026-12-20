@@ -19,18 +19,8 @@ public sealed class StandoffPower : SpearGuardPowerModel
 {
     public const decimal DamageMultiplier = 1.75m;
 
-    private bool _skipNextTick;
-
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
-
-    public override Task AfterApplied(Creature? applier, CardModel? cardSource)
-    {
-        if (Owner.CombatState?.CurrentSide == Owner.Side)
-            _skipNextTick = true;
-
-        return Task.CompletedTask;
-    }
 
     public override decimal ModifyDamageMultiplicative(
         Creature? target,
@@ -54,12 +44,6 @@ public sealed class StandoffPower : SpearGuardPowerModel
         if (side != Owner.Side || !participants.Contains(Owner))
             return;
 
-        if (_skipNextTick)
-        {
-            _skipNextTick = false;
-            return;
-        }
-
-        await PowerCmd.Decrement(this);
+        await PowerCmd.TickDownDuration(this);
     }
 }

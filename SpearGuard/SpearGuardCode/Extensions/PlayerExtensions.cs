@@ -9,19 +9,19 @@ namespace SpearGuard.Code.Extensions;
 public static class PlayerExtensions
 {
     public static IReadOnlyList<CardModel> GetHand(this Player player) =>
-        PileType.Hand.GetPile(player).Cards;
+        CardPile.Get(PileType.Hand, player)?.Cards ?? [];
 
     public static IReadOnlyList<CardModel> GetDiscardPile(this Player player) =>
-        PileType.Discard.GetPile(player).Cards;
+        CardPile.Get(PileType.Discard, player)?.Cards ?? [];
 
     public static IReadOnlyList<CardModel> GetDrawPile(this Player player) =>
-        PileType.Draw.GetPile(player).Cards;
+        CardPile.Get(PileType.Draw, player)?.Cards ?? [];
 
     public static IReadOnlyList<CardModel> GetExhaustPile(this Player player) =>
-        PileType.Exhaust.GetPile(player).Cards;
+        CardPile.Get(PileType.Exhaust, player)?.Cards ?? [];
 
     public static IReadOnlyList<Creature> GetAllOpponents(this Player player) =>
-        player.Creature.CombatState?
+        player.Creature?.CombatState?
             .GetOpponentsOf(player.Creature)
             .Where(c => c.IsHittable)
             .ToArray()

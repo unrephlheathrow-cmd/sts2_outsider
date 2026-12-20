@@ -40,6 +40,7 @@ public sealed class SpearGuard : PlaceholderCharacterModel
         ModelDb.Card<DefendSpearGuard>(),
         ModelDb.Card<DefendSpearGuard>(),
         ModelDb.Card<SpearThrust>(),
+        ModelDb.Card<Maintenance>(),
     ];
 
     public override IReadOnlyList<RelicModel> StartingRelics =>

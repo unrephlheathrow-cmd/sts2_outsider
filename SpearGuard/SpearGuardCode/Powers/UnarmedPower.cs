@@ -25,6 +25,12 @@ public sealed class UnarmedPower : SpearGuardPowerModel
         _skipCard = card;
     }
 
+    public void ClearSkipCard(CardModel card)
+    {
+        if (ReferenceEquals(_skipCard, card))
+            _skipCard = null;
+    }
+
     public bool ShouldSkip(CardModel card) =>
         _skipCard != null && ReferenceEquals(_skipCard, card);
 
@@ -36,7 +42,7 @@ public sealed class UnarmedPower : SpearGuardPowerModel
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Card.Owner?.Creature != Owner || !cardPlay.IsLastInSeries)
+        if (cardPlay.Card.Owner?.Creature != Owner)
             return;
 
         if (_skipCard != null && ReferenceEquals(_skipCard, cardPlay.Card))
@@ -44,6 +50,9 @@ public sealed class UnarmedPower : SpearGuardPowerModel
             _skipCard = null;
             return;
         }
+
+        if (!cardPlay.IsLastInSeries)
+            return;
 
         if (cardPlay.Card.Type != CardType.Attack)
             return;
