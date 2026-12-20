@@ -140,7 +140,7 @@ public static class RareMechanicsPatch
         if (offset >= 0m || !ShouldPreserveEnemyDebuff(power))
             return true;
 
-        __result = Task.FromResult(0);
+        __result = Task.FromResult(power.Amount);
         return false;
     }
 

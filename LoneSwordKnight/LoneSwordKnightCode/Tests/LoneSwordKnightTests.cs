@@ -349,10 +349,10 @@ public sealed class LoneSwordKnightTests
         var c3 = await ctx.AddCardToHand<Maneuver>();
 
         Assert.IsTrue(c1.CanPlay(), "First Cautious card should be playable with GoldSwordTassel.");
-        await ctx.PlayCard(c1);
+        await ctx.PlayCardManually(c1);
 
         Assert.IsTrue(c2.CanPlay(), "Second Cautious card same turn should be playable after GoldSwordTassel consumed the first.");
-        await ctx.PlayCard(c2);
+        await ctx.PlayCardManually(c2);
 
         Assert.IsTrue(!c3.CanPlay(), "Third manual Cautious card same turn must be blocked.");
     }
@@ -383,7 +383,7 @@ public sealed class LoneSwordKnightTests
     {
         await ctx.ClearHand();
         var potion = ModelDb.Potion<EyeOintmentPotion>().ToMutable();
-        potion.Owner = ctx.Player;
+        await PotionCmd.TryToProcure(potion, ctx.Player);
 
         await potion.OnUseWrapper(new BlockingPlayerChoiceContext(), ctx.Player.Creature);
         Assert.IsTrue(ctx.Player.GetHand().Any(c => c is Flaw),
@@ -395,7 +395,7 @@ public sealed class LoneSwordKnightTests
     {
         var enemy = ctx.Combat.HittableEnemies.First();
         var potion = ModelDb.Potion<FluorescentLiquidPotion>().ToMutable();
-        potion.Owner = ctx.Player;
+        await PotionCmd.TryToProcure(potion, ctx.Player);
 
         await potion.OnUseWrapper(new BlockingPlayerChoiceContext(), enemy);
         Assert.AreEqual(35, enemy.GetMarkAmount(),

@@ -30,11 +30,15 @@ public sealed class FeintStep : LoneSwordCardModel
         if (card.Owner == null || !card.IsInCombat)
             return 0m;
 
-        var cards = card.Pile?.Type == PileType.Hand
-            ? card.Owner.GetHand()
-            : card.Owner.GetHand().Append(card);
+        var cards = card.Pile?.Type == PileType.Play
+            ? card.Owner.GetHand().Append(card)
+            : card.Owner.GetHand();
 
-        return cards.SelectMany(c => c.Keywords).Distinct().Count();
+        return cards
+            .SelectMany(c => c.Keywords)
+            .Select(LoneSwordKeywords.NormalizeForDistinctCount)
+            .Distinct()
+            .Count();
     }
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

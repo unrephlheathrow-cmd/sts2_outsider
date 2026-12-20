@@ -5,6 +5,7 @@ using LoneSwordKnight.Code.Character;
 using LoneSwordKnight.Code.Commands;
 using LoneSwordKnight.Code.Extensions;
 using LoneSwordKnight.Code.Keywords;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -38,6 +39,9 @@ public sealed class PervasiveThrust : LoneSwordCardModel
             {
                 foreach (var enemy in Owner.GetAllOpponents())
                 {
+                    if (!enemy.IsAlive || CombatManager.Instance.IsOverOrEnding)
+                        continue;
+
                     await CommonActions.CardAttack(this, cardPlay, enemy, DynamicVars.CalculatedDamage)
                         .WithHitFx("vfx/vfx_attack_slash")
                         .Execute(choiceContext);

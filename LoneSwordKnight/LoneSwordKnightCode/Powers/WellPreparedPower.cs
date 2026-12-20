@@ -1,5 +1,6 @@
 using LoneSwordKnight.Code.Abstract;
 using LoneSwordKnight.Code.Extensions;
+using LoneSwordKnight.Code.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -27,6 +28,7 @@ public sealed class WellPreparedPower : LoneSwordPowerModel
 
         var distinctKeywords = player.GetHand()
             .SelectMany(c => c.Keywords)
+            .Select(LoneSwordKeywords.NormalizeForDistinctCount)
             .Distinct()
             .Count();
 

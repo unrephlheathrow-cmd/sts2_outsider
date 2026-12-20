@@ -92,6 +92,25 @@ public sealed class TestContext(CombatState combat, IReadOnlyList<Player> player
         await CardCmd.AutoPlay(new BlockingPlayerChoiceContext(), card, target);
     }
 
+    public async Task PlayCardManually(CardModel card, Creature? target = null)
+    {
+        var cost = card.EnergyCost.CostsX
+            ? Player.PlayerCombatState?.Energy ?? 0
+            : Math.Max(0, card.EnergyCost.GetWithModifiers(CostModifiers.All));
+
+        await card.OnPlayWrapper(
+            new BlockingPlayerChoiceContext(),
+            target,
+            isAutoPlay: false,
+            new ResourceInfo
+            {
+                EnergySpent = cost,
+                EnergyValue = cost,
+                StarsSpent = 0,
+                StarValue = 0
+            });
+    }
+
     public async Task ClearHand(Player? player = null)
     {
         player ??= Player;

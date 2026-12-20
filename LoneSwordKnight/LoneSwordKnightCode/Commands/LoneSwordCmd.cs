@@ -13,29 +13,31 @@ namespace LoneSwordKnight.Code.Commands;
 
 public static class LoneSwordCmd
 {
-    [ThreadStatic]
-    private static int _suppressAllEnemyExpansionDepth;
+    private static readonly AsyncLocal<int> SuppressAllEnemyExpansionDepth = new();
 
     private static int _markApplyBatchSeq;
 
-    public static int CurrentMarkApplyBatchId { get; private set; }
+    private static readonly AsyncLocal<int> CurrentMarkApplyBatchIdLocal = new();
 
-    public static bool IsAllEnemyExpansionSuppressed => _suppressAllEnemyExpansionDepth > 0;
+    public static int CurrentMarkApplyBatchId => CurrentMarkApplyBatchIdLocal.Value;
+
+    public static bool IsAllEnemyExpansionSuppressed => SuppressAllEnemyExpansionDepth.Value > 0;
 
     public static IDisposable SuppressAllEnemyExpansion()
     {
-        _suppressAllEnemyExpansionDepth++;
-        return new SuppressionScope();
+        var prev = SuppressAllEnemyExpansionDepth.Value;
+        SuppressAllEnemyExpansionDepth.Value = prev + 1;
+        return new SuppressionScope(prev);
     }
 
-    private sealed class SuppressionScope : IDisposable
+    private sealed class SuppressionScope(int previousDepth) : IDisposable
     {
         private bool _disposed;
         public void Dispose()
         {
             if (_disposed) return;
             _disposed = true;
-            _suppressAllEnemyExpansionDepth = Math.Max(0, _suppressAllEnemyExpansionDepth - 1);
+            SuppressAllEnemyExpansionDepth.Value = previousDepth;
         }
     }
 
@@ -132,8 +134,17 @@ public static class LoneSwordCmd
         var appliedDelta = target.GetMarkAmount() - before;
         if (appliedDelta > 0 && applier.Player is { } applierPlayer)
         {
-            CurrentMarkApplyBatchId = ++_markApplyBatchSeq;
-            await LoneSwordHook.OnMarkApplied(ctx, applierPlayer, target, appliedDelta, source);
+            var batchId = Interlocked.Increment(ref _markApplyBatchSeq);
+            var previousBatchId = CurrentMarkApplyBatchIdLocal.Value;
+            try
+            {
+                CurrentMarkApplyBatchIdLocal.Value = batchId;
+                await LoneSwordHook.OnMarkApplied(ctx, applierPlayer, target, appliedDelta, source);
+            }
+            finally
+            {
+                CurrentMarkApplyBatchIdLocal.Value = previousBatchId;
+            }
         }
     }
 
@@ -157,12 +168,23 @@ public static class LoneSwordCmd
 
         if (applier.Player is { } applierPlayer)
         {
-            CurrentMarkApplyBatchId = ++_markApplyBatchSeq;
-            foreach (var enemy in alive)
+            var batchId = Interlocked.Increment(ref _markApplyBatchSeq);
+            var previousBatchId = CurrentMarkApplyBatchIdLocal.Value;
+            try
             {
-                var delta = enemy.GetMarkAmount() - beforeAmounts[enemy];
-                if (delta > 0)
-                    await LoneSwordHook.OnMarkApplied(ctx, applierPlayer, enemy, delta, source);
+                foreach (var enemy in alive)
+                {
+                    var delta = enemy.GetMarkAmount() - beforeAmounts[enemy];
+                    if (delta > 0)
+                    {
+                        CurrentMarkApplyBatchIdLocal.Value = batchId;
+                        await LoneSwordHook.OnMarkApplied(ctx, applierPlayer, enemy, delta, source);
+                    }
+                }
+            }
+            finally
+            {
+                CurrentMarkApplyBatchIdLocal.Value = previousBatchId;
             }
         }
     }

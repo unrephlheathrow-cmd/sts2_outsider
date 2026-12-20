@@ -34,16 +34,16 @@ public sealed class DynamicRead : LoneSwordCardModel
         if (discardPile.IsEmpty)
             return;
 
-        var hasEligible = discardPile.Cards.Any(c => !c.Keywords.Contains(LoneSwordKeywords.Retrieve));
+        var hasEligible = discardPile.Cards.Any(c => !c.HasRetrieve());
         var prefs = new CardSelectorPrefs(SelectionScreenPrompt, 1);
         var selected = (await CardSelectCmd.FromCombatPile(
             choiceContext,
             discardPile,
             Owner,
             prefs,
-            hasEligible ? c => !c.Keywords.Contains(LoneSwordKeywords.Retrieve) : null)).FirstOrDefault();
+            hasEligible ? c => !c.HasRetrieve() : null)).FirstOrDefault();
 
-        if (selected != null && !selected.Keywords.Contains(LoneSwordKeywords.Retrieve))
+        if (selected != null && !selected.HasRetrieve())
             selected.AddKeyword(LoneSwordKeywords.Retrieve);
     }
 }

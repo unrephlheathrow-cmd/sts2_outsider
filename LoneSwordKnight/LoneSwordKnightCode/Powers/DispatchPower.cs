@@ -36,7 +36,7 @@ public sealed class DispatchPower : LoneSwordPowerModel
             return;
 
         var eligible = player.GetHand()
-            .Where(c => !c.Keywords.Contains(CardKeyword.Retain) || !c.Keywords.Contains(LoneSwordKeywords.Retrieve))
+            .Where(c => !c.Keywords.Contains(CardKeyword.Retain) || !c.HasRetrieve())
             .ToList();
 
         if (eligible.Count > 0)
@@ -47,7 +47,7 @@ public sealed class DispatchPower : LoneSwordPowerModel
                 choiceContext,
                 player,
                 prefs,
-                c => !c.Keywords.Contains(CardKeyword.Retain) || !c.Keywords.Contains(LoneSwordKeywords.Retrieve),
+                c => !c.Keywords.Contains(CardKeyword.Retain) || !c.HasRetrieve(),
                 this)).ToList();
 
             if (selected.Count > 0)
@@ -57,7 +57,7 @@ public sealed class DispatchPower : LoneSwordPowerModel
                 {
                     if (!card.Keywords.Contains(CardKeyword.Retain))
                         card.AddKeyword(CardKeyword.Retain);
-                    if (!card.Keywords.Contains(LoneSwordKeywords.Retrieve))
+                    if (!card.HasRetrieve())
                         card.AddKeyword(LoneSwordKeywords.Retrieve);
                 }
             }

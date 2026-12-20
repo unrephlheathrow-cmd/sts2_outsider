@@ -24,9 +24,12 @@ public sealed class UnorthodoxEdge : LoneSwordCardModel
     {
         await LoneSwordCmd.TriggerMark(choiceContext, Owner, cardPlay.Target, 1, this);
 
-        await CommonActions.CardAttack(this, cardPlay)
-            .WithHitFx("vfx/vfx_attack_slash")
-            .Execute(choiceContext);
+        if (cardPlay.Target != null && (cardPlay.Target.IsAlive || LoneSwordCmd.IsExpandedToAllEnemies(Owner.Creature, this)))
+        {
+            await CommonActions.CardAttack(this, cardPlay)
+                .WithHitFx("vfx/vfx_attack_slash")
+                .Execute(choiceContext);
+        }
 
         if (cardPlay.Target != null)
             await LoneSwordCmd.ApplyMark(choiceContext, cardPlay.Target, DynamicVars["MarkPower"].IntValue, Owner.Creature, this);

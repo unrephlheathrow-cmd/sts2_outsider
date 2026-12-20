@@ -29,7 +29,7 @@ public sealed class FlourishTricks : LoneSwordCardModel
 
         var handCount = card.Owner.GetHand().Count(c => c.HasSpecialKeyword());
         // Keep preview (while in hand) and OnPlay (while in play pile) consistent by including self if self has keywords.
-        if (card.Pile?.Type != PileType.Hand && card.HasSpecialKeyword())
+        if (card.Pile?.Type == PileType.Play && card.HasSpecialKeyword())
             handCount++;
 
         return handCount;
