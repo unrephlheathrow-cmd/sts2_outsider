@@ -12,6 +12,12 @@ public sealed class FreeEnchantedCardsPower : ShoreMagicianPowerModel
 {
     public CardModel? IgnoreCurrentPlayCard { get; set; }
 
+    protected override void DeepCloneFields()
+    {
+        base.DeepCloneFields();
+        IgnoreCurrentPlayCard = null;
+    }
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 

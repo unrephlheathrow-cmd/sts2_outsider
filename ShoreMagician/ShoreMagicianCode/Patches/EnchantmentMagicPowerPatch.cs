@@ -242,14 +242,33 @@ public static class EnchantmentMagicPowerPatch
     }
 
     // 0d. Dispatch ShoreMagicianHook.OnCardTransformed for non-ShoreMagicianCmd in-combat transforms (vanilla / cross-class).
-    // Mirror CardCmd.PileIndexSort ordering so tracked entries stay aligned with returned CardPileAddResult entries.
+    // Mirror CardCmd.PileIndexSort ordering as fallback, and track exact original->replacement pairs via AfterThisWasTransformedInto.
     public sealed record TrackedTransform(CardModel? Original, Player? Owner, bool WasInCombat, int PileOrder, int IndexInPile);
+
+    public sealed class TransformBatchState
+    {
+        public required List<TrackedTransform> FallbackTracked { get; init; }
+        public required Dictionary<CardModel, (Player Owner, bool WasInCombat)> Originals { get; init; }
+        public required Dictionary<CardModel, CardModel> ReplacementToOriginal { get; init; }
+        public required Dictionary<CardModel, CardModel>? PreviousMap { get; init; }
+        public bool Wrapped { get; set; }
+    }
+
+    private static readonly AsyncLocal<Dictionary<CardModel, CardModel>?> ActiveTransformReplacements = new();
+
+    [HarmonyPatch(typeof(CardModel), nameof(CardModel.AfterThisWasTransformedInto))]
+    [HarmonyPostfix]
+    public static void CardAfterThisWasTransformedIntoPostfix(CardModel __instance, CardModel card)
+    {
+        if (ActiveTransformReplacements.Value is { } map && card != null)
+            map[card] = __instance;
+    }
 
     [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Transform), [typeof(IEnumerable<CardTransformation>), typeof(Rng), typeof(CardPreviewStyle)])]
     [HarmonyPrefix]
     public static void CardCmdTransformBatchPrefix(
         ref IEnumerable<CardTransformation> transformations,
-        out List<TrackedTransform>? __state)
+        out TransformBatchState? __state)
     {
         __state = null;
         if (ShoreMagicianCmd.IsHandlingTransform)
@@ -260,49 +279,106 @@ public static class EnchantmentMagicPowerPatch
         if (!list.Any(t => t.Original is { IsInCombat: true, Owner: not null }))
             return;
 
-        __state = list.Select(t =>
+        var originals = new Dictionary<CardModel, (Player Owner, bool WasInCombat)>(ReferenceEqualityComparer.Instance);
+        var fallback = new List<TrackedTransform>(list.Count);
+        foreach (var t in list)
         {
             var orig = (CardModel?)t.Original;
+            var owner = orig?.Owner;
+            var wasInCombat = orig?.IsInCombat == true;
+            if (orig != null && owner != null)
+                originals[orig] = (owner, wasInCombat);
+
             var pile = orig?.Pile;
             var idx = pile != null && orig != null ? pile.Cards.ToList().IndexOf(orig) : -1;
-            return new TrackedTransform(orig, orig?.Owner, orig?.IsInCombat == true, pile != null ? (int)pile.Type : -1, idx);
-        }).ToList();
+            fallback.Add(new TrackedTransform(orig, owner, wasInCombat, pile != null ? (int)pile.Type : -1, idx));
+        }
 
-        __state.Sort((a, b) =>
+        fallback.Sort((a, b) =>
         {
             var cmp = a.PileOrder.CompareTo(b.PileOrder);
             return cmp != 0 ? cmp : a.IndexInPile.CompareTo(b.IndexInPile);
         });
+
+        var replacementMap = new Dictionary<CardModel, CardModel>(ReferenceEqualityComparer.Instance);
+        var prevMap = ActiveTransformReplacements.Value;
+        ActiveTransformReplacements.Value = replacementMap;
+
+        __state = new TransformBatchState
+        {
+            FallbackTracked = fallback,
+            Originals = originals,
+            ReplacementToOriginal = replacementMap,
+            PreviousMap = prevMap
+        };
     }
 
     [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Transform), [typeof(IEnumerable<CardTransformation>), typeof(Rng), typeof(CardPreviewStyle)])]
     [HarmonyPostfix]
     public static void CardCmdTransformBatchPostfix(
-        List<TrackedTransform>? __state,
+        TransformBatchState? __state,
         ref Task<IEnumerable<CardPileAddResult>> __result)
     {
         if (__state == null)
             return;
 
+        __state.Wrapped = true;
         __result = WrapVanillaTransformBatchAsync(__result, __state);
+    }
+
+    [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Transform), [typeof(IEnumerable<CardTransformation>), typeof(Rng), typeof(CardPreviewStyle)])]
+    [HarmonyFinalizer]
+    public static void CardCmdTransformBatchFinalizer(TransformBatchState? __state)
+    {
+        if (__state != null && !__state.Wrapped)
+            ActiveTransformReplacements.Value = __state.PreviousMap;
     }
 
     private static async Task<IEnumerable<CardPileAddResult>> WrapVanillaTransformBatchAsync(
         Task<IEnumerable<CardPileAddResult>> inner,
-        List<TrackedTransform> tracked)
+        TransformBatchState state)
     {
-        var results = (await inner).ToList();
-        var count = Math.Min(tracked.Count, results.Count);
-        for (var i = 0; i < count; i++)
+        List<CardPileAddResult> results;
+        try
         {
-            var item = tracked[i];
+            results = (await inner).ToList();
+        }
+        finally
+        {
+            ActiveTransformReplacements.Value = state.PreviousMap;
+        }
+
+        for (var i = 0; i < results.Count; i++)
+        {
             var res = results[i];
-            if (item.Original != null && item.WasInCombat && item.Owner != null && res.success && res.cardAdded is { } replacement)
+            if (!res.success || res.cardAdded is not { } replacement)
+                continue;
+
+            CardModel? original = null;
+            Player? owner = null;
+            var wasInCombat = false;
+
+            if (state.ReplacementToOriginal.TryGetValue(replacement, out var mappedOriginal)
+                && state.Originals.TryGetValue(mappedOriginal, out var origInfo))
+            {
+                original = mappedOriginal;
+                owner = origInfo.Owner;
+                wasInCombat = origInfo.WasInCombat;
+            }
+            else if (i < state.FallbackTracked.Count)
+            {
+                var item = state.FallbackTracked[i];
+                original = item.Original;
+                owner = item.Owner;
+                wasInCombat = item.WasInCombat;
+            }
+
+            if (original != null && wasInCombat && owner != null)
             {
                 await ShoreMagicianHook.OnCardTransformed(
                     new BlockingPlayerChoiceContext(),
-                    item.Owner,
-                    item.Original,
+                    owner,
+                    original,
                     replacement,
                     null);
             }

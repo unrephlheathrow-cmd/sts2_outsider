@@ -187,7 +187,10 @@ public static class RelicMechanicsPatch
             {
                 Cancelable = prefs.Cancelable,
                 RequireManualConfirmation = prefs.RequireManualConfirmation,
-                UnpoweredPreviews = prefs.UnpoweredPreviews
+                UnpoweredPreviews = prefs.UnpoweredPreviews,
+                Comparison = prefs.Comparison,
+                PretendCardsCanBePlayed = prefs.PretendCardsCanBePlayed,
+                ShouldGlowGold = prefs.ShouldGlowGold
             };
         }
     }
@@ -218,7 +221,10 @@ public static class RelicMechanicsPatch
         {
             Cancelable = prefs.Cancelable,
             RequireManualConfirmation = prefs.RequireManualConfirmation,
-            UnpoweredPreviews = prefs.UnpoweredPreviews
+            UnpoweredPreviews = prefs.UnpoweredPreviews,
+            Comparison = prefs.Comparison,
+            PretendCardsCanBePlayed = prefs.PretendCardsCanBePlayed,
+            ShouldGlowGold = prefs.ShouldGlowGold
         };
     }
 }

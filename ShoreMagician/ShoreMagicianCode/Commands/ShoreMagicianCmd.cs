@@ -37,6 +37,8 @@ public static class ShoreMagicianCmd
     [ThreadStatic]
     private static int _handlingTransformDepth;
 
+    private static readonly AsyncLocal<int> AfterCardGeneratedDepth = new();
+
     public static bool IsHandlingTransform => _handlingTransformDepth > 0;
 
     internal static void NotifyEnchantmentChanged(CardModel card)
@@ -182,8 +184,19 @@ public static class ShoreMagicianCmd
         await PlayLightBlueTransformVfxAsync(targetCard);
         await ShoreMagicianHook.OnCardEnchanted(ctx, sourcePlayer, targetCard, sharp, sharp.Amount, cardSource);
 
-        if (targetCard.IsInCombat && targetCard.Pile?.Type.IsCombatPile() == true && sourcePlayer.Creature.CombatState != null)
-            await Hook.AfterCardGeneratedForCombat(sourcePlayer.Creature.CombatState, targetCard, sourcePlayer);
+        if (targetCard.IsInCombat && targetCard.Pile?.Type.IsCombatPile() == true && sourcePlayer.Creature.CombatState != null && AfterCardGeneratedDepth.Value == 0)
+        {
+            var prevDepth = AfterCardGeneratedDepth.Value;
+            AfterCardGeneratedDepth.Value = prevDepth + 1;
+            try
+            {
+                await Hook.AfterCardGeneratedForCombat(sourcePlayer.Creature.CombatState, targetCard, sourcePlayer);
+            }
+            finally
+            {
+                AfterCardGeneratedDepth.Value = prevDepth;
+            }
+        }
 
         return true;
     }
@@ -270,8 +283,19 @@ public static class ShoreMagicianCmd
         await ShoreMagicianHook.OnCardEnchanted(ctx, sourcePlayer, targetCard, applied, finalAmount, cardSource);
 
         // Treat enchanting as a transformation-equivalent card creation for combat hooks (e.g. ArsenalPower).
-        if (targetCard.IsInCombat && targetCard.Pile?.Type.IsCombatPile() == true && sourcePlayer.Creature.CombatState != null)
-            await Hook.AfterCardGeneratedForCombat(sourcePlayer.Creature.CombatState, targetCard, sourcePlayer);
+        if (targetCard.IsInCombat && targetCard.Pile?.Type.IsCombatPile() == true && sourcePlayer.Creature.CombatState != null && AfterCardGeneratedDepth.Value == 0)
+        {
+            var prevDepth = AfterCardGeneratedDepth.Value;
+            AfterCardGeneratedDepth.Value = prevDepth + 1;
+            try
+            {
+                await Hook.AfterCardGeneratedForCombat(sourcePlayer.Creature.CombatState, targetCard, sourcePlayer);
+            }
+            finally
+            {
+                AfterCardGeneratedDepth.Value = prevDepth;
+            }
+        }
 
         return true;
     }
@@ -319,7 +343,9 @@ public static class ShoreMagicianCmd
 
         if (targetCard.IsUpgraded)
         {
-            CardCmd.Downgrade(targetCard);
+            var upgradeLevels = targetCard.CurrentUpgradeLevel;
+            for (var i = 0; i < upgradeLevels && targetCard.IsUpgraded && !CombatManager.Instance.IsEnding; i++)
+                CardCmd.Downgrade(targetCard);
             return true;
         }
 

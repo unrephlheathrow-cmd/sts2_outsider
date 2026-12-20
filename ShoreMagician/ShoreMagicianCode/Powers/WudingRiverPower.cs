@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -49,7 +50,7 @@ public class WudingRiverPower : ShoreMagicianPowerModel
 
     public static void OnCardTransformedInCombat(CardModel replacement)
     {
-        if (!replacement.IsInCombat || replacement.Owner is not { } owner || !IsActiveFor(owner))
+        if (CombatManager.Instance.IsOverOrEnding || !replacement.IsInCombat || replacement.Owner is not { } owner || !IsActiveFor(owner))
             return;
 
         PowerModel? activePower = owner.Creature.GetPower<WudingRiverUpgradedPower>()

@@ -16,6 +16,13 @@ public sealed class ResonantMagicPower : ShoreMagicianPowerModel
     public CardModel? IgnoreCurrentPlayCard { get; set; }
     public int IgnoreStacksForCurrentPlay { get; set; }
 
+    protected override void DeepCloneFields()
+    {
+        base.DeepCloneFields();
+        IgnoreCurrentPlayCard = null;
+        IgnoreStacksForCurrentPlay = 0;
+    }
+
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
