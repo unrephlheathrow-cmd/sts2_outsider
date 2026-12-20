@@ -1,4 +1,4 @@
-# 美术规格、场景契约与 BaseLib 接口手册（STS2 v0.113.1）
+# 美术规格、场景契约与 BaseLib 接口手册（STS2 v0.115.0）
 
 > 所有尺寸、节点名、容器偏移和属性名均已直接核实自 `SlayTheSpire2.pck`（静默猎手/铁甲战士实包）、`sts2.dll`、`BaseLib 3.4.8` 与当前 `ShoreMagician` 工程。
 

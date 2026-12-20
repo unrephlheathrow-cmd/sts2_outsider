@@ -4,7 +4,7 @@ description: >-
   Art production, image cutout, card/UI/relic asset integration, and Godot 4.5
   Skeleton2D+Polygon2D rigging & animation runbook for the Slay the Spire 2
   Coastal Sorcerer (海岸术士 / ShoreMagician) mod. Use this skill whenever
-  designing prompts, cutting out transparent sprites, implementing card/relic/
+  cutting out transparent sprites, implementing card/relic/
   hand/UI art, building or tuning combat/char-select/rest-site/merchant
   animations, running Godot GPU visual QA, or packing ShoreMagician.pck.
 ---
@@ -37,7 +37,7 @@ description: >-
 ## 二、三大标准作业流
 
 ### 流程 A：卡面 / 遗物 / 能力 / 联机手势等静态美术实装
-1. **写 Prompt**：生成任何卡图或角色配套图前，先读 [卡牌与美术设计标准_Prompt规范.md](../../../_dev_archive/docs/卡牌与美术设计标准_Prompt规范.md)，严守 **V3 标准**（2~3 阶平涂赛璐珞、细深色外轮廓、固定角色描述块、背景纯平面图形 + 青色主特效 + ≤1 辅助色；需透明底的资源统一要求 **`solid uniform flat neutral mid-grey background, no ground shadow, no scenery`**，避免绿/紫幕溢色）。
+1. **格式与规格核对**：确认目标资源符合 [美术规格与接口手册](./references/asset-specs-and-interfaces.md) 定义的画布尺寸、透明背景与色彩规范。
 2. **格式解码与抠图**：
    - 遇到 `.webp` 上传图，先用 Godot headless `Image.load()` 转无损 PNG（`.NET System.Drawing` 不原生支持 WebP）。
    - 用四角采样灰底 + 外部 BFS 泛洪（必要时补种闭合镂空种子点，如法杖弯钩与手臂内侧）+ `2px` 边缘反预乘去灰边；遇到半透明青色雾气时，按相对局部背景的青色增量提取平滑 Alpha 并反预乘还原纯青色。

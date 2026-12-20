@@ -1,6 +1,6 @@
 # Outsider — Slay the Spire 2 角色合集 Mod（BaseLib）
 
-**Outsider** 是一个面向 *Slay the Spire 2*（v0.113.1 + BaseLib ≥ 3.4.8）的多角色 Mod 合集仓库，包含 3 个完全独立的角色 Mod。
+**Outsider** 是一个面向 *Slay the Spire 2*（v0.115.0 + BaseLib ≥ 3.4.8）的多角色 Mod 合集仓库，包含 3 个完全独立的角色 Mod。
 
 底层构建始终保持为 **3 个独立的 Mod 产物**（各自拥有独立的 `.dll` / `.pck` / `.json`、前缀与本地化），因此可以同时支持 **三合一（全装）** 与 **单选（任选 1~2 个）** 两种游玩形式，不存在重复 ID 冲突或存档分裂问题。
 
@@ -49,9 +49,15 @@ powershell -ExecutionPolicy Bypass -File build/release_all.ps1 -DeployToMods
 ```text
 Outsider/
 ├── .agents/skills/        # 三个角色的开发规范 Skill
+├── docs/                  # 集中存放的角色设计、架构交接文档与测试说明
+│   ├── ShoreMagician/     # 海岸术士文档
+│   ├── LoneSwordKnight/   # 孤剑爵士文档
+│   └── SpearGuard/        # 着甲侍卫文档
 ├── build/
 │   └── release_all.ps1    # 统一发布打包脚本（3 单选 + 1 三合一）
 ├── ShoreMagician/         # 海岸术士（独立 .csproj / .json / .pck）
 ├── LoneSwordKnight/       # 孤剑爵士（独立 .csproj / .json / .pck）
 └── SpearGuard/            # 着甲侍卫（独立 .csproj / .json / .pck）
 ```
+
+文档总索引见 [docs/README.md](./docs/README.md)。

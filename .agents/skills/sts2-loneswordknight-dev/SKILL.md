@@ -1,20 +1,19 @@
 ---
 name: sts2-loneswordknight-dev
 description: >-
-  Architecture standard, API notes, art prompt index, and handoff runbook for
+  Architecture standard, API notes, and handoff runbook for
   the Slay the Spire 2 Lone Sword Knight (孤剑爵士 / internal ID LoneSwordKnight)
-  character mod (pure BaseLib on STS2 v0.113.1). Use this skill whenever creating,
-  modifying, localizing, testing, generating card/relic/potion art for, or
+  character mod (pure BaseLib on STS2 v0.115.0). Use this skill whenever creating,
+  modifying, localizing, testing, integrating card/relic/potion art for, or
   planning LoneSwordKnight cards, powers, relics, potions, commands, hooks, or
   patches.
 ---
 
-# LoneSwordKnight（孤剑爵士）Mod 开发与交接指南（BaseLib / STS2 v0.113.1）
+# LoneSwordKnight（孤剑爵士）Mod 开发与交接指南（BaseLib / STS2 v0.115.0）
 
-本 Skill 为 **LoneSwordKnight（孤剑爵士）** 独立角色 Mod 的开发与美工入口。执行任何编码、改牌、写 Prompt 或合图任务前，**先读取以下文档**：
-1. [开发与交接文档.md](../../../LoneSwordKnight/docs/开发与交接文档.md)（当前进度、全 88 卡 / 10 遗物 / 3 药水映射、美术缺口、已验证 API、踩坑清单与构建发布命令）
-2. [孤剑爵士_角色与架构设计文档.md](../../../LoneSwordKnight/docs/孤剑爵士_角色与架构设计文档.md)（角色视觉锚点、核心机制定稿与 M1~M5 路线图）
-3. 美工批量出图时，按分类查阅 `LoneSwordKnight/docs/` 下的 **V4.1** 卡面 Prompt 文档（详见 [开发与交接文档.md](../../../LoneSwordKnight/docs/开发与交接文档.md) 第四节索引）。
+本 Skill 为 **LoneSwordKnight（孤剑爵士）** 独立角色 Mod 的开发与美工入口。执行任何编码、改牌或合图任务前，**先读取以下文档**：
+1. [开发与交接文档.md](../../../docs/LoneSwordKnight/开发与交接文档.md)（当前进度、全 88 卡 / 10 遗物 / 3 药水映射、美术完成度、已验证 API、踩坑清单与构建发布命令）
+2. [孤剑爵士_角色与架构设计文档.md](../../../docs/LoneSwordKnight/孤剑爵士_角色与架构设计文档.md)（角色视觉锚点、核心机制定稿与 M1~M5 路线图）
 
 ## Project Token Guardrails
 - **Hard Ignore:** Never search, list, or read `LoneSwordKnight/.godot/`, `LoneSwordKnight/dist/`, `*.import`, or bulk PNGs under `images/` unless explicitly requested.
@@ -36,7 +35,6 @@ description: >-
    - `CopyToModsFolderOnBuild` 在所有非 Debug 配置都会拷贝 DLL 到游戏 `mods/LoneSwordKnight/`：**必须先跑 `-c Testing`（或 `test.ps1`），最后再跑 `-c Release`**。
    - `build/pack_mod.gd` 跳过裸 `.png`、仅打包 `.import` 与 `.godot/imported/*.ctex`：**写入任何新图片后必须先执行 Godot `--import --quit`，再打包 `.pck`**。
    - `LoneSwordKnightCode/Tests/` 仅非 Debug/Release 配置编译，严禁在 `Tests/` 定义不带 `[Pool]` 的 `CardModel` 子类。
-5. **V4.1 卡面 Prompt 规范**：默认仅传 1~2 张原版 STS2 卡图（`_dev_archive/art_refs/sts2_vanilla_card_refs/`）作参考，**默认不传设定图**；常规卡 `500×380`（4:3）、能力卡居中适配圆形裁切、先古卡 `500×702`（竖幅 5:7）；英文 Prompt 禁止出现剑术术语、作品名与图内文字。
 
 ## 二、标准命令速查
 
@@ -63,4 +61,4 @@ powershell -ExecutionPolicy Bypass -File "$root\build\test.ps1"
 powershell -ExecutionPolicy Bypass -File "$root\build\export_playtest.ps1" -RunTests
 ```
 
-完成新批次美工合入、卡牌或机制调整后，同步更新 `LoneSwordKnight/docs/开发与交接文档.md`、`LoneSwordKnight/docs/孤剑爵士_角色与架构设计文档.md` 与 `LoneSwordKnight/README.md`。
+完成新批次美工合入、卡牌或机制调整后，同步更新 `docs/LoneSwordKnight/开发与交接文档.md`、`docs/LoneSwordKnight/孤剑爵士_角色与架构设计文档.md` 与 `LoneSwordKnight/README.md`。

@@ -2,16 +2,16 @@
 name: sts2-spearguard-dev
 description: >-
   Architecture standard, API notes, and handoff runbook for the Slay the Spire 2
-  Spear Guard (着甲侍卫 / internal ID SpearGuard) character mod (pure BaseLib on STS2 v0.113.1).
+  Spear Guard (着甲侍卫 / internal ID SpearGuard) character mod (pure BaseLib on STS2 v0.115.0).
   Use this skill whenever creating, modifying, localizing, testing, or planning SpearGuard
   cards, powers, relics, commands, hooks, or patches.
 ---
 
-# SpearGuard（着甲侍卫）Mod 开发与交接指南（BaseLib / STS2 v0.113.1）
+# SpearGuard（着甲侍卫）Mod 开发与交接指南（BaseLib / STS2 v0.115.0）
 
 本 Skill 为 **SpearGuard（着甲侍卫）** 独立角色 Mod 的开发规范入口。执行任何编码或设计任务前，**先读取以下两份文档**：
-1. [开发与交接文档.md](../../../SpearGuard/docs/开发与交接文档.md)（当前进度、架构速查、22+ 张卡牌映射表、已验证 API、踩坑清单与构建命令）
-2. [着甲侍卫_角色与架构设计文档.md](../../../SpearGuard/docs/着甲侍卫_角色与架构设计文档.md)（玩法定稿、数值表与 M3~M4 路线图）
+1. [开发与交接文档.md](../../../docs/SpearGuard/开发与交接文档.md)（当前进度、架构速查、22+ 张卡牌映射表、已验证 API、踩坑清单与构建命令）
+2. [着甲侍卫_角色与架构设计文档.md](../../../docs/SpearGuard/着甲侍卫_角色与架构设计文档.md)（玩法定稿、数值表与 M3~M4 路线图）
 
 ## Project Token Guardrails
 - **Hard Ignore:** Never search, list, or read `SpearGuard/.godot/`, `SpearGuard/dist/`, `*.import`, or binary assets (`images/**/*.png`) unless explicitly requested.
@@ -45,4 +45,4 @@ $env:DOTNET_ROOT = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet'
 powershell -ExecutionPolicy Bypass -File 'd:\experiment\sts2_outsider\SpearGuard\build\test.ps1'
 ```
 
-完成新批次卡牌或机制并通过测试后，同步更新 `SpearGuard/docs/开发与交接文档.md`、`SpearGuard/docs/着甲侍卫_角色与架构设计文档.md` 与 `SpearGuard/README.md`。
+完成新批次卡牌或机制并通过测试后，同步更新 `docs/SpearGuard/开发与交接文档.md`、`docs/SpearGuard/着甲侍卫_角色与架构设计文档.md` 与 `SpearGuard/README.md`。

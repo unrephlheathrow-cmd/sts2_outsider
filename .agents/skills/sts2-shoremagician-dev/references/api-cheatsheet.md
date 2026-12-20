@@ -1,6 +1,6 @@
-# ShoreMagician API 速查与标准模板（STS2 v0.113.1 + BaseLib 3.4.8）
+# ShoreMagician API 速查与标准模板（STS2 v0.115.0 + BaseLib 3.4.8）
 
-> 本文档中所有类型、方法与属性均已核实自 `sts2.dll` (`v0.113.1`)、`SlayTheSpire2.pck`、`WatcherMod_onlyforreference` 与当前 `ShoreMagicianCode/`。
+> 本文档中所有类型、方法与属性均已核实自 `sts2.dll` (`v0.115.0`)、`SlayTheSpire2.pck`、`WatcherMod_onlyforreference` 与当前 `ShoreMagicianCode/`。
 
 ## 1. 游戏原版核心类型映射
 
@@ -85,7 +85,7 @@ WithTip(typeof(SomePowerOrCard));
 }
 ```
 
-## 4. `v0.113.1` 破坏性变更与实踩坑点检查表
+## 4. `v0.113.1 ~ v0.115.0` 破坏性变更与实踩坑点检查表
 - `AfterDeath` 含 `CardModel? source` 参数；`HoverTip` 属性只读须用 `HoverTipFactory.*`。
 - `STS001` 分析器要求 `zhs/` 与 `eng/` 同步完整；`POOR_SLEEP` 官方中文为「睡眠不佳」。
 - `SlowPower` 直接施加原版即可，禁止再自建回合移除 Power 规避并不存在的消失问题。

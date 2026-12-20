@@ -1,6 +1,6 @@
 # 着甲侍卫（Spear Guard）
 
-《杀戮尖塔 2》（STS2 v0.113.1 + BaseLib 3.4.8）自定义角色 Mod 开发工程。
+《杀戮尖塔 2》（STS2 v0.115.0 + BaseLib 3.4.8）自定义角色 Mod 开发工程。
 
 ## 目录结构
 
@@ -27,7 +27,6 @@ SpearGuard/
 │  ├─ pack_mod.gd            # PCK 打包脚本
 │  ├─ test.ps1               # 启动 STS2 无头模式运行全部测试
 │  └─ export_playtest.ps1    # 一键构建 Release、校验并导出测试玩家 zip
-├─ docs/                     # 角色与架构设计文档、测试玩家说明模板
 ├─ SpearGuard.csproj
 ├─ SpearGuard.json
 ├─ project.godot
@@ -49,11 +48,11 @@ powershell -ExecutionPolicy Bypass -File build/export_playtest.ps1 -RunTests
 
 ## 核心文档导航
 
-- **新对话交接与代码开发规范**：[docs/开发与交接文档.md](docs/开发与交接文档.md)（工作区已配 `.agents/skills/sts2-spearguard-dev/SKILL.md` 自动指引）
-- **角色设计与全卡牌数值总表**：[docs/着甲侍卫_角色与架构设计文档.md](docs/着甲侍卫_角色与架构设计文档.md)
+- **新对话交接与代码开发规范**：[docs/SpearGuard/开发与交接文档.md](../docs/SpearGuard/开发与交接文档.md)（工作区已配 `.agents/skills/sts2-spearguard-dev/SKILL.md` 自动指引）
+- **角色设计与全卡牌数值总表**：[docs/SpearGuard/着甲侍卫_角色与架构设计文档.md](../docs/SpearGuard/着甲侍卫_角色与架构设计文档.md)
 
-## 当前进度（M2 完成）
+## 当前进度（M3 第二批：6 张蓝卡能力完成）
 
-- **内容**：**22 张卡牌**（基础 `3` 张 + 白卡攻击 `10` 张 + 白卡技能 `9` 张）、**3 个能力**（`StandoffPower`、`UnarmedPower`、`StandoffDiscountPower`）、**1 件初始遗物**（`TarnishedMedal`）、**2 个词条**（`LINKED`、`RETRIEVE`），`zhs` / `eng` 双语键位 100% 对齐。
-- **底座与测试**：跨回合全局计数器与节奏判定、打出一刻锁定连携（支持优先级与不计出牌数）、对峙（`+75%` / `+75%`、回合 `-1`、全死即解除）、空手（改基础伤为 `5`）、目标过滤（`ICustomTargetFilterCard`）、对峙施加牌减费（`IStandoffApplierCard`）、寻回及外部软兼容只读扩展；无头测试 **`36 passed, 0 failed`**。
+- **内容**：**39 张卡牌**（基础 `4` 张 + 白卡攻击 `10` 张 + 白卡技能 `9` 张 + 蓝卡攻击 `10` 张 + 蓝卡能力 `6` 张，余 `3` 张待补）、**10 个能力**（`StandoffPower`、`UnarmedPower`、`StandoffDiscountPower`、`AddedHookPower`、`GrudgePower`、`YearsOnWatchPower`、`ConcealStrengthPower`、`ConcealStrengthPlusPower`、`StriveForPerfectionPower`、`PreserveArmorPower`）、**1 件初始遗物**（`TarnishedMedal`）、**2 个词条**（`LINKED`、`RETRIEVE`），`zhs` / `eng` 双语键位 100% 对齐。
+- **底座与测试**：跨回合全局计数器与节奏判定、打出一刻锁定连携（支持优先级、轮次计数、不计出牌数、连携后结束回合）、本回合首攻判定、对峙（`+75%` / `+75%`、回合 `-1`、全死即解除）、空手（改基础伤为 `5`）、默认覆甲上限 `15`（可经 `PreserveArmorPower` 提升）、目标过滤（`ICustomTargetFilterCard`）、对峙施加牌减费（`IStandoffApplierCard`）、寻回及外部软兼容只读扩展；无头测试 **`68 passed, 0 failed`**。
 - **美术**：暂用占位贴图与 `PlaceholderCharacterModel`，正式骨骼立绘/卡图/矛回手动画规划于 M4。

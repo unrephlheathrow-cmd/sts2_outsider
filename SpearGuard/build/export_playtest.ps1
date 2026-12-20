@@ -61,7 +61,7 @@ foreach ($f in $requiredFiles) {
     Write-Host ("  [OK] {0,-24} {1,9} bytes  SHA256={2}" -f $f, (Get-Item $dst).Length, $hDst.Substring(0, 12)) -ForegroundColor DarkGreen
 }
 
-$guideSrc = Join-Path $ProjectRoot "docs\PLAYTEST_GUIDE.txt"
+$guideSrc = Join-Path (Split-Path $ProjectRoot -Parent) "docs\SpearGuard\PLAYTEST_GUIDE.txt"
 if (Test-Path $guideSrc) {
     $guideName = [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String("5a6J6KOF5LiO5rWL6K+V6K+05piOLnR4dA==")) # 安装与测试说明.txt
     Copy-Item $guideSrc (Join-Path $stageDir $guideName) -Force

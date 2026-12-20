@@ -2,14 +2,14 @@
 name: sts2-shoremagician-dev
 description: >-
   Architecture standard and implementation runbook for the Slay the Spire 2
-  Coastal Sorcerer (海岸术士 / internal ID ShoreMagician) character mod (BaseLib on STS2 v0.113.1). Use this skill when
+  Coastal Sorcerer (海岸术士 / internal ID ShoreMagician) character mod (BaseLib on STS2 v0.115.0). Use this skill when
   creating, modifying, localizing, or testing Coastal Sorcerer cards, powers,
   relics, commands, hooks, or patches.
 ---
 
-# Coastal Sorcerer（海岸术士 / 内部 ID `ShoreMagician`）Mod 开发执行指南（BaseLib / STS2 v0.113.1）
+# Coastal Sorcerer（海岸术士 / 内部 ID `ShoreMagician`）Mod 开发执行指南（BaseLib / STS2 v0.115.0）
 
-本 Skill 为 **Coastal Sorcerer（海岸术士）** 角色 Mod（内部 ID 沿用 `ShoreMagician`）的强制开发规范（对应文本总纲 [开发架构标准.md](../../../_dev_archive/docs/开发架构标准.md)）。执行任何编码任务前，严格遵循以下约束，**严禁猜测未验证的 API**。
+本 Skill 为 **Coastal Sorcerer（海岸术士）** 角色 Mod（内部 ID 沿用 `ShoreMagician`）的强制开发规范（对应文本总纲 [开发架构标准.md](../../../docs/ShoreMagician/开发架构标准.md)）。执行任何编码任务前，严格遵循以下约束，**严禁猜测未验证的 API**。
 
 ## Project Token Guardrails (sts2_outsider)
 - **Hard Ignore:** Never search, list, or read `.godot/`, `build/`, `_dev_archive/`, `*.import`, or binary assets (`images/**/*.png`) unless explicitly requested.
@@ -33,16 +33,15 @@ description: >-
    - **红色潮汐堆叠准则**：`RedTidePower` 多张叠加增加每次触发的格挡 `Amount`，全池每回合仍固定最多触发 `4` 次。
 3. **敌人状态尽量沿用原版，规避 Bug**：
    - **禁止**为敌方负面效果自建回合拆除 Power（如早期的 `StagnantSlowDurationPower`），`SlowPower`（缓慢）等状态直接沿用原版机制与全局行为。
-4. **版本基线为 `STS2 v0.113.1`（.NET 9.0 / C# 13）**：
+4. **版本基线为 `STS2 v0.115.0`（.NET 9.0 / C# 13）**：
    - 未在 [API 速查与模板](./references/api-cheatsheet.md) 列出的底层 API，必须先查 `SlayTheSpire2ModdingTutorials-master`、`WatcherMod_onlyforreference` 或 `sts2.dll` / `SlayTheSpire2.pck` 核实后再写。
 
 ## 二、开发前准备（按需读取）
 
-1. 确认卡牌数值与机制细节：读取根目录 [角色与卡牌设定.md](../../../_dev_archive/docs/角色与卡牌设定.md)。
-2. 查看总架构与构建命令：读取根目录 [开发架构标准.md](../../../_dev_archive/docs/开发架构标准.md)。
+1. 确认卡牌数值与机制细节：读取根目录 [角色与卡牌设定.md](../../../docs/ShoreMagician/角色与卡牌设定.md)。
+2. 查看总架构与构建命令：读取根目录 [开发架构标准.md](../../../docs/ShoreMagician/开发架构标准.md)。
 3. 查找英文类名、路径、实现状态（已实装 48 张 + 待实装 Phase 3B 11 张 + Phase 3C 24 张正式金卡 + 2 张先古牌）：读取 [卡牌实现映射表](./references/card-implementation-map.md)。
 4. 查看已核实的 BaseLib / `sts2.dll` API 签名与标准模板：读取 [API 速查与模板](./references/api-cheatsheet.md)。
-5. **生成或重做任何卡图 / 遗物 / 美术资源前**：**必须**读取根目录 [卡牌与美术设计标准_Prompt规范.md](../../../_dev_archive/docs/卡牌与美术设计标准_Prompt规范.md)，严格套用其中定义的 V3 标准（以已入库的「浏览」「溢流」为风格锚点）：「干净平涂赛璐珞 2~3 阶硬边 + 细深色外轮廓、内部几乎无线 + 角色固定固有色（海军蓝帽斗篷/浅灰围巾/蓝灰手/黑洞青眼）+ 简单平面图形背景（斜条纹/放射/漩涡/单一大形）+ 背景 1 色相 + 青色特效 + ≤1 辅助色」，使用固定角色描述块与 120~160 词模板，并**必须上传 `_dev_archive/art_refs/style_refs/anchor_*.jpg` 作为风格参考**。
 
 ## 三、新增/修改卡牌、能力或奖励的标准工作流
 
