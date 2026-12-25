@@ -17,7 +17,7 @@ namespace SpearGuard.Code.Relics;
 /// 注：全局计数器实际由 SpearGuardModel 独立维护，即使替换或失去此遗物也不影响卡牌读取。
 /// </summary>
 [Pool(typeof(SpearGuardRelicPool))]
-public sealed class TarnishedMedal : SpearGuardRelicModel
+public sealed class TarnishedMedal : SpearGuardRelicModel, ICounterDisplayRelic
 {
     public const int StartingPlating = 4;
 

@@ -7,10 +7,14 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.ValueProps;
 using SpearGuard.Code.Abstract;
 using SpearGuard.Code.Cards.Common;
+using SpearGuard.Code.Cards.Rare;
+using SpearGuard.Code.Cards.Uncommon;
 using SpearGuard.Code.Commands;
 using SpearGuard.Code.Extensions;
 using SpearGuard.Code.Keywords;
@@ -33,7 +37,10 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
         public int CrossTurnCountBeforePlay { get; init; }
         public int AttacksPlayedBeforePlay { get; init; }
         public CardType? PreviousCardTypeBeforePlay { get; init; }
+        public CardType? PreviousCardTypeInCombatBeforePlay { get; init; }
+        public int OverworkInHandCountAtPlayStart { get; init; }
         public List<CardModel>? PendingLinkedTargets { get; set; }
+        public bool IsFirstLinkedCardPlayedThisTurn { get; init; }
         public bool EndTurnAfterPlay { get; set; }
     }
 
@@ -43,8 +50,14 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
         public int TurnPlayCount;
         public int AttacksPlayedThisTurn;
         public int LinkedTriggerCountThisTurn;
+        public int LinkedCardsPlayedThisTurn;
+        public int TotalLinkedCardsTriggeredInCombat;
+        public bool LostHpSinceLastPlayerTurnStart;
         public int LastResetTurnNumber = -1;
         public CardType? LastCardTypeThisTurn;
+        public CardType? LastCardTypeInCombat;
+        public CardModel? LastCompletedCard;
+        public CardType? LastCompletedCardPreviousTypeInCombat;
         public List<ActivePlayFrame> ActivePlayStack { get; } = [];
         public bool IsResolvingLinked;
 
@@ -57,12 +70,17 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
             TurnPlayCount = 0;
             AttacksPlayedThisTurn = 0;
             LinkedTriggerCountThisTurn = 0;
+            LinkedCardsPlayedThisTurn = 0;
             LastCardTypeThisTurn = null;
+            LastCompletedCard = null;
+            LastCompletedCardPreviousTypeInCombat = null;
             ActivePlayStack.Clear();
         }
     }
 
     private static readonly SpireField<PlayerCombatState, CombatTracker> Trackers = new(() => new CombatTracker());
+    private static readonly SpireField<CardModel, int> GrantedLinkedDrawField = new(() => 0);
+    private static readonly SpireField<CardModel, bool> SimplifiedField = new(() => false);
 
     public override bool ShouldReceiveCombatHooks => true;
 
@@ -98,6 +116,41 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
     public static int GetLinkedTriggerCountThisTurn(Player player) =>
         GetTracker(player).LinkedTriggerCountThisTurn;
 
+    public static int GetTotalLinkedCardsTriggeredInCombat(Player player) =>
+        GetTracker(player).TotalLinkedCardsTriggeredInCombat;
+
+    public static void ModifyCrossTurnPlayCount(Player player, int delta)
+    {
+        var tracker = GetTracker(player);
+        tracker.CrossTurnPlayCount = Math.Max(0, tracker.CrossTurnPlayCount + delta);
+        foreach (var relic in player.Relics.OfType<ICounterDisplayRelic>())
+            relic.NotifyCounterChanged();
+    }
+
+    public static int GetGrantedLinkedDraw(CardModel card) =>
+        GrantedLinkedDrawField[card];
+
+    public static void GrantLinkedDraw(CardModel card, int drawAmount)
+    {
+        GrantedLinkedDrawField[card] = drawAmount;
+        CardCmd.ApplyKeyword(card, SpearGuardKeywords.Linked);
+    }
+
+    public static bool IsSimplified(CardModel card) =>
+        SimplifiedField[card];
+
+    public static void SimplifyCard(CardModel card)
+    {
+        SimplifiedField[card] = true;
+        CardCmd.ApplyKeyword(card, SpearGuardKeywords.Linked);
+    }
+
+    public static bool HasLostHpSinceLastTurnStart(Player player) =>
+        GetTracker(player).LostHpSinceLastPlayerTurnStart;
+
+    public static bool IsEnemyIntendingToAttack(Creature enemy) =>
+        enemy.Monster?.NextMove?.Intents.Any(i => i.IntentType == IntentType.Attack || i is AttackIntent) == true;
+
     public static int GetPlatingCap(Creature creature) =>
         BasePlatingCap + creature.GetPowerAmount<PreserveArmorPower>();
 
@@ -117,6 +170,30 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
 
         var count = GetCrossTurnPlayCount(player);
         return count > 0 && count % divisor == 0;
+    }
+
+    public static bool IsCounterBeforeCardMultipleOf(Player player, CardModel card, int divisor)
+    {
+        if (divisor <= 0)
+            return false;
+
+        var count = GetCrossTurnPlayCountBeforeCard(player, card);
+        return count > 0 && count % divisor == 0;
+    }
+
+    public static CardType? GetPreviousCardTypeInCombatBeforeCard(Player player, CardModel card)
+    {
+        var tracker = GetTracker(player);
+        for (var i = tracker.ActivePlayStack.Count - 1; i >= 0; i--)
+        {
+            if (ReferenceEquals(tracker.ActivePlayStack[i].Card, card))
+                return tracker.ActivePlayStack[i].PreviousCardTypeInCombatBeforePlay;
+        }
+
+        if (ReferenceEquals(tracker.LastCompletedCard, card))
+            return tracker.LastCompletedCardPreviousTypeInCombat;
+
+        return tracker.LastCardTypeInCombat;
     }
 
     public static bool WasPreviousCardType(Player player, CardType expectedType)
@@ -180,19 +257,28 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
             }
         }
 
+        SharedKeywordRuntime.OnBeforeSideTurnStart(SpearGuardMainFile.ModId, side, participants, combatState);
         return Task.CompletedTask;
     }
 
+    public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType) =>
+        SharedKeywordRuntime.ShouldPlay(SpearGuardMainFile.ModId, card, autoPlayType, SpearGuardKeywords.Cautious);
+
     public override Task BeforeCardPlayed(CardPlay cardPlay)
     {
+        SharedKeywordRuntime.OnBeforeCardPlayed(SpearGuardMainFile.ModId, cardPlay, SpearGuardKeywords.Cautious);
+
         if (!cardPlay.IsFirstInSeries || cardPlay.Card.Owner is not { } owner)
             return Task.CompletedTask;
 
         var tracker = GetTracker(owner);
         List<CardModel>? locked = null;
+        var isFirstLinked = false;
 
         if (cardPlay.Card.Keywords.Contains(SpearGuardKeywords.Linked) && !tracker.IsResolvingLinked)
         {
+            tracker.LinkedCardsPlayedThisTurn++;
+            isFirstLinked = tracker.LinkedCardsPlayedThisTurn == 1;
             var hand = owner.GetHand();
             locked = hand
                 .Where(c => !ReferenceEquals(c, cardPlay.Card) && c.Keywords.Contains(SpearGuardKeywords.Linked))
@@ -203,13 +289,20 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
                 .ToList();
         }
 
+        var overworkInHand = cardPlay.Card.Type == CardType.Attack
+            ? owner.GetHand().OfType<Overwork>().Count()
+            : 0;
+
         tracker.ActivePlayStack.Add(new ActivePlayFrame
         {
             Card = cardPlay.Card,
             CrossTurnCountBeforePlay = tracker.CrossTurnPlayCount,
             AttacksPlayedBeforePlay = tracker.AttacksPlayedThisTurn,
             PreviousCardTypeBeforePlay = tracker.LastCardTypeThisTurn,
-            PendingLinkedTargets = locked
+            PreviousCardTypeInCombatBeforePlay = tracker.LastCardTypeInCombat,
+            OverworkInHandCountAtPlayStart = overworkInHand,
+            PendingLinkedTargets = locked,
+            IsFirstLinkedCardPlayedThisTurn = isFirstLinked
         });
 
         tracker.CrossTurnPlayCount++;
@@ -217,7 +310,7 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
         if (cardPlay.Card.Type == CardType.Attack)
             tracker.AttacksPlayedThisTurn++;
 
-        foreach (var relic in owner.Relics.OfType<TarnishedMedal>())
+        foreach (var relic in owner.Relics.OfType<ICounterDisplayRelic>())
             relic.NotifyCounterChanged();
 
         return Task.CompletedTask;
@@ -229,7 +322,6 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
             return;
 
         var tracker = GetTracker(owner);
-        tracker.LastCardTypeThisTurn = cardPlay.Card.Type;
 
         ActivePlayFrame? frame = null;
         for (var i = tracker.ActivePlayStack.Count - 1; i >= 0; i--)
@@ -242,10 +334,34 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
             }
         }
 
+        tracker.LastCompletedCard = cardPlay.Card;
+        tracker.LastCompletedCardPreviousTypeInCombat = frame?.PreviousCardTypeInCombatBeforePlay ?? tracker.LastCardTypeInCombat;
+        tracker.LastCardTypeThisTurn = cardPlay.Card.Type;
+        tracker.LastCardTypeInCombat = cardPlay.Card.Type;
+
+        if (frame?.OverworkInHandCountAtPlayStart > 0
+            && !CombatManager.Instance.IsOverOrEnding
+            && owner.Creature.CombatState is { } combatState)
+        {
+            for (var i = 0; i < frame.OverworkInHandCountAtPlayStart; i++)
+            {
+                if (CombatManager.Instance.IsOverOrEnding)
+                    break;
+
+                var dazed = combatState.CreateCard<Dazed>(owner);
+                await CardPileCmd.AddGeneratedCardToCombat(dazed, PileType.Discard, owner);
+            }
+        }
+
         if (frame?.PendingLinkedTargets is { } lockedTargets)
         {
             frame.PendingLinkedTargets = null;
-            await SpearGuardCmd.ResolveLockedLinkedCards(choiceContext, owner, cardPlay.Card, lockedTargets);
+            await SpearGuardCmd.ResolveLockedLinkedCards(
+                choiceContext,
+                owner,
+                cardPlay.Card,
+                lockedTargets,
+                frame.IsFirstLinkedCardPlayedThisTurn);
         }
 
         if (frame?.EndTurnAfterPlay == true)
@@ -282,30 +398,8 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
         }
     }
 
-    public override async Task AfterShuffle(PlayerChoiceContext choiceContext, Player shuffler)
-    {
-        if (CombatManager.Instance.IsOverOrEnding || shuffler.Creature.IsDead)
-            return;
-
-        var drawPile = CardPile.Get(PileType.Draw, shuffler);
-        var handPile = CardPile.Get(PileType.Hand, shuffler);
-        if (drawPile == null || handPile == null)
-            return;
-
-        var retrieveCards = drawPile.Cards
-            .Where(c => c.Keywords.Contains(SpearGuardKeywords.Retrieve))
-            .ToList();
-
-        if (retrieveCards.Count == 0)
-            return;
-
-        var availableSpace = Math.Max(0, CardPile.MaxCardsInHand - handPile.Cards.Count);
-        if (availableSpace <= 0)
-            return;
-
-        var toMove = retrieveCards.Take(availableSpace).ToList();
-        await CardPileCmd.Add(toMove, PileType.Hand);
-    }
+    public override async Task AfterShuffle(PlayerChoiceContext choiceContext, Player shuffler) =>
+        await SharedKeywordRuntime.OnAfterShuffle(SpearGuardMainFile.ModId, choiceContext, shuffler, SpearGuardKeywords.Retrieve);
 
     public override decimal ModifyDamageMultiplicative(
         Creature? target,
@@ -315,7 +409,18 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (target == null || !target.IsPlayer || !props.IsPoweredAttack() || dealer == null || !dealer.IsEnemy)
+        if (dealer?.Player is { } dealerPlayer && props.IsPoweredAttack())
+        {
+            var overworkCount = dealerPlayer.GetHand().OfType<Overwork>().Count();
+            if (overworkCount > 0)
+                return 1m + 0.5m * overworkCount;
+        }
+
+        if (target == null
+            || target.Player?.Character is not Character.SpearGuard
+            || !props.IsPoweredAttack()
+            || dealer == null
+            || !dealer.IsEnemy)
             return 1m;
 
         if (dealer.HasPower<StandoffPower>())
@@ -326,7 +431,116 @@ public sealed class SpearGuardModel() : CustomSingletonModel(HookType.Combat)
             return 1m;
 
         var hasActiveStandoffEnemy = combatState.HittableEnemies.Any(e => e.IsAlive && e.HasPower<StandoffPower>());
-        return hasActiveStandoffEnemy ? StandoffPower.DamageMultiplier : 1m;
+        if (!hasActiveStandoffEnemy)
+            return 1m;
+
+        return target.HasPower<CounterReconPower>()
+            ? CounterReconPower.ReducedStandoffPenaltyMultiplier
+            : StandoffPower.DamageMultiplier;
+    }
+
+    public override async Task AfterPowerAmountChanged(
+        PlayerChoiceContext choiceContext,
+        PowerModel power,
+        decimal amount,
+        Creature? applier,
+        CardModel? cardSource)
+    {
+        if (power is not StandoffPower
+            || amount <= 0m
+            || applier?.Player is not { } player
+            || power.Owner is not { IsEnemy: true }
+            || !player.Creature.IsAlive
+            || CombatManager.Instance.IsOverOrEnding)
+            return;
+
+        var handHatreds = player.GetHand().OfType<Hatred>().ToList();
+        var drawHatreds = player.GetDrawPile().OfType<Hatred>().ToList();
+        var discardHatreds = player.GetDiscardPile().OfType<Hatred>().ToList();
+
+        foreach (var h in handHatreds)
+            h.IncreaseDamageFromStandoff();
+        foreach (var h in drawHatreds)
+            h.IncreaseDamageFromStandoff();
+        foreach (var h in discardHatreds)
+            h.IncreaseDamageFromStandoff();
+
+        if (discardHatreds.Count == 0)
+            return;
+
+        var handPile = CardPile.Get(PileType.Hand, player);
+        if (handPile == null)
+            return;
+
+        var availableSpace = Math.Max(0, CardPile.MaxCardsInHand - handPile.Cards.Count);
+        foreach (var h in discardHatreds.Take(availableSpace))
+        {
+            if (h.Pile?.Type == PileType.Discard)
+                await CardPileCmd.Add(h, PileType.Hand);
+        }
+    }
+
+    public override Task AfterDamageReceived(
+        PlayerChoiceContext choiceContext,
+        Creature target,
+        DamageResult result,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource)
+    {
+        if (target.IsPlayer && target.Player is { } p && result.UnblockedDamage > 0)
+            GetTracker(p).LostHpSinceLastPlayerTurnStart = true;
+
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterCurrentHpChanged(Creature creature, decimal delta)
+    {
+        if (creature.IsPlayer && creature.Player is { } p && delta < 0m)
+            GetTracker(p).LostHpSinceLastPlayerTurnStart = true;
+
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterSideTurnStartLate(
+        CombatSide side,
+        IReadOnlyList<Creature> participants,
+        ICombatState combatState)
+    {
+        if (side != CombatSide.Player)
+            return Task.CompletedTask;
+
+        foreach (var player in combatState.Players)
+        {
+            if (participants.Contains(player.Creature))
+                GetTracker(player).LostHpSinceLastPlayerTurnStart = false;
+        }
+
+        return Task.CompletedTask;
+    }
+
+    public override bool TryModifyEnergyCostInCombat(CardModel card, decimal originalCost, out decimal modifiedCost)
+    {
+        if (card is Ambush
+            && card.Owner is { } owner
+            && IsCounterMultipleOf(owner, Ambush.CounterDivisor))
+        {
+            modifiedCost = Math.Max(0m, originalCost - Ambush.CostReduction);
+            return true;
+        }
+
+        if (card is IronWall && card.Owner is { } ironWallOwner)
+        {
+            var standoffCount = ironWallOwner.GetStandoffOpponents().Count;
+            if (standoffCount > 0)
+            {
+                modifiedCost = Math.Max(0m, originalCost - standoffCount);
+                return true;
+            }
+        }
+
+        modifiedCost = originalCost;
+        return false;
     }
 
     public override bool TryModifyPowerAmountReceived(

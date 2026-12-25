@@ -28,7 +28,7 @@
   "LONESWORDKNIGHT-SOFT_SILK.flavor": "柔韧的炭黑丝绸缠于腕间，随呼吸与剑势悄然卸去来力。",
 
   "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.title": "金剑穗",
-  "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.description": "每场战斗中，你打出的第一张[gold]谨慎[/gold]牌视为被动打出（不计入每回合次数）。",
+  "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.description": "每场战斗首张[gold]谨慎[/gold]牌视为被动打出。",
   "LONESWORDKNIGHT-GOLD_SWORD_TASSEL.flavor": "金丝编就的剑穗只在决斗的第一瞬闪过微光。",
 
   "LONESWORDKNIGHT-BOUNTY_LIST.title": "悬赏录",

@@ -10,6 +10,7 @@ using ShoreMagician.Code.Cards.Rare;
 using ShoreMagician.Code.Cards.Uncommon;
 using ShoreMagician.Code.Commands;
 using ShoreMagician.Code.Extensions;
+using ShoreMagician.Code.Keywords;
 using ShoreMagician.Code.Powers;
 
 namespace ShoreMagician.Code.Tests;
@@ -182,5 +183,53 @@ public sealed class ShoreMagicianTests
 
         var remaining = ctx.Player.Creature.GetPowerAmount<FreeEnchantedCardsPower>();
         Assert.AreEqual(1, remaining, "Glam replay of 1 enchanted card should consume only 1 stack of FreeEnchantedCardsPower.");
+    }
+
+    [CardTest(typeof(Character.ShoreMagician))]
+    public async Task SharedCautiousAndRetrieveWorkAndLocalize(TestContext ctx)
+    {
+        var choice = new BlockingPlayerChoiceContext();
+
+        var cautiousTitle = ShoreMagicianKeywords.Cautious.GetTitle().GetFormattedText();
+        var cautiousDesc = ShoreMagicianKeywords.Cautious.GetDescription().GetFormattedText();
+        var retrieveTitle = ShoreMagicianKeywords.Retrieve.GetTitle().GetFormattedText();
+        var retrieveDesc = ShoreMagicianKeywords.Retrieve.GetDescription().GetFormattedText();
+        Assert.IsTrue(!string.IsNullOrEmpty(cautiousTitle) && !cautiousTitle.Contains("CAUTIOUS"),
+            $"Cautious title unresolved: '{cautiousTitle}'.");
+        Assert.IsTrue(!string.IsNullOrEmpty(cautiousDesc) && !cautiousDesc.Contains('{'),
+            $"Cautious description unresolved: '{cautiousDesc}'.");
+        Assert.IsTrue(!string.IsNullOrEmpty(retrieveTitle) && !retrieveTitle.Contains("RETRIEVE"),
+            $"Retrieve title unresolved: '{retrieveTitle}'.");
+        Assert.IsTrue(!string.IsNullOrEmpty(retrieveDesc) && !retrieveDesc.Contains('{'),
+            $"Retrieve description unresolved: '{retrieveDesc}'.");
+
+        await ctx.ClearHand();
+        var c1 = await ctx.AddCardToHand<DefendShoreMagician>();
+        var c2 = await ctx.AddCardToHand<DefendShoreMagician>();
+        c1.EnergyCost.SetThisCombat(0, false);
+        c2.EnergyCost.SetThisCombat(0, false);
+        c1.AddKeyword(ShoreMagicianKeywords.Cautious);
+        c2.AddKeyword(ShoreMagicianKeywords.Cautious);
+
+        Assert.IsTrue(c1.CanPlay(), "First Cautious card on ShoreMagician should be playable.");
+        await c1.OnPlayWrapper(choice, null, false, new ResourceInfo
+        {
+            EnergySpent = 0,
+            EnergyValue = 0,
+            StarsSpent = 0,
+            StarValue = 0
+        });
+        Assert.IsTrue(!c2.CanPlay(), "Second Cautious card on ShoreMagician must be blocked in the same turn.");
+
+        await ctx.ClearHand();
+        var drawCards = PileType.Draw.GetPile(ctx.Player).Cards.ToList();
+        if (drawCards.Count > 0)
+            await CardPileCmd.Add(drawCards, PileType.Discard);
+        var retrieveCard = await ctx.AddCardToDiscard<StrikeShoreMagician>();
+        retrieveCard.AddKeyword(ShoreMagicianKeywords.Retrieve);
+
+        await CardPileCmd.ShuffleIfNecessary(choice, ctx.Player);
+        Assert.AreEqual(PileType.Hand, retrieveCard.Pile?.Type,
+            "Retrieve card on ShoreMagician must move directly to hand upon shuffle.");
     }
 }

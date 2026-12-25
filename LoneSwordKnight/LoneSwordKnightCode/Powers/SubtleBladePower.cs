@@ -29,7 +29,7 @@ public sealed class SubtleBladePower : LoneSwordPowerModel
         if (cardPlay.Card.Owner?.Creature != Owner || Owner.Player == null || Amount <= 0)
             return;
 
-        if (!cardPlay.Card.Keywords.Contains(LoneSwordKeywords.Cautious))
+        if (!cardPlay.Card.HasCautious())
             return;
 
         var handCount = Owner.Player.GetHand().Count;

@@ -18,9 +18,11 @@
 - [PLAYTEST_GUIDE.txt](./LoneSwordKnight/PLAYTEST_GUIDE.txt) — 测试玩家安装与测试说明模板
 
 ### 着甲侍卫（`SpearGuard` / Spear Guard）
-- [开发与交接文档.md](./SpearGuard/开发与交接文档.md) — 当前进度、架构速查、卡牌映射、已验证 API 与构建命令
+- [开发与交接文档.md](./SpearGuard/开发与交接文档.md) — 当前进度、架构速查、全 86 卡 / 10 遗物 / 3 药水映射、矛头图标与 10/10 矢量遗物图标、已验证 API 与构建命令
 - [着甲侍卫_角色与架构设计文档.md](./SpearGuard/着甲侍卫_角色与架构设计文档.md) — 玩法定稿、数值表与路线图
 - [PLAYTEST_GUIDE.txt](./SpearGuard/PLAYTEST_GUIDE.txt) — 测试玩家安装与测试说明模板
+
+> **跨角色全局词条**：`ShoreMagician`、`LoneSwordKnight`、`SpearGuard` 均内置 `SharedKeywordRuntime` + `SharedKeywordUnifyPatch`；任意安装其一或多个 Mod 时，`谨慎（CAUTIOUS）` 与 `寻回（RETRIEVE）` 自动统一为单一规范 `CardKeyword` 枚举，并对全部 Mod 角色与原版角色生效。
 
 ## 常用构建与测试命令
 

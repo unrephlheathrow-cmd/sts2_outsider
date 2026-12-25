@@ -57,7 +57,7 @@
   "LONESWORDKNIGHT-BACKSTEP.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n进入[gold]侧手[/gold]姿态。",
 
   "LONESWORDKNIGHT-BORROW_FORCE.title": "借力",
-  "LONESWORDKNIGHT-BORROW_FORCE.description": "给予{WeakPower:diff()}层[gold]虚弱[/gold]。\n随后对目标以外的所有敌人造成等同于目标意图攻击总伤害的伤害。",
+  "LONESWORDKNIGHT-BORROW_FORCE.description": "给予{WeakPower:diff()}层[gold]虚弱[/gold]。\n对其他敌人造成等同目标攻击伤害的伤害。",
 
   "LONESWORDKNIGHT-IRON_GATE_GUARD.title": "铁门势",
   "LONESWORDKNIGHT-IRON_GATE_GUARD.description": "获得{Block:diff()}点[gold]格挡[/gold]。\n进入[gold]正手[/gold]姿态。\n抽{Cards:diff()}张牌。",
@@ -75,7 +75,7 @@
   "LONESWORDKNIGHT-TAUNT.description": "给予{MarkPower:diff()}层[gold]标记[/gold]。\n如果目标意图不是攻击，将一张[gold]时机[/gold]加入你的手牌。",
 
   "LONESWORDKNIGHT-FLOURISH_TRICKS.title": "花招",
-  "LONESWORDKNIGHT-FLOURISH_TRICKS.description": "你手牌中每有一张带有词条的牌，获得{CalculationExtra:diff()}点[gold]格挡[/gold]。{InCombat:\n（当前获得{CalculatedBlock:diff()}点[gold]格挡[/gold]）|}",
+  "LONESWORDKNIGHT-FLOURISH_TRICKS.description": "手牌每有1张词条牌，获得{CalculationExtra:diff()}点[gold]格挡[/gold]。{InCombat:\n（{CalculatedBlock:diff()}点）|}",
 
   "LONESWORDKNIGHT-INTERCEPT_ASSAULT.title": "截剑强攻",
   "LONESWORDKNIGHT-INTERCEPT_ASSAULT.description": "只能对意图为攻击的敌人打出。\n造成{Damage:diff()}点伤害。\n你获得{VulnerablePower:diff()}层[gold]易伤[/gold]。",
@@ -102,7 +102,7 @@
   "LONESWORDKNIGHT-CURTAIN_CALL.description": "丢弃你的所有手牌。\n对所有敌人造成{Damage:diff()}点伤害。\n进入[gold]侧手[/gold]姿态。",
 
   "LONESWORDKNIGHT-FLURRY_THRUST.title": "纷繁刺击",
-  "LONESWORDKNIGHT-FLURRY_THRUST.description": "造成{Damage:diff()}点伤害。\n抽等同于你手牌中带有词条牌数的牌，然后丢弃{DiscardCount:diff()}张牌。",
+  "LONESWORDKNIGHT-FLURRY_THRUST.description": "造成{Damage:diff()}点伤害。\n抽等同手牌词条牌数的牌，丢弃{DiscardCount:diff()}张牌。",
 
   "LONESWORDKNIGHT-FEINT.title": "佯动",
   "LONESWORDKNIGHT-FEINT.description": "对一名随机敌人造成{Damage:diff()}点伤害。\n若命中带有[gold]标记[/gold]的敌人，抽{Cards:diff()}张牌并丢弃{DiscardCount:diff()}张牌。",
@@ -120,7 +120,7 @@
   "LONESWORDKNIGHT-REPULSE_STRIKE.description": "造成{Damage:diff()}点伤害。\n对[gold]虚弱[/gold]的敌人额外造成{BonusPercent}%伤害。",
 
   "LONESWORDKNIGHT-PERVASIVE_THRUST.title": "无孔不入",
-  "LONESWORDKNIGHT-PERVASIVE_THRUST.description": "造成等同于目标当前[gold]格挡[/gold]值{BlockPercent}%的伤害。{InCombat:\n（当前造成{CalculatedDamage:diff()}点伤害）|}",
+  "LONESWORDKNIGHT-PERVASIVE_THRUST.description": "造成等同目标[gold]格挡[/gold]{BlockPercent}%的伤害。{InCombat:\n（{CalculatedDamage:diff()}点）|}",
 
   "LONESWORDKNIGHT-DUEL_ETIQUETTE.title": "决斗礼仪",
   "LONESWORDKNIGHT-DUEL_ETIQUETTE.description": "在接下来的X{IfUpgraded:show:+1}个回合开始时，进入[gold]正手[/gold]姿态。",
@@ -139,7 +139,7 @@
   "LONESWORDKNIGHT-CLASHING_STEEL.description": "获得{PlatingPower:diff()}层[gold]覆甲[/gold]X次（最多{MaxCount:diff()}次）。",
 
   "LONESWORDKNIGHT-FEINT_STEP.title": "游移",
-  "LONESWORDKNIGHT-FEINT_STEP.description": "你手牌中每有一种词条，给予目标{CalculatedMarkExtra:diff()}层[gold]标记[/gold]。{InCombat:\n（当前给予{CalculatedMark:diff()}层[gold]标记[/gold]）|}",
+  "LONESWORDKNIGHT-FEINT_STEP.description": "手牌每有1种词条，给予{CalculatedMarkExtra:diff()}层[gold]标记[/gold]。{InCombat:\n（{CalculatedMark:diff()}层）|}",
 
   "LONESWORDKNIGHT-HAWKEYE.title": "鹰眼",
   "LONESWORDKNIGHT-HAWKEYE.description": "给予{MarkPower:diff()}层[gold]标记[/gold]。\n本场游戏中每次打出，此牌施加的[gold]标记[/gold]永久增加{MarkIncrease:diff()}层。",
@@ -169,7 +169,7 @@
   "LONESWORDKNIGHT-DEAD_STARE.description": "你施加[gold]标记[/gold]时，额外施加{DeadStarePower:diff()}层。",
 
   "LONESWORDKNIGHT-DISPATCH.title": "调遣",
-  "LONESWORDKNIGHT-DISPATCH.description": "接下来的{DispatchPower:diff()}个回合（含本回合）结束时，选择手牌中的一张牌，为其添加[gold]保留[/gold]和[gold]寻回[/gold]。",
+  "LONESWORDKNIGHT-DISPATCH.description": "接下来{DispatchPower:diff()}个回合末，为1张手牌添加[gold]保留[/gold]和[gold]寻回[/gold]。",
 
   "LONESWORDKNIGHT-SECRET_ORDER.title": "密令",
   "LONESWORDKNIGHT-SECRET_ORDER.description": "回合开始时，选择手牌中的一张牌[gold]升级[/gold]。",
@@ -235,7 +235,7 @@
   "LONESWORDKNIGHT-SIZE_UP.description": "将抽牌堆中的{TransformCount:diff()}张牌[gold]变化[/gold]为[gold]时机[/gold]。",
 
   "LONESWORDKNIGHT-GRANDMASTER_FORM.title": "巅峰形态",
-  "LONESWORDKNIGHT-GRANDMASTER_FORM.description": "敌人的[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]中毒[/gold]和[gold]标记[/gold]始终保持为最高数值（触发也不会清空）。",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM.description": "敌人的[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]中毒[/gold]与[gold]标记[/gold]不会减少或清除。",
 
   "LONESWORDKNIGHT-GRACEFUL_SWAN.title": "翩若惊鸿",
   "LONESWORDKNIGHT-GRACEFUL_SWAN.description": "[gold]正手[/gold]与[gold]侧手[/gold]直接相互转换时，抽{GracefulSwanPower:diff()}张牌并丢弃1张牌。",

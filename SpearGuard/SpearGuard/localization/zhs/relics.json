@@ -1,5 +1,42 @@
 {
   "SPEARGUARD-TARNISHED_MEDAL.title": "蒙尘勋章",
-  "SPEARGUARD-TARNISHED_MEDAL.description": "每场战斗开始时，获得[blue]4[/blue]层[gold]覆甲[/gold]。记录本场战斗中你的跨回合出牌计数。",
-  "SPEARGUARD-TARNISHED_MEDAL.flavor": "一枚磨损严重的旧哨卫勋章，铜面蒙尘，却仍忠实铭记每一次出枪的节拍。"
+  "SPEARGUARD-TARNISHED_MEDAL.description": "每场战斗开始时，获得[blue]4[/blue]层[gold]覆甲[/gold]。记录跨回合出牌计数。",
+  "SPEARGUARD-TARNISHED_MEDAL.flavor": "一枚磨损严重的旧哨卫勋章，铜面蒙尘，却仍忠实铭记每一次出枪的节拍。",
+
+  "SPEARGUARD-PERMANENT_TENURE.title": "终身编制",
+  "SPEARGUARD-PERMANENT_TENURE.description": "每场战斗开始时，获得[blue]6[/blue]层[gold]覆甲[/gold]。记录跨回合出牌计数。战斗结束时，若计数小于[blue]25[/blue]，回复[blue]5[/blue]点生命。",
+  "SPEARGUARD-PERMANENT_TENURE.flavor": "勋章被擦拭一新，背面刻上了不再到期的守备年限。",
+
+  "SPEARGUARD-BLANK_LEAVE_SLIP.title": "空白假条",
+  "SPEARGUARD-BLANK_LEAVE_SLIP.description": "回合结束时，若本回合打出不超过[blue]3[/blue]张牌，给予所有敌人[blue]1[/blue]层[gold]虚弱[/gold]。",
+  "SPEARGUARD-BLANK_LEAVE_SLIP.flavor": "章已盖好，日期留空。什么时候想歇一歇，全凭值守者心意。",
+
+  "SPEARGUARD-CROW_TASSEL.title": "鸦缨",
+  "SPEARGUARD-CROW_TASSEL.description": "每当你对敌人施加[gold]对峙[/gold]时，获得[blue]3[/blue]点[gold]格挡[/gold]。",
+  "SPEARGUARD-CROW_TASSEL.flavor": "乌黑的枪缨扫过敌阵时，对方连呼吸都会慢上半拍。",
+
+  "SPEARGUARD-SEED_ALMANAC.title": "种子图鉴",
+  "SPEARGUARD-SEED_ALMANAC.description": "战斗奖励增加[blue]1[/blue]张[gold]愚者[/gold]的牌。你始终视为拥有“哇”[gold]旋律[/gold]。",
+  "SPEARGUARD-SEED_ALMANAC.flavor": "哨亭窗台上夹着半册被雨水泡皱的图鉴，页间总夹着几粒不知名的种子。",
+
+  "SPEARGUARD-REPAIR_MANUAL.title": "修车手册",
+  "SPEARGUARD-REPAIR_MANUAL.description": "每[blue]3[/blue]场战斗，将[blue]1[/blue]张[gold]故障机器人[/gold]的能力牌加入卡牌奖励。",
+  "SPEARGUARD-REPAIR_MANUAL.flavor": "翻得卷边的油污小册子，据说过路发条车的故障都能在里面找到门道。",
+
+  "SPEARGUARD-MITHRIL_SPEARHEAD.title": "秘银枪头",
+  "SPEARGUARD-MITHRIL_SPEARHEAD.description": "每段攻击命中[gold]对峙[/gold]敌人时，获得[blue]2[/blue]点[gold]拉伸[/gold]。",
+  "SPEARGUARD-MITHRIL_SPEARHEAD.flavor": "轻巧得仿佛没有分量，刺出时却能顺势把整副护肩撑开。",
+
+  "SPEARGUARD-PAY_CARD.title": "工资卡",
+  "SPEARGUARD-PAY_CARD.description": "战斗结束时，获得等于当前计数的[gold]金币[/gold]（至多[blue]25[/blue]）。",
+  "SPEARGUARD-PAY_CARD.flavor": "打卡、出枪、结算。再宏大的战争，月底也要算清工钱。",
+
+  "SPEARGUARD-PENNANT.title": "锦旗",
+  "SPEARGUARD-PENNANT.description": "战斗开始时，选择手中[blue]1[/blue]张非[gold]连携[/gold]牌，添加“[gold]连携[/gold]：抽[blue]2[/blue]张牌”。",
+  "SPEARGUARD-PENNANT.selectionScreenPrompt": "选择1张非连携牌",
+  "SPEARGUARD-PENNANT.flavor": "金线绣着“坚守有功”，挂在营房门框上已经褪色，却依旧挺括。",
+
+  "SPEARGUARD-REGENERATING_GAUNTLETS.title": "再生护手",
+  "SPEARGUARD-REGENERATING_GAUNTLETS.description": "战斗结束时，回复等于当前[gold]覆甲[/gold]层数的生命。",
+  "SPEARGUARD-REGENERATING_GAUNTLETS.flavor": "内衬渗着淡淡的药草味，只要甲片尚在，伤口就会慢慢合拢。"
 }

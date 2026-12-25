@@ -1,6 +1,6 @@
 {
   "LONESWORDKNIGHT-CAUTIOUS.title": "谨慎",
-  "LONESWORDKNIGHT-CAUTIOUS.description": "每回合只能主动打出[blue]1[/blue]张带有[gold]谨慎[/gold]的牌。被动打出（如[gold]奇巧[/gold]、惊逃、傻瓜、倾泻等）不计入次数且不受限制。",
+  "LONESWORDKNIGHT-CAUTIOUS.description": "每回合限主动打出[blue]1[/blue]张[gold]谨慎[/gold]牌。",
   "LONESWORDKNIGHT-RETRIEVE.title": "寻回",
-  "LONESWORDKNIGHT-RETRIEVE.description": "洗牌时，将此牌直接移入你的[gold]手牌[/gold]（不占用抽牌）。"
+  "LONESWORDKNIGHT-RETRIEVE.description": "洗牌时，将此牌移入你的[gold]手牌[/gold]。"
 }

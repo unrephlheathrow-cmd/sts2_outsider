@@ -30,7 +30,10 @@ public sealed class StandoffPower : SpearGuardPowerModel
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (target != Owner || !props.IsPoweredAttack() || Amount <= 0)
+        if (target != Owner
+            || !props.IsPoweredAttack()
+            || Amount <= 0
+            || dealer?.Player?.Character is not Character.SpearGuard)
             return 1m;
 
         return DamageMultiplier;

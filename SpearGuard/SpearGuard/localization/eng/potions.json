@@ -1,0 +1,10 @@
+{
+  "SPEARGUARD-STANDOFF_POTION.title": "Standoff Potion",
+  "SPEARGUARD-STANDOFF_POTION.description": "Apply [blue]{StandoffPower}[/blue] [gold]Standoff[/gold].",
+
+  "SPEARGUARD-MELATONIN_POTION.title": "Melatonin",
+  "SPEARGUARD-MELATONIN_POTION.description": "Choose [blue]1[/blue] of [blue]{Cards}[/blue] random [gold]Linked[/gold] cards to add into your hand. It is free to play this combat.",
+
+  "SPEARGUARD-TONIC_WINE_POTION.title": "Tonic Wine",
+  "SPEARGUARD-TONIC_WINE_POTION.description": "Gain [gold]Block[/gold] equal to [blue]{BlockMultiplier}[/blue]× your counter and [blue]{BlurPower}[/blue] [gold]Blur[/gold]."
+}

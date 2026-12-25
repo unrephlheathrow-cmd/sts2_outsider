@@ -22,6 +22,7 @@ public static class ShoreMagicianMainFile
         ModPatcher.Create(ModId, Logger)
             .Add(typeof(EnchantmentMagicPowerPatch))
             .Add(typeof(RelicMechanicsPatch))
+            .Add(typeof(SharedKeywordUnifyPatch))
             .PatchAll();
 
         Logger.Info("ShoreMagician mod initialized.");

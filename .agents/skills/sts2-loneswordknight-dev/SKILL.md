@@ -27,10 +27,11 @@ description: >-
 2. **唯一指令入口（`LoneSwordCmd`）**：姿态切换必须走 `LoneSwordCmd.EnterStance` / `ExitStance`；标记施加与触发必须走 `LoneSwordCmd.ApplyMark` / `TriggerMark`（保留 `CurrentMarkApplyBatchId` 语义供 `BountyList` 等按批次触发）。
 3. **核心机制红线**：
    - **三姿态互斥**：`ForehandStancePower`（正手，下张攻击牌 `-1` 费）、`BackhandStancePower`（侧手，下次卡牌格挡 `×2`）、`TwoHandedStancePower`（双手，下张牌打击/格挡 `×2`），触发后退出（触发 `IOnStanceChanged`）。
-   - **跨角色全局词条**：`LoneSwordKeywords.Cautious`（谨慎：每回合限主动 1 张，被动打出如惊逃/傻瓜/倾泻/奇巧不受限也不耗次）与 `LoneSwordKeywords.Retrieve`（寻回：洗牌时直接移入手牌不占抽牌），由 `LoneSwordModel`（`SpireField<PlayerCombatState, TurnTracker>`）驱动。
+   - **跨角色全局词条**：`LoneSwordKeywords.Cautious`（谨慎：每回合限主动 1 张，被动打出如惊逃/傻瓜/倾泻/奇巧不受限也不耗次）与 `LoneSwordKeywords.Retrieve`（寻回：洗牌时直接移入手牌不占抽牌），经 `SharedKeywordRuntime` + `SharedKeywordUnifyPatch` 与 `SpearGuard`/`ShoreMagician` 统一为单一规范枚举并由唯一 Leader 对全 Mod 与原版角色生效；`GoldSwordTassel`/`HighStancePower`/`PhantomRapierPower` 豁免经 `RegisterCautiousBypass` 注册。
    - **巅峰形态（`GrandmasterFormPower`）**：通过 `RareMechanicsPatch` 的 4 个 Prefix 保护敌人身上的 `VulnerablePower`、`WeakPower`、`PoisonPower`、`MarkPower` 不被递减、减少或移除。
    - **先古遗物升级**：`TouchOfOrobas.RefinementUpgrades` 通过 `RareMechanicsPatch` 将 `LionCrest` 映射为 `HereditaryInsignia`。
 4. **本地化与美术打包铁律**：
+   - **文案规范（四行警戒线）**：对齐原版 STS2 简洁文风，卡牌描述超过 **4 行**必须精简；已在正文中出现的词条使用 `AutoKeywordPosition.None`，禁止再单独渲染一行词条名；禁止用括号罗列边界情况、互斥规则或实现细节（如不写 `（与正手/侧手互斥）`、不枚举被动打出源）。
    - `LoneSwordKnight/localization/zhs/*.json` 与 `eng/*.json` 必须 100% 键位对齐（`STS001` 分析器强校验）。
    - `CopyToModsFolderOnBuild` 在所有非 Debug 配置都会拷贝 DLL 到游戏 `mods/LoneSwordKnight/`：**必须先跑 `-c Testing`（或 `test.ps1`），最后再跑 `-c Release`**。
    - `build/pack_mod.gd` 跳过裸 `.png`、仅打包 `.import` 与 `.godot/imported/*.ctex`：**写入任何新图片后必须先执行 Godot `--import --quit`，再打包 `.pck`**。

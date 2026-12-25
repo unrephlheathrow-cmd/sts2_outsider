@@ -4,7 +4,6 @@ using LoneSwordKnight.Code.Cards.Rare;
 using LoneSwordKnight.Code.Events;
 using LoneSwordKnight.Code.Keywords;
 using LoneSwordKnight.Code.Powers;
-using LoneSwordKnight.Code.Relics;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -24,7 +23,6 @@ public sealed class LoneSwordModel() : CustomSingletonModel(HookType.Combat), IO
     public sealed class TurnTracker
     {
         public int LastResetTurnNumber = -1;
-        public bool CautiousPlayedThisTurn;
         public bool CatchBreathTriggeredThisTurn;
         public bool MarkAppliedThisTurn;
         public CardModel? HighStanceBypassCard;
@@ -32,7 +30,6 @@ public sealed class LoneSwordModel() : CustomSingletonModel(HookType.Combat), IO
         public void ResetForTurn(int turnNumber)
         {
             LastResetTurnNumber = turnNumber;
-            CautiousPlayedThisTurn = false;
             CatchBreathTriggeredThisTurn = false;
             MarkAppliedThisTurn = false;
             HighStanceBypassCard = null;
@@ -80,55 +77,16 @@ public sealed class LoneSwordModel() : CustomSingletonModel(HookType.Combat), IO
             }
         }
 
+        SharedKeywordRuntime.OnBeforeSideTurnStart(LoneSwordKnightMainFile.ModId, side, participants, combatState);
         return Task.CompletedTask;
     }
 
-    public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType)
-    {
-        // Passive plays (Stampede/惊逃, Simpleton/傻瓜, Cascade/倾泻, Sly/奇巧, etc.) are never restricted by Cautious.
-        if (autoPlayType != AutoPlayType.None)
-            return true;
-
-        if (!card.Keywords.Contains(LoneSwordKeywords.Cautious))
-            return true;
-
-        if (card.Owner is not { } owner)
-            return true;
-
-        if (owner.Creature.HasPower<PhantomRapierPower>())
-            return true;
-
-        if (owner.Creature.HasPower<HighStancePower>())
-            return true;
-
-        if (owner.GetRelic<GoldSwordTassel>()?.IsReadyThisCombat == true)
-            return true;
-
-        return !GetTracker(owner).CautiousPlayedThisTurn;
-    }
+    public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType) =>
+        SharedKeywordRuntime.ShouldPlay(LoneSwordKnightMainFile.ModId, card, autoPlayType, LoneSwordKeywords.Cautious);
 
     public override Task BeforeCardPlayed(CardPlay cardPlay)
     {
-        if (cardPlay.IsAutoPlay || !cardPlay.IsFirstInSeries)
-            return Task.CompletedTask;
-
-        if (cardPlay.Card.Owner is not { } owner)
-            return Task.CompletedTask;
-
-        if (!cardPlay.Card.Keywords.Contains(LoneSwordKeywords.Cautious))
-            return Task.CompletedTask;
-
-        var tracker = GetTracker(owner);
-        if (ReferenceEquals(tracker.HighStanceBypassCard, cardPlay.Card))
-            return Task.CompletedTask;
-
-        if (owner.Creature.HasPower<PhantomRapierPower>())
-            return Task.CompletedTask;
-
-        if (owner.GetRelic<GoldSwordTassel>()?.TryConsumeForManualCautiousPlay() == true)
-            return Task.CompletedTask;
-
-        tracker.CautiousPlayedThisTurn = true;
+        SharedKeywordRuntime.OnBeforeCardPlayed(LoneSwordKnightMainFile.ModId, cardPlay, LoneSwordKeywords.Cautious);
         return Task.CompletedTask;
     }
 
@@ -144,25 +102,8 @@ public sealed class LoneSwordModel() : CustomSingletonModel(HookType.Combat), IO
         return Task.CompletedTask;
     }
 
-    public override async Task AfterShuffle(PlayerChoiceContext choiceContext, Player shuffler)
-    {
-        var drawPile = PileType.Draw.GetPile(shuffler);
-        var handPile = PileType.Hand.GetPile(shuffler);
-
-        var retrieveCards = drawPile.Cards
-            .Where(c => c.Keywords.Contains(LoneSwordKeywords.Retrieve))
-            .ToList();
-
-        if (retrieveCards.Count == 0)
-            return;
-
-        var availableSpace = Math.Max(0, CardPile.MaxCardsInHand - handPile.Cards.Count);
-        if (availableSpace <= 0)
-            return;
-
-        var toMove = retrieveCards.Take(availableSpace).ToList();
-        await CardPileCmd.Add(toMove, PileType.Hand);
-    }
+    public override async Task AfterShuffle(PlayerChoiceContext choiceContext, Player shuffler) =>
+        await SharedKeywordRuntime.OnAfterShuffle(LoneSwordKnightMainFile.ModId, choiceContext, shuffler, LoneSwordKeywords.Retrieve);
 
     public async Task OnMarkApplied(
         PlayerChoiceContext ctx,

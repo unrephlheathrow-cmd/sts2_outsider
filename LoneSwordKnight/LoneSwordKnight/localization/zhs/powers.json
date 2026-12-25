@@ -1,19 +1,19 @@
 {
   "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.title": "正手",
-  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.description": "姿态（与[gold]侧手[/gold]、[gold]双手[/gold]互斥）。进入后的第一张攻击牌耗能减少[blue]1[/blue]点，触发后退出此姿态。",
-  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.smartDescription": "姿态（与[gold]侧手[/gold]、[gold]双手[/gold]互斥）。进入后的第一张攻击牌耗能减少[blue]1[/blue]点，触发后退出此姿态。",
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.description": "下张攻击牌耗能减[blue]1[/blue]，触发后退出。",
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.smartDescription": "下张攻击牌耗能减[blue]1[/blue]，触发后退出。",
 
   "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.title": "侧手",
-  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.description": "姿态（与[gold]正手[/gold]、[gold]双手[/gold]互斥）。进入后的第一次从卡牌获得[gold]格挡[/gold]翻倍，触发后退出此姿态。",
-  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.smartDescription": "姿态（与[gold]正手[/gold]、[gold]双手[/gold]互斥）。进入后的第一次从卡牌获得[gold]格挡[/gold]翻倍，触发后退出此姿态。",
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.description": "下次从卡牌获得的[gold]格挡[/gold]翻倍，触发后退出。",
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.smartDescription": "下次从卡牌获得的[gold]格挡[/gold]翻倍，触发后退出。",
 
   "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.title": "双手",
-  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.description": "姿态（与[gold]正手[/gold]、[gold]侧手[/gold]互斥）。进入后的第一张牌造成的攻击伤害与获得的卡牌[gold]格挡[/gold]翻倍，触发后退出此姿态。",
-  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.smartDescription": "姿态（与[gold]正手[/gold]、[gold]侧手[/gold]互斥）。进入后的第一张牌造成的攻击伤害与获得的卡牌[gold]格挡[/gold]翻倍，触发后退出此姿态。",
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.description": "下张牌的伤害与[gold]格挡[/gold]翻倍，触发后退出。",
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.smartDescription": "下张牌的伤害与[gold]格挡[/gold]翻倍，触发后退出。",
 
   "LONESWORDKNIGHT-MARK_POWER.title": "标记",
-  "LONESWORDKNIGHT-MARK_POWER.description": "被触发时，对该敌人造成等于[gold]标记[/gold]层数（[blue]X[/blue]）的伤害（可被格挡，不受能力增减），随后清除[gold]标记[/gold]。",
-  "LONESWORDKNIGHT-MARK_POWER.smartDescription": "被触发时，对该敌人造成[blue]{Amount}[/blue]点伤害（可被格挡，不受能力增减），随后清除[gold]标记[/gold]。",
+  "LONESWORDKNIGHT-MARK_POWER.description": "被触发时，造成[blue]X[/blue]点伤害并移除[gold]标记[/gold]。",
+  "LONESWORDKNIGHT-MARK_POWER.smartDescription": "被触发时，造成[blue]{Amount}[/blue]点伤害并移除[gold]标记[/gold]。",
 
   "LONESWORDKNIGHT-HIGH_STANCE_POWER.title": "高位架势",
   "LONESWORDKNIGHT-HIGH_STANCE_POWER.description": "你的下[blue]X[/blue]张牌将被额外打出一次，且无视[gold]谨慎[/gold]限制。",
@@ -65,8 +65,8 @@
   "LONESWORDKNIGHT-ALL_ENEMY_NEXT_ATTACK_POWER.smartDescription": "你的下[blue]{Amount}[/blue]张攻击牌对所有敌人生效。",
 
   "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.title": "巅峰形态",
-  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.description": "敌人的[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]中毒[/gold]和[gold]标记[/gold]始终保持为最高数值（触发也不会清空）。",
-  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.smartDescription": "敌人的[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]中毒[/gold]和[gold]标记[/gold]始终保持为最高数值（触发也不会清空）。",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.description": "敌人的[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]中毒[/gold]与[gold]标记[/gold]不会减少或清除。",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.smartDescription": "敌人的[gold]易伤[/gold]、[gold]虚弱[/gold]、[gold]中毒[/gold]与[gold]标记[/gold]不会减少或清除。",
 
   "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.title": "翩若惊鸿",
   "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.description": "[gold]正手[/gold]与[gold]侧手[/gold]直接相互转换时，抽[blue]X[/blue]张牌并丢弃[blue]1[/blue]张牌。",

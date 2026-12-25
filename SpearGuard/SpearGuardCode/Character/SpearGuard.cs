@@ -9,11 +9,17 @@ namespace SpearGuard.Code.Character;
 
 public sealed class SpearGuard : PlaceholderCharacterModel
 {
-    public static readonly Color BronzeSteel = new(0.24f, 0.30f, 0.34f);
+    public static readonly Color ArmorSilver = new(0.58f, 0.62f, 0.68f);
 
-    public override Color NameColor => new(0.76f, 0.68f, 0.54f);
-    public override Color EnergyLabelOutlineColor => new(0.14f, 0.16f, 0.18f);
-    public override Color MapDrawingColor => new(0.36f, 0.42f, 0.46f);
+    public override Color NameColor => new(0.82f, 0.85f, 0.90f);
+    public override Color EnergyLabelOutlineColor => new(0.18f, 0.21f, 0.26f);
+    public override Color MapDrawingColor => new(0.60f, 0.65f, 0.72f);
+
+    public override string CustomIconPath => "res://SpearGuard/scenes/char_icon.tscn";
+    public override string CustomIconTexturePath => "res://SpearGuard/images/character/char_icon.png";
+    public override string CustomIconOutlineTexturePath => "res://SpearGuard/images/character/char_icon_outline.png";
+    public override string CustomEnergyCounterPath => "res://SpearGuard/scenes/energy_counter.tscn";
+    public override string CustomMapMarkerPath => "res://SpearGuard/images/character/map_marker.png";
 
     public override CharacterGender Gender => CharacterGender.Masculine;
     protected override CharacterModel? UnlocksAfterRunAs => null;

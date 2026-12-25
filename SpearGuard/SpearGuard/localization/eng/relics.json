@@ -1,5 +1,42 @@
 {
   "SPEARGUARD-TARNISHED_MEDAL.title": "Tarnished Medal",
-  "SPEARGUARD-TARNISHED_MEDAL.description": "At the start of each combat, gain [blue]4[/blue] [gold]Plating[/gold]. Displays your cross-turn card play counter for this combat.",
-  "SPEARGUARD-TARNISHED_MEDAL.flavor": "A worn sentinel's medal veiled in dust, still keeping steady count of every thrust."
+  "SPEARGUARD-TARNISHED_MEDAL.description": "At the start of each combat, gain [blue]4[/blue] [gold]Plating[/gold]. Tracks your cross-turn card play counter.",
+  "SPEARGUARD-TARNISHED_MEDAL.flavor": "A worn sentinel's medal veiled in dust, still keeping steady count of every thrust.",
+
+  "SPEARGUARD-PERMANENT_TENURE.title": "Permanent Tenure",
+  "SPEARGUARD-PERMANENT_TENURE.description": "At the start of each combat, gain [blue]6[/blue] [gold]Plating[/gold]. Tracks your cross-turn counter. At the end of combat, if the counter is less than [blue]25[/blue], heal [blue]5[/blue] HP.",
+  "SPEARGUARD-PERMANENT_TENURE.flavor": "Polished bright again, with an open-ended term of duty engraved on the back.",
+
+  "SPEARGUARD-BLANK_LEAVE_SLIP.title": "Blank Leave Slip",
+  "SPEARGUARD-BLANK_LEAVE_SLIP.description": "At turn end, if you played [blue]3[/blue] or fewer cards, apply [blue]1[/blue] [gold]Weak[/gold] to ALL enemies.",
+  "SPEARGUARD-BLANK_LEAVE_SLIP.flavor": "Already stamped, date left blank—resting is purely a matter of timing.",
+
+  "SPEARGUARD-CROW_TASSEL.title": "Crow Tassel",
+  "SPEARGUARD-CROW_TASSEL.description": "Whenever you apply [gold]Standoff[/gold] to an enemy, gain [blue]3[/blue] [gold]Block[/gold].",
+  "SPEARGUARD-CROW_TASSEL.flavor": "When the dark spear tassel sweeps across the ranks, foes forget to breathe.",
+
+  "SPEARGUARD-SEED_ALMANAC.title": "Seed Almanac",
+  "SPEARGUARD-SEED_ALMANAC.description": "Add [blue]1[/blue] [gold]Fool[/gold] card to card rewards. You always count as having the Wah [gold]Melody[/gold].",
+  "SPEARGUARD-SEED_ALMANAC.flavor": "Half a rain-curled almanac left on the watchtower sill, pressing stray seeds between its pages.",
+
+  "SPEARGUARD-REPAIR_MANUAL.title": "Repair Manual",
+  "SPEARGUARD-REPAIR_MANUAL.description": "Every [blue]3[/blue] combats, add [blue]1[/blue] [gold]Defect[/gold] Power card to card rewards.",
+  "SPEARGUARD-REPAIR_MANUAL.flavor": "Dog-eared and stained with oil, yet every rattling construct seems covered inside.",
+
+  "SPEARGUARD-MITHRIL_SPEARHEAD.title": "Mithril Spearhead",
+  "SPEARGUARD-MITHRIL_SPEARHEAD.description": "Whenever an Attack hits a [gold]Standoff[/gold] enemy, gain [blue]2[/blue] [gold]Stretch[/gold].",
+  "SPEARGUARD-MITHRIL_SPEARHEAD.flavor": "Light enough to feel weightless, pulling your guard wide open on every follow-through.",
+
+  "SPEARGUARD-PAY_CARD.title": "Pay Card",
+  "SPEARGUARD-PAY_CARD.description": "At the end of combat, gain [gold]Gold[/gold] equal to your counter (up to [blue]25[/blue]).",
+  "SPEARGUARD-PAY_CARD.flavor": "Clock in, thrust, settle up. Even grand wars pay out at the end of the month.",
+
+  "SPEARGUARD-PENNANT.title": "Pennant",
+  "SPEARGUARD-PENNANT.description": "At the start of combat, choose [blue]1[/blue] non-[gold]Linked[/gold] card in hand and give it \"[gold]Linked[/gold]: Draw [blue]2[/blue] cards.\"",
+  "SPEARGUARD-PENNANT.selectionScreenPrompt": "Choose 1 non-Linked card",
+  "SPEARGUARD-PENNANT.flavor": "Faded by wind above the barracks door, yet the golden stitching still stands proud.",
+
+  "SPEARGUARD-REGENERATING_GAUNTLETS.title": "Regenerating Gauntlets",
+  "SPEARGUARD-REGENERATING_GAUNTLETS.description": "At the end of combat, heal HP equal to your remaining [gold]Plating[/gold].",
+  "SPEARGUARD-REGENERATING_GAUNTLETS.flavor": "The lining smells faintly of herbs; as long as the plates hold, wounds knit shut."
 }

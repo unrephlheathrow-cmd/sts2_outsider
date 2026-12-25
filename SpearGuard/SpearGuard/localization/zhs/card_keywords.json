@@ -1,6 +1,8 @@
 {
   "SPEARGUARD-LINKED.title": "连携",
-  "SPEARGUARD-LINKED.description": "打出带有[gold]连携[/gold]的牌时（不自触发），锁定此刻手牌中其余[gold]连携[/gold]牌，按优先级与从左到右顺序在打出牌结算完成后依次触发并正常弃置（可触发[gold]奇巧[/gold]）。被触发的牌不计入出牌数。",
+  "SPEARGUARD-LINKED.description": "打出[gold]连携[/gold]牌时，触发并弃置手牌中其余[gold]连携[/gold]牌（不计入出牌数）。",
+  "SPEARGUARD-CAUTIOUS.title": "谨慎",
+  "SPEARGUARD-CAUTIOUS.description": "每回合限主动打出[blue]1[/blue]张[gold]谨慎[/gold]牌。",
   "SPEARGUARD-RETRIEVE.title": "寻回",
-  "SPEARGUARD-RETRIEVE.description": "洗牌时，将此牌直接移入你的[gold]手牌[/gold]（不占用抽牌）。"
+  "SPEARGUARD-RETRIEVE.description": "洗牌时，将此牌移入你的[gold]手牌[/gold]。"
 }

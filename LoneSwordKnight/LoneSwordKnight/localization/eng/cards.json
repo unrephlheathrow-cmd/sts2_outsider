@@ -57,7 +57,7 @@
   "LONESWORDKNIGHT-BACKSTEP.description": "Gain {Block:diff()} [gold]Block[/gold].\nEnter [gold]Backhand[/gold].",
 
   "LONESWORDKNIGHT-BORROW_FORCE.title": "Borrow Force",
-  "LONESWORDKNIGHT-BORROW_FORCE.description": "Apply {WeakPower:diff()} [gold]Weak[/gold].\nDeal damage equal to the target's intended attack damage to all other enemies.",
+  "LONESWORDKNIGHT-BORROW_FORCE.description": "Apply {WeakPower:diff()} [gold]Weak[/gold].\nDeal the target's attack damage to all other enemies.",
 
   "LONESWORDKNIGHT-IRON_GATE_GUARD.title": "Iron Gate Guard",
   "LONESWORDKNIGHT-IRON_GATE_GUARD.description": "Gain {Block:diff()} [gold]Block[/gold].\nEnter [gold]Forehand[/gold].\nDraw {Cards:diff()} card.",
@@ -75,7 +75,7 @@
   "LONESWORDKNIGHT-TAUNT.description": "Apply {MarkPower:diff()} [gold]Mark[/gold].\nIf the target does not intend to attack, add an [gold]Opening[/gold] to your hand.",
 
   "LONESWORDKNIGHT-FLOURISH_TRICKS.title": "Flourish Tricks",
-  "LONESWORDKNIGHT-FLOURISH_TRICKS.description": "Gain {CalculationExtra:diff()} [gold]Block[/gold] for each card with a keyword in your hand.{InCombat:\n(Currently {CalculatedBlock:diff()} [gold]Block[/gold])|}",
+  "LONESWORDKNIGHT-FLOURISH_TRICKS.description": "Gain {CalculationExtra:diff()} [gold]Block[/gold] per keyword card in hand.{InCombat:\n({CalculatedBlock:diff()})|}",
 
   "LONESWORDKNIGHT-INTERCEPT_ASSAULT.title": "Intercept Assault",
   "LONESWORDKNIGHT-INTERCEPT_ASSAULT.description": "Can only be played on an enemy that intends to attack.\nDeal {Damage:diff()} damage.\nGain {VulnerablePower:diff()} [gold]Vulnerable[/gold].",
@@ -102,7 +102,7 @@
   "LONESWORDKNIGHT-CURTAIN_CALL.description": "Discard your entire hand.\nDeal {Damage:diff()} damage to ALL enemies.\nEnter [gold]Backhand[/gold].",
 
   "LONESWORDKNIGHT-FLURRY_THRUST.title": "Flurry Thrust",
-  "LONESWORDKNIGHT-FLURRY_THRUST.description": "Deal {Damage:diff()} damage.\nDraw cards equal to the number of cards with keywords in your hand, then discard {DiscardCount:diff()} card.",
+  "LONESWORDKNIGHT-FLURRY_THRUST.description": "Deal {Damage:diff()} damage.\nDraw a card per keyword card in hand, then discard {DiscardCount:diff()}.",
 
   "LONESWORDKNIGHT-FEINT.title": "Feint",
   "LONESWORDKNIGHT-FEINT.description": "Deal {Damage:diff()} damage to a random enemy.\nIf it has [gold]Mark[/gold], draw {Cards:diff()} cards and discard {DiscardCount:diff()} card.",
@@ -120,7 +120,7 @@
   "LONESWORDKNIGHT-REPULSE_STRIKE.description": "Deal {Damage:diff()} damage.\nDeals {BonusPercent}% additional damage to [gold]Weak[/gold] enemies.",
 
   "LONESWORDKNIGHT-PERVASIVE_THRUST.title": "Pervasive Thrust",
-  "LONESWORDKNIGHT-PERVASIVE_THRUST.description": "Deal damage equal to {BlockPercent}% of the target's [gold]Block[/gold].{InCombat:\n(Currently {CalculatedDamage:diff()} damage)|}",
+  "LONESWORDKNIGHT-PERVASIVE_THRUST.description": "Deal {BlockPercent}% of target's [gold]Block[/gold] as damage.{InCombat:\n({CalculatedDamage:diff()})|}",
 
   "LONESWORDKNIGHT-DUEL_ETIQUETTE.title": "Duel Etiquette",
   "LONESWORDKNIGHT-DUEL_ETIQUETTE.description": "At the start of your next X{IfUpgraded:show:+1} turn(s), enter [gold]Forehand[/gold].",
@@ -139,7 +139,7 @@
   "LONESWORDKNIGHT-CLASHING_STEEL.description": "Gain {PlatingPower:diff()} [gold]Plating[/gold] X times (up to {MaxCount:diff()} times).",
 
   "LONESWORDKNIGHT-FEINT_STEP.title": "Feint Step",
-  "LONESWORDKNIGHT-FEINT_STEP.description": "Apply {CalculatedMarkExtra:diff()} [gold]Mark[/gold] for each distinct keyword in your hand.{InCombat:\n(Currently {CalculatedMark:diff()} [gold]Mark[/gold])|}",
+  "LONESWORDKNIGHT-FEINT_STEP.description": "Apply {CalculatedMarkExtra:diff()} [gold]Mark[/gold] per unique keyword in hand.{InCombat:\n({CalculatedMark:diff()})|}",
 
   "LONESWORDKNIGHT-HAWKEYE.title": "Hawkeye",
   "LONESWORDKNIGHT-HAWKEYE.description": "Apply {MarkPower:diff()} [gold]Mark[/gold].\nPermanently increases this card's [gold]Mark[/gold] by {MarkIncrease:diff()} each time it is played.",
@@ -169,7 +169,7 @@
   "LONESWORDKNIGHT-DEAD_STARE.description": "Whenever you apply [gold]Mark[/gold], apply {DeadStarePower:diff()} additional [gold]Mark[/gold].",
 
   "LONESWORDKNIGHT-DISPATCH.title": "Dispatch",
-  "LONESWORDKNIGHT-DISPATCH.description": "At the end of your next {DispatchPower:diff()} turns (including this turn), choose a card in your hand to gain [gold]Retain[/gold] and [gold]Retrieve[/gold].",
+  "LONESWORDKNIGHT-DISPATCH.description": "At turn end for {DispatchPower:diff()} turns, give a card in hand [gold]Retain[/gold] and [gold]Retrieve[/gold].",
 
   "LONESWORDKNIGHT-SECRET_ORDER.title": "Secret Order",
   "LONESWORDKNIGHT-SECRET_ORDER.description": "At the start of your turn, [gold]Upgrade[/gold] a card in your hand.",
@@ -235,7 +235,7 @@
   "LONESWORDKNIGHT-SIZE_UP.description": "[gold]Transform[/gold] {TransformCount:diff()} cards in your draw pile into [gold]Opening[/gold].",
 
   "LONESWORDKNIGHT-GRANDMASTER_FORM.title": "Pinnacle Form",
-  "LONESWORDKNIGHT-GRANDMASTER_FORM.description": "Enemies' [gold]Vulnerable[/gold], [gold]Weak[/gold], [gold]Poison[/gold], and [gold]Mark[/gold] never decrease or clear (even when triggered).",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM.description": "Enemies' [gold]Vulnerable[/gold], [gold]Weak[/gold], [gold]Poison[/gold], and [gold]Mark[/gold] never decrease or clear.",
 
   "LONESWORDKNIGHT-GRACEFUL_SWAN.title": "Graceful Swan",
   "LONESWORDKNIGHT-GRACEFUL_SWAN.description": "Whenever you switch directly between [gold]Forehand[/gold] and [gold]Backhand[/gold], draw {GracefulSwanPower:diff()} cards and discard 1 card.",

@@ -8,6 +8,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using ShoreMagician.Code.Cards.Curse;
 using ShoreMagician.Code.Events;
+using ShoreMagician.Code.Keywords;
 
 namespace ShoreMagician.Code.Core;
 
@@ -157,8 +158,21 @@ public sealed class ShoreMagicianModel() : CustomSingletonModel(HookType.Combat)
             t.ActivePlays.Clear();
         }
 
+        SharedKeywordRuntime.OnBeforeSideTurnStart(ShoreMagicianMainFile.ModId, side, participants, combatState);
         return Task.CompletedTask;
     }
+
+    public override bool ShouldPlay(CardModel card, AutoPlayType autoPlayType) =>
+        SharedKeywordRuntime.ShouldPlay(ShoreMagicianMainFile.ModId, card, autoPlayType, ShoreMagicianKeywords.Cautious);
+
+    public override Task BeforeCardPlayed(CardPlay cardPlay)
+    {
+        SharedKeywordRuntime.OnBeforeCardPlayed(ShoreMagicianMainFile.ModId, cardPlay, ShoreMagicianKeywords.Cautious);
+        return Task.CompletedTask;
+    }
+
+    public override async Task AfterShuffle(PlayerChoiceContext choiceContext, Player shuffler) =>
+        await SharedKeywordRuntime.OnAfterShuffle(ShoreMagicianMainFile.ModId, choiceContext, shuffler, ShoreMagicianKeywords.Retrieve);
 
     public override Task AfterCardGeneratedForCombat(CardModel card, Player? creator)
     {

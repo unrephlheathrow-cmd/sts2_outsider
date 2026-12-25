@@ -30,7 +30,7 @@ public sealed class PhantomRapierPower : LoneSwordPowerModel
 
         foreach (var card in player.GetHand())
         {
-            if (card.Keywords.Contains(LoneSwordKeywords.Cautious))
+            if (card.HasCautious())
                 card.GiveSingleTurnRetain();
         }
 

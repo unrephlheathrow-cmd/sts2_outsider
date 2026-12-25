@@ -5,11 +5,13 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 using SpearGuard.Code.Abstract;
 using SpearGuard.Code.Core;
 using SpearGuard.Code.Extensions;
 using SpearGuard.Code.Keywords;
+using SpearGuard.Code.Patches;
 using SpearGuard.Code.Powers;
 
 namespace SpearGuard.Code.Commands;
@@ -60,7 +62,8 @@ public static class SpearGuardCmd
         PlayerChoiceContext choiceContext,
         Player player,
         CardModel triggerSource,
-        IReadOnlyList<CardModel> lockedTargets)
+        IReadOnlyList<CardModel> lockedTargets,
+        bool isFirstLinkedCardPlayedThisTurn = false)
     {
         var tracker = SpearGuardModel.GetTracker(player);
         if (tracker.IsResolvingLinked)
@@ -79,6 +82,19 @@ public static class SpearGuardCmd
 
             tracker.LinkedTriggerCountThisTurn++;
 
+            if (isFirstLinkedCardPlayedThisTurn
+                && !CombatManager.Instance.IsOverOrEnding
+                && player.Creature.GetPower<InertiaPower>() is { Amount: > 0 } inertiaPower)
+            {
+                inertiaPower.Flash();
+                await PowerCmd.Apply<FlexPotionPower>(
+                    choiceContext,
+                    player.Creature,
+                    inertiaPower.Amount * linkedCount,
+                    player.Creature,
+                    null);
+            }
+
             foreach (var card in activeTargets)
             {
                 if (CombatManager.Instance.IsOverOrEnding)
@@ -87,8 +103,52 @@ public static class SpearGuardCmd
                 if (card.Pile?.Type != PileType.Hand)
                     continue;
 
+                tracker.TotalLinkedCardsTriggeredInCombat++;
+
                 if (card is ILinkedCard linkedCard)
                     await linkedCard.OnLinkedTrigger(choiceContext, player, triggerSource, linkedCount);
+
+                if (SpearGuardModel.IsSimplified(card) && !CombatManager.Instance.IsOverOrEnding)
+                {
+                    Creature? target = null;
+                    var canExecute = true;
+                    if (card.TargetType == TargetType.AnyEnemy)
+                    {
+                        var validEnemies = player.GetAllOpponents().Where(card.IsValidTarget).ToList();
+                        if (validEnemies.Count == 0)
+                            canExecute = false;
+                        else
+                            target = player.RunState.Rng.CombatTargets.NextItem(validEnemies);
+                    }
+
+                    if (canExecute)
+                    {
+                        var syntheticPlay = new CardPlay
+                        {
+                            Card = card,
+                            Player = player,
+                            Target = target,
+                            ResultPile = PileType.Discard,
+                            Resources = new ResourceInfo { EnergySpent = 0, EnergyValue = 0, StarsSpent = 0, StarValue = 0 },
+                            IsAutoPlay = true,
+                            PlayIndex = 0,
+                            PlayCount = 1
+                        };
+                        card.CurrentTarget = target;
+                        try
+                        {
+                            await SimplifyPatch.InvokeOriginalOnPlay(card, choiceContext, syntheticPlay);
+                        }
+                        finally
+                        {
+                            card.CurrentTarget = null;
+                        }
+                    }
+                }
+
+                var grantedDraw = SpearGuardModel.GetGrantedLinkedDraw(card);
+                if (grantedDraw > 0 && !CombatManager.Instance.IsOverOrEnding)
+                    await CardPileCmd.Draw(choiceContext, grantedDraw, player);
 
                 if (!CombatManager.Instance.IsOverOrEnding
                     && player.Creature.GetPower<YearsOnWatchPower>() is { Amount: > 0 } watchPower)

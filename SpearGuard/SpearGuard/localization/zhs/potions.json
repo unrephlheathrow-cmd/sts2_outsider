@@ -1,0 +1,10 @@
+{
+  "SPEARGUARD-STANDOFF_POTION.title": "对峙药水",
+  "SPEARGUARD-STANDOFF_POTION.description": "给予[blue]{StandoffPower}[/blue]层[gold]对峙[/gold]。",
+
+  "SPEARGUARD-MELATONIN_POTION.title": "褪黑素",
+  "SPEARGUARD-MELATONIN_POTION.description": "从[blue]{Cards}[/blue]张随机[gold]连携[/gold]牌中选择[blue]1[/blue]张加入手牌。这张牌在本场战斗可免费打出。",
+
+  "SPEARGUARD-TONIC_WINE_POTION.title": "滋补药酒",
+  "SPEARGUARD-TONIC_WINE_POTION.description": "获得等于当前计数[blue]{BlockMultiplier}[/blue]倍的[gold]格挡[/gold]和[blue]{BlurPower}[/blue]层[gold]残影[/gold]。"
+}

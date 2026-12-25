@@ -8,9 +8,11 @@
 
 | 目录 / Mod ID | 中文名 | 英文名 | 核心机制 |
 | :--- | :--- | :--- | :--- |
-| `ShoreMagician` | 海岸术士 | Coastal Sorcerer | 附魔 / 变化 / 魔力强度 / 海风诅咒 |
-| `LoneSwordKnight` | 孤剑爵士 | Lone Sword Knight | 正手·侧手·双手姿态 / 标记 / 谨慎 & 寻回 |
-| `SpearGuard` | 着甲侍卫 | Spear Guard | 跨回合节奏计数 / 对峙 / 连携 / 空手 / 寻回 |
+| `ShoreMagician` | 海岸术士 | Coastal Sorcerer | 附魔 / 变化 / 魔力强度 / 海风诅咒 / 谨慎 & 寻回（全局统一） |
+| `LoneSwordKnight` | 孤剑爵士 | Lone Sword Knight | 正手·侧手·双手姿态 / 标记 / 谨慎 & 寻回（全局统一） |
+| `SpearGuard` | 着甲侍卫 | Spear Guard | 跨回合节奏计数 / 对峙（仅限自身）/ 连携 / 空手 / 谨慎 & 寻回（全局统一） |
+
+> 任意安装上述 **1 个或多个**角色 Mod，通用词条 **谨慎（`CAUTIOUS`）** 与 **寻回（`RETRIEVE`）** 都会通过 `SharedKeywordRuntime` + `SharedKeywordUnifyPatch` 自动统一为单一规范枚举，并对全部 Mod 角色与原版角色全局生效（无重复触发）。
 
 ## 安装说明
 

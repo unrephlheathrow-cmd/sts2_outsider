@@ -1,19 +1,19 @@
 {
   "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.title": "Forehand",
-  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.description": "Stance (exclusive with [gold]Backhand[/gold] and [gold]Two-Handed[/gold]). The first Attack card you play costs [blue]1[/blue] less, then exit this Stance.",
-  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.smartDescription": "Stance (exclusive with [gold]Backhand[/gold] and [gold]Two-Handed[/gold]). The first Attack card you play costs [blue]1[/blue] less, then exit this Stance.",
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.description": "Your next Attack costs [blue]1[/blue] less, then exit this Stance.",
+  "LONESWORDKNIGHT-FOREHAND_STANCE_POWER.smartDescription": "Your next Attack costs [blue]1[/blue] less, then exit this Stance.",
 
   "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.title": "Backhand",
-  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.description": "Stance (exclusive with [gold]Forehand[/gold] and [gold]Two-Handed[/gold]). The first time you gain [gold]Block[/gold] from a card, it is doubled, then exit this Stance.",
-  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.smartDescription": "Stance (exclusive with [gold]Forehand[/gold] and [gold]Two-Handed[/gold]). The first time you gain [gold]Block[/gold] from a card, it is doubled, then exit this Stance.",
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.description": "The next [gold]Block[/gold] you gain from a card is doubled, then exit this Stance.",
+  "LONESWORDKNIGHT-BACKHAND_STANCE_POWER.smartDescription": "The next [gold]Block[/gold] you gain from a card is doubled, then exit this Stance.",
 
   "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.title": "Two-Handed",
-  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.description": "Stance (exclusive with [gold]Forehand[/gold] and [gold]Backhand[/gold]). Your next card's attack damage and card [gold]Block[/gold] are doubled, then exit this Stance.",
-  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.smartDescription": "Stance (exclusive with [gold]Forehand[/gold] and [gold]Backhand[/gold]). Your next card's attack damage and card [gold]Block[/gold] are doubled, then exit this Stance.",
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.description": "Your next card's damage and [gold]Block[/gold] are doubled, then exit this Stance.",
+  "LONESWORDKNIGHT-TWO_HANDED_STANCE_POWER.smartDescription": "Your next card's damage and [gold]Block[/gold] are doubled, then exit this Stance.",
 
   "LONESWORDKNIGHT-MARK_POWER.title": "Mark",
-  "LONESWORDKNIGHT-MARK_POWER.description": "When triggered, deals [blue]X[/blue] damage to this enemy (blockable, unaffected by powers), then removes [gold]Mark[/gold].",
-  "LONESWORDKNIGHT-MARK_POWER.smartDescription": "When triggered, deals [blue]{Amount}[/blue] damage to this enemy (blockable, unaffected by powers), then removes [gold]Mark[/gold].",
+  "LONESWORDKNIGHT-MARK_POWER.description": "When triggered, deal [blue]X[/blue] damage and remove [gold]Mark[/gold].",
+  "LONESWORDKNIGHT-MARK_POWER.smartDescription": "When triggered, deal [blue]{Amount}[/blue] damage and remove [gold]Mark[/gold].",
 
   "LONESWORDKNIGHT-HIGH_STANCE_POWER.title": "High Guard",
   "LONESWORDKNIGHT-HIGH_STANCE_POWER.description": "Your next [blue]X[/blue] card(s) are played an additional time and ignore [gold]Cautious[/gold].",
@@ -65,8 +65,8 @@
   "LONESWORDKNIGHT-ALL_ENEMY_NEXT_ATTACK_POWER.smartDescription": "Your next [blue]{Amount}[/blue] Attack card(s) affect ALL enemies.",
 
   "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.title": "Pinnacle Form",
-  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.description": "Enemies' [gold]Vulnerable[/gold], [gold]Weak[/gold], [gold]Poison[/gold], and [gold]Mark[/gold] never decrease or clear (even when triggered).",
-  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.smartDescription": "Enemies' [gold]Vulnerable[/gold], [gold]Weak[/gold], [gold]Poison[/gold], and [gold]Mark[/gold] never decrease or clear (even when triggered).",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.description": "Enemies' [gold]Vulnerable[/gold], [gold]Weak[/gold], [gold]Poison[/gold], and [gold]Mark[/gold] never decrease or clear.",
+  "LONESWORDKNIGHT-GRANDMASTER_FORM_POWER.smartDescription": "Enemies' [gold]Vulnerable[/gold], [gold]Weak[/gold], [gold]Poison[/gold], and [gold]Mark[/gold] never decrease or clear.",
 
   "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.title": "Graceful Swan",
   "LONESWORDKNIGHT-GRACEFUL_SWAN_POWER.description": "Whenever you switch directly between [gold]Forehand[/gold] and [gold]Backhand[/gold], draw [blue]X[/blue] cards and discard [blue]1[/blue] card.",

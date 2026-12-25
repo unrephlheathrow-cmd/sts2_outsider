@@ -5,7 +5,6 @@ using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using SpearGuard.Code.Abstract;
 using SpearGuard.Code.Cards.Common;
 using SpearGuard.Code.Cards.Uncommon;
@@ -89,5 +88,5 @@ public sealed class GrudgePower : SpearGuardPowerModel
     }
 
     private static bool IsIntendingToAttack(Creature enemy) =>
-        enemy.Monster?.NextMove?.Intents.Any(i => i.IntentType == IntentType.Attack || i is AttackIntent) == true;
+        SpearGuardModel.IsEnemyIntendingToAttack(enemy);
 }

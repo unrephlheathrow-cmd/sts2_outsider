@@ -1,7 +1,10 @@
+using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
 using SpearGuard.Code.Abstract;
+using SpearGuard.Code.Cards.Ancient;
 using SpearGuard.Code.Character;
 using SpearGuard.Code.Commands;
 using SpearGuard.Code.Powers;
@@ -9,11 +12,13 @@ using SpearGuard.Code.Powers;
 namespace SpearGuard.Code.Cards.Basic;
 
 /// <summary>
-/// 长矛突刺（基础）：2→1C，对目标施加1层对峙，随后造成8→10点伤害。
+/// 长矛突刺（基础）：2→1C，对目标施加1层对峙，随后造成8→10点伤害。（古老牙齿先古变化：冲阵）
 /// </summary>
 [Pool(typeof(SpearGuardCardPool))]
-public sealed class SpearThrust : SpearGuardCardModel, IStandoffApplierCard
+public sealed class SpearThrust : SpearGuardCardModel, IStandoffApplierCard, ITranscendenceCard
 {
+    public CardModel GetTranscendenceTransformedCard() => ModelDb.Card<ChargeFormation>();
+
     public SpearThrust() : base(2, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
     {
         WithCostUpgradeBy(-1);

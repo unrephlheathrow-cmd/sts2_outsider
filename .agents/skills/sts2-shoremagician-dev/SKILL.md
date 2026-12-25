@@ -25,6 +25,7 @@ description: >-
    - 能力基类：`ShoreMagicianPowerModel : CustomPowerModel`
    - 遗物基类：`ShoreMagicianRelicModel : CustomRelicModel`
    - 禁止出现 `ModCardTemplate`、`[RegisterCard]` 或一代 STS1 类名（`AbstractCard`、`AddToBot`、`AbstractDungeon`）。
+   - **跨 Mod 全局词条**：内置 `ShoreMagicianKeywords`（`CAUTIOUS`/`RETRIEVE`）、`SharedKeywordRuntime` 与 `SharedKeywordUnifyPatch`；单独安装或与兄弟 Mod 共装时均自动统一为单一规范枚举，并对全部 Mod 角色与原版角色全局生效。
 2. **附魔与变化体系核心铁律**：
    - **唯一指令入口**：施加附魔（`EnchantCard`）、修改/覆盖附魔（`ReplaceEnchantment`）、清除附魔（`ClearEnchantment`）、变化卡牌（`TransformCard` / `TransformToRareSameType`）**必须**调用 `ShoreMagicianCmd`。
    - **以变化牌为统一度量衡（防重计数）**：附魔、修改附魔、移除附魔统一各自只算作 **1 次变化**。修改现有附魔（如 `聚拢冲击`、`道是无晴`、`变幻打击`）**必须**调用 `ReplaceEnchantment<T>`，禁止先 `ClearEnchantment` 再 `EnchantCard` 导致触发 2 次。

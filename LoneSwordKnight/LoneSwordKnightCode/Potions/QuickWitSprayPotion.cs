@@ -41,7 +41,7 @@ public sealed class QuickWitSprayPotion : LoneSwordPotionModel
         var characterCandidates = CardFactory.FilterForCombat(
             Owner.Character.CardPool
                 .GetUnlockedCards(unlockState, constraint)
-                .Where(c => c.Keywords.Contains(LoneSwordKeywords.Cautious)))
+                .Where(c => c.HasCautious()))
             .ToList();
 
         IEnumerable<CardModel> pool = characterCandidates.Count >= 3
@@ -50,7 +50,7 @@ public sealed class QuickWitSprayPotion : LoneSwordPotionModel
                 ModelDb.AllCardPools
                     .SelectMany(p => p.GetUnlockedCards(unlockState, constraint))
                     .Distinct()
-                    .Where(c => c.Keywords.Contains(LoneSwordKeywords.Cautious)));
+                    .Where(c => c.HasCautious()));
 
         var choices = CardFactory.GetDistinctForCombat(
             Owner,

@@ -22,6 +22,11 @@ public static class SpearGuardMainFile
         ModPatcher.Create(ModId, Logger)
             .Add(typeof(UnarmedDamagePatch))
             .Add(typeof(TargetFilterPatch))
+            .Add(typeof(GrantedLinkedDrawDescriptionPatch))
+            .Add(typeof(BattleTestedPlatingPatch))
+            .Add(typeof(SimplifyPatch))
+            .Add(typeof(RelicMechanicsPatch))
+            .Add(typeof(SharedKeywordUnifyPatch))
             .PatchAll();
 
         Logger.Info("SpearGuard mod initialized.");
